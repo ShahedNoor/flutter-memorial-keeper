@@ -53,8 +53,8 @@ Future<String?> showPhotoPickerSheet(
                   children: [
                     Text(
                       isGravePhoto
-                          ? 'Attach Resting Place Photo'
-                          : 'Select Profile Photo',
+                          ? 'memorial.attach_grave_photo'.tr()
+                          : 'memorial.select_profile_photo'.tr(),
                       style: tt.titleSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: cs.onSurface,
@@ -76,8 +76,8 @@ Future<String?> showPhotoPickerSheet(
                 ),
                 SizedBox(height: 14.h),
                 _PhotoOptionCard(
-                  title: 'Take Photo',
-                  subtitle: 'Use camera to capture directly',
+                  title: 'memorial.take_photo'.tr(),
+                  subtitle: 'memorial.take_photo_desc'.tr(),
                   icon: HugeIcons.strokeRoundedCamera01,
                   cs: cs,
                   tt: tt,
@@ -85,8 +85,8 @@ Future<String?> showPhotoPickerSheet(
                 ),
                 SizedBox(height: 10.h),
                 _PhotoOptionCard(
-                  title: 'Choose from Gallery',
-                  subtitle: 'Select from saved photos & albums',
+                  title: 'memorial.choose_gallery'.tr(),
+                  subtitle: 'memorial.choose_gallery_desc'.tr(),
                   icon: HugeIcons.strokeRoundedImage01,
                   cs: cs,
                   tt: tt,
@@ -95,8 +95,8 @@ Future<String?> showPhotoPickerSheet(
                 if (hasExistingPhoto) ...[
                   SizedBox(height: 10.h),
                   _PhotoOptionCard(
-                    title: 'Remove Photo',
-                    subtitle: 'Remove current photo attachment',
+                    title: 'memorial.remove_photo'.tr(),
+                    subtitle: 'memorial.remove_photo_desc'.tr(),
                     icon: HugeIcons.strokeRoundedDelete02,
                     iconColor: cs.error,
                     titleColor: cs.error,

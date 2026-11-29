@@ -1,6 +1,7 @@
 import 'package:memorialkeeper/src/imports/core_imports.dart';
 import 'package:memorialkeeper/src/imports/packages_imports.dart';
 import '../../../memorials/domain/entities/memorial.dart';
+import '../../../memorials/presentation/l10n/memorial_l10n.dart';
 
 /// Modal bottom sheet displaying resting places and cemetery groupings.
 class RestingPlacesPeekSheet extends StatelessWidget {
@@ -322,8 +323,8 @@ class RestingPlacesPeekSheet extends StatelessWidget {
               ),
               subtitle: Text(
                 (m.gravePlot?.isNotEmpty ?? false)
-                    ? '${m.displayRelationship} • Plot: ${m.gravePlot}'
-                    : m.displayRelationship,
+                    ? '${m.localizedRelationship} • Plot: ${m.gravePlot}'
+                    : m.localizedRelationship,
                 style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
               ),
               trailing: AppIcon(

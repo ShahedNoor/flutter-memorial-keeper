@@ -1,11 +1,13 @@
 import 'dart:io';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:hugeicons/hugeicons.dart';
 
 import '../../../../../imports/core_imports.dart';
 import '../../../domain/entities/memorial.dart';
 import 'memorial_profile_action_bar.dart';
 import 'profile_image_viewer.dart';
+import '../../l10n/memorial_l10n.dart';
 
 /// Modern, dignified Facebook-style profile header with full cover photo,
 /// overlapping circular avatar, centered name, Arabic calligraphy, bio tags,
@@ -67,7 +69,7 @@ class MemorialProfileHeader extends StatelessWidget {
                       showFullscreenImage(
                         context,
                         memorial.gravePhotoPath!,
-                        '${memorial.fullName} Resting Place',
+                        'memorial.resting_place_of'.tr(namedArgs: {'name': memorial.fullName}),
                       );
                     }
                   },
@@ -142,8 +144,9 @@ class MemorialProfileHeader extends StatelessWidget {
                               child: Row(
                                 children: [
                                   _buildCircleButton(
-                                    icon: Icons.arrow_back_rounded,
-                                    tooltip: 'Back',
+                                    // Same chevron as the Add/Edit screen.
+                                    icon: HugeIcons.strokeRoundedArrowLeft01,
+                                    tooltip: 'common.back'.tr(),
                                     onPressed: () => Navigator.of(context).pop(),
                                   ),
                                   const Spacer(),
@@ -155,14 +158,14 @@ class MemorialProfileHeader extends StatelessWidget {
                                         ? Colors.redAccent
                                         : Colors.white,
                                     tooltip: memorial.isFavorite
-                                        ? 'Remove from Favorites'
-                                        : 'Add to Favorites',
+                                        ? 'memorial.remove_favorite'.tr()
+                                        : 'memorial.add_favorite'.tr(),
                                     onPressed: onToggleFavorite,
                                   ),
                                   SizedBox(width: 8.w),
                                   _buildCircleButton(
                                     icon: Icons.delete_outline_rounded,
-                                    tooltip: 'Delete Memorial',
+                                    tooltip: 'memorial.delete_memorial'.tr(),
                                     iconColor: Colors.white,
                                     onPressed: onDelete,
                                   ),
@@ -305,7 +308,7 @@ class MemorialProfileHeader extends StatelessWidget {
                       ),
                       SizedBox(width: 6.w),
                       Text(
-                        'Passed $timePassed',
+                        'memorial.passed'.tr(namedArgs: {'time': timePassed}),
                         style: TextStyle(
                           fontSize: 11.5.sp,
                           fontWeight: FontWeight.w600,
@@ -334,7 +337,7 @@ class MemorialProfileHeader extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10.r),
                     ),
                     child: Text(
-                      memorial.displayRelationship,
+                      memorial.localizedRelationship,
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.bold,
@@ -353,7 +356,7 @@ class MemorialProfileHeader extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10.r),
                       ),
                       child: Text(
-                        '${birthStr ?? '?'} — ${passStr ?? '?'} ${memorial.age != null ? '(${memorial.age} yrs)' : ''}',
+                        '${birthStr ?? '?'} — ${passStr ?? '?'} ${memorial.age != null ? 'memorial.age_yrs'.tr(namedArgs: {'age': '${memorial.age}'}) : ''}',
                         style: TextStyle(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w600,
@@ -387,7 +390,8 @@ class MemorialProfileHeader extends StatelessWidget {
   }
 
   Widget _buildCircleButton({
-    required IconData icon,
+    // IconData or a HugeIcons icon — rendered through AppIcon.
+    required dynamic icon,
     required String tooltip,
     required VoidCallback onPressed,
     Color iconColor = Colors.white,
@@ -412,7 +416,7 @@ class MemorialProfileHeader extends StatelessWidget {
                   color: Colors.white,
                 ),
               )
-            : Icon(icon, color: iconColor, size: 19.sp),
+            : AppIcon(icon: icon, color: iconColor, size: 19.sp),
         onPressed: onPressed,
       ),
     );

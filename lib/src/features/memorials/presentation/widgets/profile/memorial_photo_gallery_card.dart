@@ -62,7 +62,7 @@ class MemorialPhotoGalleryCard extends StatelessWidget {
                 SizedBox(width: 10.w),
                 Expanded(
                   child: Text(
-                    'Memory Photos (${memoryPhotos.length})',
+                    'memorial.memory_photos'.tr(namedArgs: {'count': '${memoryPhotos.length}'}),
                     style: tt.titleSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: cs.onSurface,

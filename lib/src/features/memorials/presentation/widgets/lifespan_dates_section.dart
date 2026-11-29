@@ -43,7 +43,7 @@ class LifespanDatesSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Lifespan & Dates',
+              'memorial.lifespan_dates'.tr(),
               style: tt.labelLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
             InkWell(
@@ -66,7 +66,7 @@ class LifespanDatesSection extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'Year only',
+                      'memorial.year_only'.tr(),
                       style: tt.labelMedium?.copyWith(
                         color: isYearOnly ? cs.primary : cs.onSurfaceVariant,
                         fontWeight:
@@ -101,7 +101,7 @@ class LifespanDatesSection extends StatelessWidget {
                   controller: birthYearController,
                   keyboardType: TextInputType.number,
                   onChanged: (_) => onYearChanged(),
-                  decoration: inputDecoration(hint: 'Birth Year (e.g. 1935)'),
+                  decoration: inputDecoration(hint: 'memorial.birth_year_hint'.tr()),
                 ),
               ),
               SizedBox(width: 12.w),
@@ -110,7 +110,7 @@ class LifespanDatesSection extends StatelessWidget {
                   controller: passingYearController,
                   keyboardType: TextInputType.number,
                   onChanged: (_) => onYearChanged(),
-                  decoration: inputDecoration(hint: 'Death Year (e.g. 2016)'),
+                  decoration: inputDecoration(hint: 'memorial.death_year_hint'.tr()),
                 ),
               ),
             ],
@@ -129,7 +129,7 @@ class LifespanDatesSection extends StatelessWidget {
                   onPressed: onPickBirthDate,
                   child: Text(
                     dateOfBirth == null
-                        ? 'Pick Birth Date'
+                        ? 'memorial.pick_birth_date'.tr()
                         : '${dateOfBirth!.day}/${dateOfBirth!.month}/${dateOfBirth!.year}',
                     style: tt.bodySmall,
                   ),
@@ -147,7 +147,7 @@ class LifespanDatesSection extends StatelessWidget {
                   onPressed: onPickDeathDate,
                   child: Text(
                     dateOfDeath == null
-                        ? 'Pick Death Date'
+                        ? 'memorial.pick_death_date'.tr()
                         : '${dateOfDeath!.day}/${dateOfDeath!.month}/${dateOfDeath!.year}',
                     style: tt.bodySmall,
                   ),
@@ -160,7 +160,7 @@ class LifespanDatesSection extends StatelessWidget {
             controller: ageController,
             keyboardType: TextInputType.number,
             decoration: inputDecoration(
-              hint: 'Age (e.g. 81)',
+              hint: 'memorial.age_hint'.tr(),
               prefixIcon: HugeIcons.strokeRoundedClock01,
             ),
           ),

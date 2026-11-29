@@ -3,6 +3,7 @@ import 'package:memorialkeeper/src/imports/packages_imports.dart';
 import 'package:memorialkeeper/src/features/memorials/domain/entities/memorial.dart';
 import 'package:memorialkeeper/src/features/memorials/presentation/providers/memorial_bloc.dart';
 import 'package:memorialkeeper/src/features/memorials/presentation/widgets/delete_memorial_sheet.dart';
+import '../../../memorials/presentation/l10n/memorial_l10n.dart';
 
 /// Dignified memorial card with avatar frame, relationship badge, lifespan, and resting place pill.
 class MemorialCard extends StatelessWidget {
@@ -144,7 +145,7 @@ class MemorialCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(6.r),
                           ),
                           child: Text(
-                            memorial.displayRelationship,
+                            memorial.localizedRelationship,
                             style: tt.labelSmall?.copyWith(
                               color: cs.onSecondaryContainer,
                               fontWeight: FontWeight.w600,

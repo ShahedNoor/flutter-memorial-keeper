@@ -1,6 +1,7 @@
 import 'package:memorialkeeper/src/imports/core_imports.dart';
 import 'package:memorialkeeper/src/imports/packages_imports.dart';
 import '../../../memorials/domain/entities/memorial.dart';
+import '../../../memorials/presentation/l10n/memorial_l10n.dart';
 
 /// Modal bottom sheet displaying all recorded memorials with instant search.
 class MemorialsPeekSheet extends StatefulWidget {
@@ -286,7 +287,7 @@ class _MemorialsPeekSheetState extends State<MemorialsPeekSheet> {
                                                             6.r),
                                                   ),
                                                   child: Text(
-                                                    m.displayRelationship,
+                                                    m.localizedRelationship,
                                                     style: tt.labelSmall
                                                         ?.copyWith(
                                                       fontSize: 10.sp,

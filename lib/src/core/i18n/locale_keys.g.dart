@@ -1,346 +1,342 @@
 // DO NOT EDIT. This is code generated via package:easy_localization/generate.dart
 
-// ignore_for_file: prefer_single_quotes, avoid_renaming_method_parameters, constant_identifier_names
+// ignore_for_file: constant_identifier_names
 
-import 'dart:ui';
+abstract class  LocaleKeys {
+  static const shared_get_started = 'shared.get_started';
+  static const shared = 'shared';
+  static const nav_home = 'nav.home';
+  static const nav_memorials = 'nav.memorials';
+  static const nav_places = 'nav.places';
+  static const nav_duas = 'nav.duas';
+  static const nav_settings = 'nav.settings';
+  static const nav = 'nav';
+  static const onboarding_onboarding_title_1 = 'onboarding.onboarding_title_1';
+  static const onboarding_onboarding_subtitle_1 = 'onboarding.onboarding_subtitle_1';
+  static const onboarding_onboarding_title_2 = 'onboarding.onboarding_title_2';
+  static const onboarding_onboarding_subtitle_2 = 'onboarding.onboarding_subtitle_2';
+  static const onboarding_onboarding_title_3 = 'onboarding.onboarding_title_3';
+  static const onboarding_onboarding_subtitle_3 = 'onboarding.onboarding_subtitle_3';
+  static const onboarding = 'onboarding';
+  static const home_home_title = 'home.home_title';
+  static const home_app_tagline = 'home.app_tagline';
+  static const home_dua_title = 'home.dua_title';
+  static const home_dua_arabic = 'home.dua_arabic';
+  static const home_dua_translation = 'home.dua_translation';
+  static const home_recite_dua = 'home.recite_dua';
+  static const home_duas_sent = 'home.duas_sent';
+  static const home_sync_status_offline = 'home.sync_status_offline';
+  static const home_sync_status_cloud = 'home.sync_status_cloud';
+  static const home_sync_card_title = 'home.sync_card_title';
+  static const home_sync_card_subtitle = 'home.sync_card_subtitle';
+  static const home_sync_card_active = 'home.sync_card_active';
+  static const home_stat_memorials = 'home.stat_memorials';
+  static const home_stat_places = 'home.stat_places';
+  static const home_stat_generations = 'home.stat_generations';
+  static const home_filter_all = 'home.filter_all';
+  static const home_filter_parents = 'home.filter_parents';
+  static const home_filter_grandparents = 'home.filter_grandparents';
+  static const home_filter_relatives = 'home.filter_relatives';
+  static const home_add_memorial = 'home.add_memorial';
+  static const home_resting_place = 'home.resting_place';
+  static const home_view_tribute = 'home.view_tribute';
+  static const home_search_placeholder = 'home.search_placeholder';
+  static const home_search_results = 'home.search_results';
+  static const home_family_records = 'home.family_records';
+  static const home_records_found = 'home.records_found';
+  static const home_records_recorded = 'home.records_recorded';
+  static const home_no_matching_records = 'home.no_matching_records';
+  static const home_try_searching_other = 'home.try_searching_other';
+  static const home = 'home';
+  static const memorials_directory_title = 'memorials.directory_title';
+  static const memorials_tab_family = 'memorials.tab_family';
+  static const memorials_tab_others = 'memorials.tab_others';
+  static const memorials_search_placeholder = 'memorials.search_placeholder';
+  static const memorials_add_memorial = 'memorials.add_memorial';
+  static const memorials_no_memorials_title = 'memorials.no_memorials_title';
+  static const memorials_no_memorials_desc = 'memorials.no_memorials_desc';
+  static const memorials_no_family_title = 'memorials.no_family_title';
+  static const memorials_no_family_subtitle = 'memorials.no_family_subtitle';
+  static const memorials_no_others_title = 'memorials.no_others_title';
+  static const memorials_no_others_subtitle = 'memorials.no_others_subtitle';
+  static const memorials = 'memorials';
+  static const places_title = 'places.title';
+  static const places_no_places_title = 'places.no_places_title';
+  static const places_no_places_desc = 'places.no_places_desc';
+  static const places_graves_count = 'places.graves_count';
+  static const places_view_map = 'places.view_map';
+  static const places_resting_badge = 'places.resting_badge';
+  static const places_departed_loved_ones_here = 'places.departed_loved_ones_here';
+  static const places = 'places';
+  static const duas_title = 'duas.title';
+  static const duas_sync_tooltip = 'duas.sync_tooltip';
+  static const duas_adjust_font_size = 'duas.adjust_font_size';
+  static const duas_all = 'duas.all';
+  static const duas_parents = 'duas.parents';
+  static const duas_ziyarat = 'duas.ziyarat';
+  static const duas_general = 'duas.general';
+  static const duas_patience = 'duas.patience';
+  static const duas_empty = 'duas.empty';
+  static const duas_font_size_title = 'duas.font_size_title';
+  static const duas_font_size_subtitle = 'duas.font_size_subtitle';
+  static const duas_live_preview = 'duas.live_preview';
+  static const duas_arabic_size = 'duas.arabic_size';
+  static const duas_translation_size = 'duas.translation_size';
+  static const duas_small = 'duas.small';
+  static const duas_normal = 'duas.normal';
+  static const duas_medium = 'duas.medium';
+  static const duas_large = 'duas.large';
+  static const duas_extra = 'duas.extra';
+  static const duas_compact = 'duas.compact';
+  static const duas_reset_default = 'duas.reset_default';
+  static const duas_done = 'duas.done';
+  static const duas_copy_dua = 'duas.copy_dua';
+  static const duas_mark_recited = 'duas.mark_recited';
+  static const duas_copied_toast = 'duas.copied_toast';
+  static const duas_recited_toast = 'duas.recited_toast';
+  static const duas = 'duas';
+  static const settings_title = 'settings.title';
+  static const settings_guest_title = 'settings.guest_title';
+  static const settings_guest_desc = 'settings.guest_desc';
+  static const settings_cloud_title = 'settings.cloud_title';
+  static const settings_sign_in_btn = 'settings.sign_in_btn';
+  static const settings_data_backup = 'settings.data_backup';
+  static const settings_export_title = 'settings.export_title';
+  static const settings_export_desc = 'settings.export_desc';
+  static const settings_restore_title = 'settings.restore_title';
+  static const settings_restore_desc = 'settings.restore_desc';
+  static const settings_preferences = 'settings.preferences';
+  static const settings_language_title = 'settings.language_title';
+  static const settings_language_desc = 'settings.language_desc';
+  static const settings_select_language = 'settings.select_language';
+  static const settings_english = 'settings.english';
+  static const settings_bengali = 'settings.bengali';
+  static const settings_about_title = 'settings.about_title';
+  static const settings_about_desc = 'settings.about_desc';
+  static const settings_language_switched = 'settings.language_switched';
+  static const settings = 'settings';
+  static const auth_log_in = 'auth.log_in';
+  static const auth_log_in_subtitle = 'auth.log_in_subtitle';
+  static const auth_email = 'auth.email';
+  static const auth_email_required = 'auth.email_required';
+  static const auth_email_invalid = 'auth.email_invalid';
+  static const auth_password = 'auth.password';
+  static const auth_password_required = 'auth.password_required';
+  static const auth_password_too_short = 'auth.password_too_short';
+  static const auth_remember_me = 'auth.remember_me';
+  static const auth_forgot_password = 'auth.forgot_password';
+  static const auth_login_button = 'auth.login_button';
+  static const auth_dont_have_account = 'auth.dont_have_account';
+  static const auth_sign_up = 'auth.sign_up';
+  static const auth_sign_up_subtitle = 'auth.sign_up_subtitle';
+  static const auth_create_account = 'auth.create_account';
+  static const auth_create_account_subtitle = 'auth.create_account_subtitle';
+  static const auth_name = 'auth.name';
+  static const auth_name_required = 'auth.name_required';
+  static const auth_confirm_password = 'auth.confirm_password';
+  static const auth_confirm_password_required = 'auth.confirm_password_required';
+  static const auth_passwords_do_not_match = 'auth.passwords_do_not_match';
+  static const auth_create_account_button = 'auth.create_account_button';
+  static const auth_already_have_account = 'auth.already_have_account';
+  static const auth_sign_in = 'auth.sign_in';
+  static const auth_back_to_login = 'auth.back_to_login';
+  static const auth_or_continue_with = 'auth.or_continue_with';
+  static const auth_continue_with_google = 'auth.continue_with_google';
+  static const auth_or_continue_with_email = 'auth.or_continue_with_email';
+  static const auth_forgot_password_title = 'auth.forgot_password_title';
+  static const auth_forgot_password_subtitle = 'auth.forgot_password_subtitle';
+  static const auth_send_reset_link = 'auth.send_reset_link';
+  static const auth_reset_link_sent = 'auth.reset_link_sent';
+  static const auth_profile_title = 'auth.profile_title';
+  static const auth_profile_subtitle = 'auth.profile_subtitle';
+  static const auth_edit_profile = 'auth.edit_profile';
+  static const auth_date_of_birth = 'auth.date_of_birth';
+  static const auth_date_of_birth_optional = 'auth.date_of_birth_optional';
+  static const auth_not_specified = 'auth.not_specified';
+  static const auth_change_photo = 'auth.change_photo';
+  static const auth_take_photo = 'auth.take_photo';
+  static const auth_choose_from_gallery = 'auth.choose_from_gallery';
+  static const auth_remove_photo = 'auth.remove_photo';
+  static const auth_save_changes = 'auth.save_changes';
+  static const auth_profile_updated = 'auth.profile_updated';
+  static const auth = 'auth';
+  static const common_save = 'common.save';
+  static const common_cancel = 'common.cancel';
+  static const common_delete = 'common.delete';
+  static const common_edit = 'common.edit';
+  static const common_close = 'common.close';
+  static const common_back = 'common.back';
+  static const common_done = 'common.done';
+  static const common_search = 'common.search';
+  static const common_confirm = 'common.confirm';
+  static const common = 'common';
+  static const memorial_add_title = 'memorial.add_title';
+  static const memorial_edit_title = 'memorial.edit_title';
+  static const memorial_gender = 'memorial.gender';
+  static const memorial_full_name = 'memorial.full_name';
+  static const memorial_full_name_hint = 'memorial.full_name_hint';
+  static const memorial_full_name_required = 'memorial.full_name_required';
+  static const memorial_alt_name = 'memorial.alt_name';
+  static const memorial_alt_name_short = 'memorial.alt_name_short';
+  static const memorial_alt_name_hint = 'memorial.alt_name_hint';
+  static const memorial_category = 'memorial.category';
+  static const memorial_category_family = 'memorial.category_family';
+  static const memorial_category_others = 'memorial.category_others';
+  static const memorial_relationship = 'memorial.relationship';
+  static const memorial_select_relationship = 'memorial.select_relationship';
+  static const memorial_custom_title_family_hint = 'memorial.custom_title_family_hint';
+  static const memorial_custom_title_others_hint = 'memorial.custom_title_others_hint';
+  static const memorial_memory_note = 'memorial.memory_note';
+  static const memorial_memory_note_hint = 'memorial.memory_note_hint';
+  static const memorial_save_changes = 'memorial.save_changes';
+  static const memorial_preserve_record = 'memorial.preserve_record';
+  static const memorial_gps_recorded = 'memorial.gps_recorded';
+  static const memorial_crop_grave_photo = 'memorial.crop_grave_photo';
+  static const memorial_crop_profile_photo = 'memorial.crop_profile_photo';
+  static const memorial_record_updated = 'memorial.record_updated';
+  static const memorial_record_added = 'memorial.record_added';
+  static const memorial_record_deleted = 'memorial.record_deleted';
+  static const memorial_lifespan_dates = 'memorial.lifespan_dates';
+  static const memorial_year_only = 'memorial.year_only';
+  static const memorial_birth_year_hint = 'memorial.birth_year_hint';
+  static const memorial_death_year_hint = 'memorial.death_year_hint';
+  static const memorial_pick_birth_date = 'memorial.pick_birth_date';
+  static const memorial_pick_death_date = 'memorial.pick_death_date';
+  static const memorial_age_hint = 'memorial.age_hint';
+  static const memorial_tap_add_photo = 'memorial.tap_add_photo';
+  static const memorial_tap_change_photo = 'memorial.tap_change_photo';
+  static const memorial_attach_grave_photo = 'memorial.attach_grave_photo';
+  static const memorial_select_profile_photo = 'memorial.select_profile_photo';
+  static const memorial_take_photo = 'memorial.take_photo';
+  static const memorial_take_photo_desc = 'memorial.take_photo_desc';
+  static const memorial_choose_gallery = 'memorial.choose_gallery';
+  static const memorial_choose_gallery_desc = 'memorial.choose_gallery_desc';
+  static const memorial_remove_photo = 'memorial.remove_photo';
+  static const memorial_remove_photo_desc = 'memorial.remove_photo_desc';
+  static const memorial_resting_place_details = 'memorial.resting_place_details';
+  static const memorial_cemetery_hint = 'memorial.cemetery_hint';
+  static const memorial_area_hint = 'memorial.area_hint';
+  static const memorial_plot_hint = 'memorial.plot_hint';
+  static const memorial_gps_pinned = 'memorial.gps_pinned';
+  static const memorial_tap_preview_adjust = 'memorial.tap_preview_adjust';
+  static const memorial_adjust = 'memorial.adjust';
+  static const memorial_pick_on_map = 'memorial.pick_on_map';
+  static const memorial_use_gps = 'memorial.use_gps';
+  static const memorial_add_grave_photo = 'memorial.add_grave_photo';
+  static const memorial_tap_to_change = 'memorial.tap_to_change';
+  static const memorial_delete_title = 'memorial.delete_title';
+  static const memorial_delete_message = 'memorial.delete_message';
+  static const memorial_delete_type_prefix = 'memorial.delete_type_prefix';
+  static const memorial_delete_type_suffix = 'memorial.delete_type_suffix';
+  static const memorial_delete_hint = 'memorial.delete_hint';
+  static const memorial_share_failed_generate = 'memorial.share_failed_generate';
+  static const memorial_share_failed_encode = 'memorial.share_failed_encode';
+  static const memorial_share_failed = 'memorial.share_failed';
+  static const memorial_share_text = 'memorial.share_text';
+  static const memorial_favorite_removed = 'memorial.favorite_removed';
+  static const memorial_favorite_added = 'memorial.favorite_added';
+  static const memorial_remove_favorite = 'memorial.remove_favorite';
+  static const memorial_add_favorite = 'memorial.add_favorite';
+  static const memorial_delete_memorial = 'memorial.delete_memorial';
+  static const memorial_resting_place_of = 'memorial.resting_place_of';
+  static const memorial_passed = 'memorial.passed';
+  static const memorial_age_yrs = 'memorial.age_yrs';
+  static const memorial_age_years = 'memorial.age_years';
+  static const memorial_years_old = 'memorial.years_old';
+  static const memorial_edit_profile = 'memorial.edit_profile';
+  static const memorial_sharing = 'memorial.sharing';
+  static const memorial_share_card = 'memorial.share_card';
+  static const memorial_share_tribute_card = 'memorial.share_tribute_card';
+  static const memorial_open_in_maps = 'memorial.open_in_maps';
+  static const memorial_dua_remembrance = 'memorial.dua_remembrance';
+  static const memorial_inna_lillah_translation = 'memorial.inna_lillah_translation';
+  static const memorial_family_notes = 'memorial.family_notes';
+  static const memorial_prayer_accepted = 'memorial.prayer_accepted';
+  static const memorial_send_prayer = 'memorial.send_prayer';
+  static const memorial_duas_sent_count = 'memorial.duas_sent_count';
+  static const memorial_memory_photos = 'memorial.memory_photos';
+  static const memorial_personal_record = 'memorial.personal_record';
+  static const memorial_date_of_birth = 'memorial.date_of_birth';
+  static const memorial_date_of_passing = 'memorial.date_of_passing';
+  static const memorial_age_at_passing = 'memorial.age_at_passing';
+  static const memorial_recorded_in_app = 'memorial.recorded_in_app';
+  static const memorial_gps_verified = 'memorial.gps_verified';
+  static const memorial_location_not_specified = 'memorial.location_not_specified';
+  static const memorial_satellite = 'memorial.satellite';
+  static const memorial_street_map = 'memorial.street_map';
+  static const memorial_expand_map = 'memorial.expand_map';
+  static const memorial_navigation = 'memorial.navigation';
+  static const memorial_open_navigation = 'memorial.open_navigation';
+  static const memorial_years_ago_one = 'memorial.years_ago_one';
+  static const memorial_years_ago_other = 'memorial.years_ago_other';
+  static const memorial_months_ago_one = 'memorial.months_ago_one';
+  static const memorial_months_ago_other = 'memorial.months_ago_other';
+  static const memorial_days_ago_one = 'memorial.days_ago_one';
+  static const memorial_days_ago_other = 'memorial.days_ago_other';
+  static const memorial_years_only_desc = 'memorial.years_only_desc';
+  static const memorial_full_dates_desc = 'memorial.full_dates_desc';
+  static const memorial_hide_dates_desc = 'memorial.hide_dates_desc';
+  static const memorial_share_privacy_title = 'memorial.share_privacy_title';
+  static const memorial_share_privacy_subtitle = 'memorial.share_privacy_subtitle';
+  static const memorial_dates_format = 'memorial.dates_format';
+  static const memorial_years_only = 'memorial.years_only';
+  static const memorial_full_dates = 'memorial.full_dates';
+  static const memorial_hide_dates = 'memorial.hide_dates';
+  static const memorial_include_age = 'memorial.include_age';
+  static const memorial_include_cemetery = 'memorial.include_cemetery';
+  static const memorial_generating = 'memorial.generating';
+  static const memorial_card_preview = 'memorial.card_preview';
+  static const memorial_dates_hidden = 'memorial.dates_hidden';
+  static const memorial_in_loving_memory = 'memorial.in_loving_memory';
+  static const memorial_default_dua = 'memorial.default_dua';
+  static const memorial_preserved_on = 'memorial.preserved_on';
+  static const memorial_target_plot = 'memorial.target_plot';
+  static const memorial_search_cemetery_hint = 'memorial.search_cemetery_hint';
+  static const memorial_suggestions = 'memorial.suggestions';
+  static const memorial_found_count = 'memorial.found_count';
+  static const memorial_cemetery = 'memorial.cemetery';
+  static const memorial_switch_satellite = 'memorial.switch_satellite';
+  static const memorial_switch_streets = 'memorial.switch_streets';
+  static const memorial_center_resting_place = 'memorial.center_resting_place';
+  static const memorial_my_gps_location = 'memorial.my_gps_location';
+  static const memorial_resting_place_map = 'memorial.resting_place_map';
+  static const memorial_resting_place_location = 'memorial.resting_place_location';
+  static const memorial_selected_coordinates = 'memorial.selected_coordinates';
+  static const memorial_confirm_location = 'memorial.confirm_location';
+  static const memorial_month_1 = 'memorial.month_1';
+  static const memorial_month_2 = 'memorial.month_2';
+  static const memorial_month_3 = 'memorial.month_3';
+  static const memorial_month_4 = 'memorial.month_4';
+  static const memorial_month_5 = 'memorial.month_5';
+  static const memorial_month_6 = 'memorial.month_6';
+  static const memorial_month_7 = 'memorial.month_7';
+  static const memorial_month_8 = 'memorial.month_8';
+  static const memorial_month_9 = 'memorial.month_9';
+  static const memorial_month_10 = 'memorial.month_10';
+  static const memorial_month_11 = 'memorial.month_11';
+  static const memorial_month_12 = 'memorial.month_12';
+  static const memorial_centered_on_gps = 'memorial.centered_on_gps';
+  static const memorial = 'memorial';
+  static const relationship_father = 'relationship.father';
+  static const relationship_mother = 'relationship.mother';
+  static const relationship_grandfather_paternal = 'relationship.grandfather_paternal';
+  static const relationship_grandmother_paternal = 'relationship.grandmother_paternal';
+  static const relationship_grandfather_maternal = 'relationship.grandfather_maternal';
+  static const relationship_grandmother_maternal = 'relationship.grandmother_maternal';
+  static const relationship_spouse = 'relationship.spouse';
+  static const relationship_husband = 'relationship.husband';
+  static const relationship_wife = 'relationship.wife';
+  static const relationship_brother = 'relationship.brother';
+  static const relationship_sister = 'relationship.sister';
+  static const relationship_son = 'relationship.son';
+  static const relationship_daughter = 'relationship.daughter';
+  static const relationship_uncle = 'relationship.uncle';
+  static const relationship_aunt = 'relationship.aunt';
+  static const relationship_friends = 'relationship.friends';
+  static const relationship_teachers = 'relationship.teachers';
+  static const relationship_elders = 'relationship.elders';
+  static const relationship_neighbors = 'relationship.neighbors';
+  static const relationship_colleagues = 'relationship.colleagues';
+  static const relationship = 'relationship';
 
-import 'package:easy_localization/easy_localization.dart' show AssetLoader;
-
-class CodegenLoader extends AssetLoader{
-  const CodegenLoader();
-
-  @override
-  Future<Map<String, dynamic>?> load(String path, Locale locale) {
-    return Future.value(mapLocales[locale.toString()]);
-  }
-
-  static const Map<String,dynamic> _bn = {
-  "shared": {
-    "get_started": "শুরু করুন"
-  },
-  "nav": {
-    "home": "হোম",
-    "memorials": "মেমোরিয়াল",
-    "places": "কবরস্থান",
-    "duas": "দোয়া",
-    "settings": "সেটিংস"
-  },
-  "onboarding": {
-    "onboarding_title_1": "আপনার যাত্রা,\nনিখুঁত পরিকল্পনা",
-    "onboarding_subtitle_1": "সহজেই তৈরি করুন এবং সাজিয়ে নিন আপনার স্মৃতি।",
-    "onboarding_title_2": "প্রিয়জনদের খুঁজুন",
-    "onboarding_subtitle_2": "পরিবারের ইতিহাস ও স্মৃতি সংরক্ষণ করুন একত্রে।",
-    "onboarding_title_3": "সর্বদা আপডেট থাকুন",
-    "onboarding_subtitle_3": "কবরস্থান এবং গুরুত্বপূর্ণ তথ্যাদি সহজে খুঁজে নিন।"
-  },
-  "home": {
-    "home_title": "মেমোরিয়াল কিপার",
-    "app_tagline": "প্রার্থনা ও ভালোবাসায় তাদের স্মৃতি বাঁচিয়ে রাখুন",
-    "dua_title": "পিতামাতার জন্য দোয়া",
-    "dua_arabic": "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
-    "dua_translation": "\"হে আমার প্রতিপালক! তাদের প্রতি দয়া করুন যেভাবে তারা শৈশবে আমাকে লালনপালন করেছিলেন।\"",
-    "recite_dua": "দোয়া পাঠ করুন",
-    "duas_sent": "আজকে পঠিত দোয়া",
-    "sync_status_offline": "অফলাইন নিরাপদ",
-    "sync_status_cloud": "ক্লাউড সিঙ্ক",
-    "sync_card_title": "লোকাল স্টোরেজ সুরক্ষিত",
-    "sync_card_subtitle": "অফলাইন প্রস্তুত • ক্লাউড সিঙ্ক পরিচালনা করতে ট্যাপ করুন",
-    "sync_card_active": "সক্রিয়",
-    "stat_memorials": "স্মরণীয় ব্যক্তি",
-    "stat_places": "কবরস্থান",
-    "stat_generations": "প্রজন্ম",
-    "filter_all": "সকল",
-    "filter_parents": "পিতামাতা ও সন্তান",
-    "filter_grandparents": "দাদাদাদী/নানানানী",
-    "filter_relatives": "আত্মীয় ও বন্ধু",
-    "add_memorial": "প্রিয়জনকে যুক্ত করুন",
-    "resting_place": "কবরস্থান",
-    "view_tribute": "প্রোফাইল দেখুন",
-    "search_placeholder": "নাম, সম্পর্ক বা কবরস্থান দিয়ে খুঁজুন...",
-    "search_results": "অনুসন্ধানের ফলাফল",
-    "family_records": "পরিবারের প্রয়াত সদস্যদের তালিকা",
-    "records_found": "পাওয়া গেছে",
-    "records_recorded": "সংরক্ষিত",
-    "no_matching_records": "কোনো তথ্য পাওয়া যায়নি",
-    "try_searching_other": "অন্য কোনো নাম, সম্পর্ক বা কবরস্থানের নাম দিয়ে চেষ্টা করুন।"
-  },
-  "memorials": {
-    "directory_title": "মেমোরিয়াল ডিরেক্টরি",
-    "tab_family": "পরিবার",
-    "tab_others": "অন্যান্য",
-    "search_placeholder": "নাম, সম্পর্ক বা কবরস্থান দিয়ে খুঁজুন...",
-    "add_memorial": "প্রিয়জনকে যুক্ত করুন",
-    "no_memorials_title": "এখনও কোনো মেমোরিয়াল যুক্ত করা হয়নি",
-    "no_memorials_desc": "আপনার প্রয়াত প্রিয়জনদের স্মৃতি ও কবরের ঠিকানা সংরক্ষণ শুরু করুন।",
-    "no_family_title": "কোনো পারিবারিক রেকর্ড পাওয়া যায়নি",
-    "no_family_subtitle": "আপনার নিকটাত্মীয় বা পূর্বপুরুষদের তথ্য যুক্ত করুন।",
-    "no_others_title": "অন্যান্য কোনো প্রিয়জনের রেকর্ড পাওয়া যায়নি",
-    "no_others_subtitle": "আপনার শিক্ষক, মেন্টর বা প্রিয় বন্ধুদের তথ্য যুক্ত করুন।"
-  },
-  "places": {
-    "title": "কবরস্থান ও বিশ্রামস্থল",
-    "no_places_title": "কোনো কবরস্থান রেকর্ড করা নেই",
-    "no_places_desc": "মেমোরিয়ালে কবরস্থানের নাম, এলাকা বা প্লট নম্বর যুক্ত করলে এখানে তালিকা দেখতে পাবেন।",
-    "graves_count": "সংরক্ষিত কবর",
-    "view_map": "ম্যাপে দেখুন",
-    "resting_badge": "{} জন শায়িত",
-    "departed_loved_ones_here": "এখানে শায়িত প্রিয়জন:"
-  },
-  "duas": {
-    "title": "দোয়া ও স্মরণ",
-    "sync_tooltip": "ক্লাউড থেকে সিঙ্ক",
-    "adjust_font_size": "ফন্ট সাইজ পরিবর্তন",
-    "all": "সকল",
-    "parents": "পিতামাতা",
-    "ziyarat": "জিয়ারত",
-    "general": "সাধারণ",
-    "patience": "ধৈর্য",
-    "empty": "এই ক্যাটাগরিতে কোনো দোয়া পাওয়া যায়নি",
-    "font_size_title": "দোয়ার ফন্ট সাইজ",
-    "font_size_subtitle": "আরবি ও অর্থ অনুবাদের সাইজ পরিবর্তন করুন",
-    "live_preview": "সরাসরি প্রিভিউ",
-    "arabic_size": "আরবি স্ক্রিপ্ট সাইজ",
-    "translation_size": "অর্থ অনুবাদের সাইজ",
-    "small": "ছোট",
-    "normal": "স্বাভাবিক",
-    "medium": "মাঝারি",
-    "large": "বড়",
-    "extra": "অতিরিক্ত বড়",
-    "compact": "কমপ্যাক্ট",
-    "reset_default": "ডিফল্ট সাইজ",
-    "done": "সম্পন্ন",
-    "copy_dua": "দোয়া কপি করুন",
-    "mark_recited": "পাঠ সম্পন্ন",
-    "copied_toast": "দোয়া ক্লিপবোর্ডে কপি করা হয়েছে",
-    "recited_toast": "দোয়া পাঠ সম্পন্ন হয়েছে। আল্লাহ কবুল করুন।"
-  },
-  "settings": {
-    "title": "সেটিংস ও ব্যাকআপ",
-    "guest_title": "গেস্ট অ্যাকাউন্ট (অফলাইন মোড)",
-    "guest_desc": "আপনার তথ্য এই ফোনে নিরাপদে সংরক্ষিত আছে",
-    "cloud_title": "ক্লাউড সিঙ্ক চালু আছে • অটো ব্যাকআপ",
-    "sign_in_btn": "লগইন করুন / ক্লাউড সিঙ্ক",
-    "data_backup": "ডাটা ও ব্যাকআপ",
-    "export_title": "লোকাল ব্যাকআপ এক্সপোর্ট",
-    "export_desc": "মেমোরিয়াল ডাটাবেস JSON ফাইল হিসেবে সংরক্ষণ করুন",
-    "restore_title": "ব্যাকআপ থেকে রিস্টোর",
-    "restore_desc": "আগের সংরক্ষিত JSON ব্যাকআপ ফাইল ইমপোর্ট করুন",
-    "preferences": "পছন্দসমূহ",
-    "language_title": "Language (ভাষা)",
-    "language_desc": "English / বাংলা",
-    "select_language": "ভাষা নির্বাচন করুন / Select Language",
-    "english": "English (ইংরেজি)",
-    "bengali": "বাংলা (Bengali)",
-    "about_title": "মেমোরিয়াল কিপার সম্পর্কে",
-    "about_desc": "ভার্সন ১.০.০ (ফ্যামিলি জিনিয়ালজি সংস্করণ)",
-    "language_switched": "ভাষা পরিবর্তন করা হয়েছে"
-  },
-  "auth": {
-    "log_in": "লগইন",
-    "log_in_subtitle": "আপনার ইমেইল ও পাসওয়ার্ড লিখুন",
-    "email": "ইমেইল",
-    "email_required": "ইমেইল দেওয়া আবশ্যক",
-    "email_invalid": "একটি সঠিক ইমেইল লিখুন",
-    "password": "পাসওয়ার্ড",
-    "password_required": "পাসওয়ার্ড দেওয়া আবশ্যক",
-    "password_too_short": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে",
-    "remember_me": "আমাকে মনে রাখুন",
-    "forgot_password": "পাসওয়ার্ড ভুলে গেছেন?",
-    "login_button": "লগইন",
-    "dont_have_account": "অ্যাকাউন্ট নেই? ",
-    "sign_up": "সাইন আপ",
-    "sign_up_subtitle": "শুরু করতে একটি নতুন অ্যাকাউন্ট তৈরি করুন।",
-    "create_account": "অ্যাকাউন্ট তৈরি করুন",
-    "create_account_subtitle": "শুরু করতে একটি নতুন অ্যাকাউন্ট তৈরি করুন।",
-    "name": "নাম",
-    "name_required": "নাম দেওয়া আবশ্যক",
-    "confirm_password": "পাসওয়ার্ড নিশ্চিত করুন",
-    "confirm_password_required": "পাসওয়ার্ড নিশ্চিত করা আবশ্যক",
-    "passwords_do_not_match": "পাসওয়ার্ড দুটি মিলছে না",
-    "create_account_button": "অ্যাকাউন্ট তৈরি করুন",
-    "already_have_account": "ইতিমধ্যে অ্যাকাউন্ট আছে? ",
-    "sign_in": "সাইন ইন",
-    "back_to_login": "লগইনে ফিরে যান",
-    "or_continue_with": "অথবা অ্যাকাউন্টের মাধ্যমে এগিয়ে যান",
-    "forgot_password_title": "পাসওয়ার্ড ভুলে গেছেন",
-    "forgot_password_subtitle": "পাসওয়ার্ড রিসেট লিঙ্ক পেতে আপনার ইমেইল ঠিকানা দিন।",
-    "reset_link_sent": "পাসওয়ার্ড রিসেট লিঙ্ক আপনার ইমেইলে পাঠানো হয়েছে।"
-  },
-  "common": {
-    "save": "সংরক্ষণ করুন",
-    "cancel": "বাতিল",
-    "delete": "মুছে ফেলুন",
-    "edit": "সম্পাদনা",
-    "close": "বন্ধ করুন",
-    "back": "ফিরে যান",
-    "done": "সম্পন্ন",
-    "search": "অনুসন্ধান",
-    "confirm": "নিশ্চিত করুন"
-  }
-};
-static const Map<String,dynamic> _en = {
-  "shared": {
-    "get_started": "Get Started"
-  },
-  "nav": {
-    "home": "Home",
-    "memorials": "Memorials",
-    "places": "Places",
-    "duas": "Duas",
-    "settings": "Settings"
-  },
-  "onboarding": {
-    "onboarding_title_1": "Your Journey,\nPerfectly Planned",
-    "onboarding_subtitle_1": "Effortlessly create and organize your\ndream trips. Start exploring now!",
-    "onboarding_title_2": "Discover\nFriends Nearby",
-    "onboarding_subtitle_2": "See where your friends are traveling and\nexplore the world together.",
-    "onboarding_title_3": "Stay Updated\nwith Top Places",
-    "onboarding_subtitle_3": "Find trending destinations and must-see attractions,\nall tailored to enhance your travel plans."
-  },
-  "home": {
-    "home_title": "Memorial Keeper",
-    "app_tagline": "Keep their memory alive in prayer & love",
-    "dua_title": "Dua for Parents",
-    "dua_arabic": "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
-    "dua_translation": "\"My Lord, have mercy upon them as they brought me up [when I was] small.\"",
-    "recite_dua": "Recite Dua",
-    "duas_sent": "Duas Recited Today",
-    "sync_status_offline": "Offline Safe",
-    "sync_status_cloud": "Cloud Sync",
-    "sync_card_title": "Local Storage Protected",
-    "sync_card_subtitle": "Offline ready • Tap to manage cloud sync",
-    "sync_card_active": "Active",
-    "stat_memorials": "Memorials",
-    "stat_places": "Resting Places",
-    "stat_generations": "Generations",
-    "filter_all": "All",
-    "filter_parents": "Parents & Children",
-    "filter_grandparents": "Grandparents",
-    "filter_relatives": "Relatives & Friends",
-    "add_memorial": "Add Loved One",
-    "resting_place": "Resting Place",
-    "view_tribute": "View Profile",
-    "search_placeholder": "Search by name, relationship, or cemetery...",
-    "search_results": "Search Results",
-    "family_records": "Family Departed Records",
-    "records_found": "Found",
-    "records_recorded": "Recorded",
-    "no_matching_records": "No matching records found",
-    "try_searching_other": "Try searching with another name, relationship, or cemetery."
-  },
-  "memorials": {
-    "directory_title": "Memorial Directory",
-    "tab_family": "Family",
-    "tab_others": "Others",
-    "search_placeholder": "Search by name, relation, or cemetery...",
-    "add_memorial": "Add Loved One",
-    "no_memorials_title": "No Memorials Recorded Yet",
-    "no_memorials_desc": "Start preserving the memories and resting places of your departed loved ones.",
-    "no_family_title": "No family records found",
-    "no_family_subtitle": "Add your close relatives and ancestors.",
-    "no_others_title": "No acquaintances or friends found",
-    "no_others_subtitle": "Add teachers, mentors, or dear friends."
-  },
-  "places": {
-    "title": "Resting Places",
-    "no_places_title": "No Resting Places Recorded Yet",
-    "no_places_desc": "Add cemetery name, area, or plot details when adding or editing a memorial to see them mapped here.",
-    "graves_count": "Recorded Graves",
-    "view_map": "View on Map",
-    "resting_badge": "{} Resting",
-    "departed_loved_ones_here": "Departed Loved Ones Here:"
-  },
-  "duas": {
-    "title": "Duas & Remembrance",
-    "sync_tooltip": "Sync from Cloud",
-    "adjust_font_size": "Adjust Font Size",
-    "all": "All",
-    "parents": "Parents",
-    "ziyarat": "Ziyarat",
-    "general": "General",
-    "patience": "Patience",
-    "empty": "No Duas found in this category",
-    "font_size_title": "Dua Font Size",
-    "font_size_subtitle": "Customize Arabic & translation size",
-    "live_preview": "LIVE PREVIEW",
-    "arabic_size": "Arabic Script Size",
-    "translation_size": "Translation Size",
-    "small": "Small",
-    "normal": "Normal",
-    "medium": "Medium",
-    "large": "Large",
-    "extra": "Extra",
-    "compact": "Compact",
-    "reset_default": "Reset to Default",
-    "done": "Done",
-    "copy_dua": "Copy Dua",
-    "mark_recited": "Mark Recited",
-    "copied_toast": "Dua copied to clipboard",
-    "recited_toast": "Dua recited. May Allah accept."
-  },
-  "settings": {
-    "title": "Settings & Cloud Backup",
-    "guest_title": "Guest Account (Offline Mode)",
-    "guest_desc": "Your records are stored securely on this phone",
-    "cloud_title": "Cloud Sync Enabled • Auto Backup",
-    "sign_in_btn": "Sign In / Sync with Cloud",
-    "data_backup": "DATA & BACKUP",
-    "export_title": "Export Local Backup",
-    "export_desc": "Export memorial database as JSON file",
-    "restore_title": "Restore from Backup",
-    "restore_desc": "Import previous JSON backup file",
-    "preferences": "PREFERENCES",
-    "language_title": "Language (ভাষা)",
-    "language_desc": "English / বাংলা",
-    "select_language": "Select Language / ভাষা নির্বাচন",
-    "english": "English",
-    "bengali": "বাংলা (Bengali)",
-    "about_title": "About Memorial Keeper",
-    "about_desc": "Version 1.0.0 (Family Genealogy Edition)",
-    "language_switched": "Language changed successfully"
-  },
-  "auth": {
-    "log_in": "Log in",
-    "log_in_subtitle": "Enter your email and password",
-    "email": "Email",
-    "email_required": "Email is required",
-    "email_invalid": "Enter a valid email",
-    "password": "Password",
-    "password_required": "Password is required",
-    "password_too_short": "Password must be at least 6 characters",
-    "remember_me": "Remember me",
-    "forgot_password": "Forgot Password",
-    "login_button": "Login",
-    "dont_have_account": "Don't have an account? ",
-    "sign_up": "Sign Up",
-    "sign_up_subtitle": "Create a new account to get started.",
-    "create_account": "Create Account",
-    "create_account_subtitle": "Create a new account to get started.",
-    "name": "Name",
-    "name_required": "Name is required",
-    "confirm_password": "Confirm Password",
-    "confirm_password_required": "Confirm password is required",
-    "passwords_do_not_match": "Passwords do not match",
-    "create_account_button": "Create Account",
-    "already_have_account": "Already have an account? ",
-    "sign_in": "Sign In",
-    "back_to_login": "Back to Login",
-    "or_continue_with": "Or Continue With Account",
-    "forgot_password_title": "Forgot Password",
-    "forgot_password_subtitle": "Enter your email address to receive a reset link\nand regain access to your account.",
-    "reset_link_sent": "Password reset link sent to your email."
-  },
-  "common": {
-    "save": "Save",
-    "cancel": "Cancel",
-    "delete": "Delete",
-    "edit": "Edit",
-    "close": "Close",
-    "back": "Back",
-    "done": "Done",
-    "search": "Search",
-    "confirm": "Confirm"
-  }
-};
-static const Map<String, Map<String,dynamic>> mapLocales = {"bn": _bn, "en": _en};
 }

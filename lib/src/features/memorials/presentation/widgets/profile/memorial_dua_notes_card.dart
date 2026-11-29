@@ -55,7 +55,7 @@ class _MemorialDuaNotesCardState extends State<MemorialDuaNotesCard> {
               SizedBox(width: 10.w),
               Expanded(
                 child: Text(
-                  'Dua & Remembrance',
+                  'memorial.dua_remembrance'.tr(),
                   style: tt.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: cs.onSurface,
@@ -96,7 +96,7 @@ class _MemorialDuaNotesCardState extends State<MemorialDuaNotesCard> {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  '"Indeed to Allah we belong, and to Him we return."',
+                  'memorial.inna_lillah_translation'.tr(),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 11.sp,
@@ -112,7 +112,7 @@ class _MemorialDuaNotesCardState extends State<MemorialDuaNotesCard> {
               memorial.notesOrDua!.trim().isNotEmpty) ...[
             SizedBox(height: 12.h),
             Text(
-              'Family Memorial Notes:',
+              'memorial.family_notes'.tr(),
               style: TextStyle(
                 fontSize: 11.5.sp,
                 fontWeight: FontWeight.w700,
@@ -138,7 +138,7 @@ class _MemorialDuaNotesCardState extends State<MemorialDuaNotesCard> {
               setState(() => _duaCount++);
               showGlobalToast(
                 message:
-                    'May Allah accept your prayer for ${memorial.fullName}',
+                    'memorial.prayer_accepted'.tr(namedArgs: {'name': memorial.fullName}),
                 status: 'success',
               );
             },
@@ -159,7 +159,7 @@ class _MemorialDuaNotesCardState extends State<MemorialDuaNotesCard> {
                   SizedBox(width: 8.w),
                   Expanded(
                     child: Text(
-                      'Send silent prayer for their soul',
+                      'memorial.send_prayer'.tr(),
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w600,
@@ -178,7 +178,7 @@ class _MemorialDuaNotesCardState extends State<MemorialDuaNotesCard> {
                         borderRadius: BorderRadius.circular(10.r),
                       ),
                       child: Text(
-                        '$_duaCount sent',
+                        'memorial.duas_sent_count'.tr(namedArgs: {'count': '$_duaCount'}),
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 10.sp,
