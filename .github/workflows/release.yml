@@ -1,4 +1,8 @@
-name: Build & Release APK
+name: Build & Release
+
+# Runs when work lands on main (e.g. merging the shahednoor PR).
+# Builds Android and Windows in parallel, then publishes one GitHub Release
+# with the APK and the Windows zip. Pushes to other branches build nothing.
 
 on:
   push:
@@ -15,26 +19,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  release:
-    name: Build & Publish Release
+  version:
+    name: Read version
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-
+    outputs:
+      tag: ${{ steps.get_version.outputs.TAG_NAME }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Extract version from pubspec.yaml
         id: get_version
         run: |
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: //' | sed 's/[[:space:]]//g' | cut -d'+' -f1 | tr -d '"' | tr -d "'")
-          TAG_NAME="v$VERSION"
-          echo "VERSION=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "TAG_NAME=$TAG_NAME" >> "$GITHUB_OUTPUT"
-          echo "Extracted Version: $VERSION"
-          echo "Target Release Tag: $TAG_NAME"
+          echo "TAG_NAME=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Target Release Tag: v$VERSION"
+
+  android:
+    name: Build Android APK
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -52,6 +60,7 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      # ENV_FILE must hold public values only: .env ships inside the app.
       - name: Set up .env file
         env:
           ENV_CONTENT: ${{ secrets.ENV_FILE }}
@@ -61,32 +70,112 @@ jobs:
             exit 1
           fi
           echo "$ENV_CONTENT" > .env
-          echo "✓ Successfully configured .env from GitHub Secrets."
 
       - name: Build Android Release APK
         run: flutter build apk --release
 
-      - name: Prepare APK artifact
+      - name: Rename APK
         run: |
-          mkdir -p release-artifacts
-          cp build/app/outputs/flutter-apk/app-release.apk "release-artifacts/memorial-keeper-${{ steps.get_version.outputs.TAG_NAME }}.apk"
+          mkdir -p out
+          cp build/app/outputs/flutter-apk/app-release.apk "out/memorial-keeper-${{ needs.version.outputs.tag }}.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: out/*.apk
+          retention-days: 3
+
+  windows:
+    name: Build Windows app
+    needs: version
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Set up .env file
+        shell: bash
+        env:
+          ENV_CONTENT: ${{ secrets.ENV_FILE }}
+        run: |
+          if [ -z "$ENV_CONTENT" ]; then
+            echo "::error::GitHub Secret 'ENV_FILE' is missing or empty! Add it in Repository Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          echo "$ENV_CONTENT" > .env
+
+      # Desktop Google Sign-In client (Google treats desktop client secrets as
+      # non-confidential). Without these the app shows "not configured".
+      - name: Add Google desktop OAuth client to .env
+        shell: bash
+        env:
+          GOOGLE_DESKTOP_CLIENT_ID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
+          GOOGLE_DESKTOP_CLIENT_SECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
+        run: |
+          if [ -z "$GOOGLE_DESKTOP_CLIENT_ID" ] || [ -z "$GOOGLE_DESKTOP_CLIENT_SECRET" ]; then
+            echo "::warning::GOOGLE_DESKTOP_CLIENT_ID / GOOGLE_DESKTOP_CLIENT_SECRET secrets not set; Google sign-in will be unavailable on Windows."
+          else
+            printf '\nGOOGLE_DESKTOP_CLIENT_ID=%s\nGOOGLE_DESKTOP_CLIENT_SECRET=%s\n' \
+              "$GOOGLE_DESKTOP_CLIENT_ID" "$GOOGLE_DESKTOP_CLIENT_SECRET" >> .env
+          fi
+
+      - name: Build Windows release
+        run: flutter build windows --release
+
+      # 7-Zip keeps dotfiles, so data/flutter_assets/.env stays in the zip.
+      - name: Zip Windows build
+        shell: bash
+        run: |
+          mkdir -p out
+          cd build/windows/x64/runner/Release
+          7z a -tzip "../../../../../out/memorial-keeper-${{ needs.version.outputs.tag }}-windows-x64.zip" .
+
+      - name: Upload Windows zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-zip
+          path: out/*.zip
+          retention-days: 3
+
+  release:
+    name: Publish GitHub Release
+    needs: [version, android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download builds
+        uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          merge-multiple: true
 
       - name: Delete previous release and tag
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Find the existing latest release tag
           PREV_TAG=$(gh release list --limit 1 --json tagName --jq '.[0].tagName // empty')
           if [ -n "$PREV_TAG" ]; then
-            echo "Found previous release: $PREV_TAG. Deleting release and associated tag..."
+            echo "Deleting previous release $PREV_TAG"
             gh release delete "$PREV_TAG" --cleanup-tag -y || true
             git push --delete origin "$PREV_TAG" 2>/dev/null || true
-          else
-            echo "No previous release found."
           fi
 
-          # If the new target tag already exists, ensure it is cleaned up before recreating
-          NEW_TAG="${{ steps.get_version.outputs.TAG_NAME }}"
+          NEW_TAG="${{ needs.version.outputs.tag }}"
           if gh release view "$NEW_TAG" > /dev/null 2>&1; then
             echo "Target tag $NEW_TAG already exists. Cleaning up before recreation..."
             gh release delete "$NEW_TAG" --cleanup-tag -y || true
@@ -97,9 +186,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${{ steps.get_version.outputs.TAG_NAME }}"
-          APK_PATH="release-artifacts/memorial-keeper-${TAG}.apk"
-
-          gh release create "$TAG" "$APK_PATH" \
+          TAG="${{ needs.version.outputs.tag }}"
+          ls -la release-artifacts
+          gh release create "$TAG" release-artifacts/* \
             --title "Release $TAG" \
             --generate-notes
