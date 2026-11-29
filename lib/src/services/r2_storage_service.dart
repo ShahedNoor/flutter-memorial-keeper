@@ -1,7 +1,6 @@
-import 'dart:convert';
 import 'dart:io';
-import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:fpdart/fpdart.dart';
 
@@ -33,7 +32,11 @@ class R2UploadResult {
       'R2UploadResult(publicUrl: $publicUrl, storageKey: $storageKey, size: $bytesLength)';
 }
 
-/// Service for managing Cloudflare R2 object storage via AWS SigV4 S3 protocol.
+/// Service for managing Cloudflare R2 object storage through the
+/// `memorial-keeper-storage` Worker (see `cloudflare/r2-worker/`).
+///
+/// The app never holds R2 credentials: it sends the user's Firebase ID token,
+/// and the Worker only allows writes under `memorialkeeper/users/{uid}/`.
 ///
 /// Multi-project ready:
 /// All objects are namespaced by project (default: `memorialkeeper/`), owner user ID,
@@ -56,29 +59,33 @@ class R2StorageService {
   /// Project namespace prefix to avoid bucket key collisions across projects.
   static const String projectNamespace = 'memorialkeeper';
 
-  String get _accountId =>
-      dotenv.get('R2_ACCOUNT_ID', fallback: '08cb6e9bc0279cf05048e9cea5e29103');
-
-  String get _bucketName =>
-      dotenv.get('R2_BUCKET_NAME', fallback: 'memorial-keeper');
-
-  String get _accessKeyId =>
-      dotenv.get('R2_ACCESS_KEY_ID', fallback: 'cdb0e997891bf6856d288c1347b9f863');
-
-  String get _secretAccessKey => dotenv.get(
-        'R2_SECRET_ACCESS_KEY',
-        fallback: 'e3d2f3ab2e33f8f0017777c69e4a4932de0064f66a8f5530d976da1505aa556e',
-      );
-
-  String get _publicBaseUrl {
-    final raw = dotenv.get(
-      'R2_PUBLIC_URL',
-      fallback: 'https://pub-18cf0928a89b4c3ca67bee142cc602ad.r2.dev',
-    );
+  String get _workerUrl {
+    final raw = dotenv.maybeGet('R2_WORKER_URL') ?? '';
+    if (raw.isEmpty) {
+      throw const ServerFailure('Photo storage is not configured (R2_WORKER_URL).');
+    }
     return raw.endsWith('/') ? raw.substring(0, raw.length - 1) : raw;
   }
 
-  String get _s3Host => '$_accountId.r2.cloudflarestorage.com';
+  String get _publicBaseUrl {
+    final raw = dotenv.maybeGet('R2_PUBLIC_URL') ?? '';
+    return raw.endsWith('/') ? raw.substring(0, raw.length - 1) : raw;
+  }
+
+  String _objectUrl(String key) =>
+      '$_workerUrl/objects/${key.split('/').map(Uri.encodeComponent).join('/')}';
+
+  Future<Map<String, String>> _authHeaders() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      throw const ServerFailure('Sign in to upload or delete photos.');
+    }
+    final token = await user.getIdToken();
+    if (token == null || token.isEmpty) {
+      throw const ServerFailure('Could not get a sign-in token.');
+    }
+    return {'Authorization': 'Bearer $token'};
+  }
 
   /// Generates a standardized storage key for a user avatar.
   /// Format: `memorialkeeper/users/{userId}/avatar/profile_{timestamp}.{ext}`
@@ -108,15 +115,9 @@ class R2StorageService {
     final trimmed = url.trim();
 
     // Check public URL prefix
-    if (trimmed.startsWith(_publicBaseUrl)) {
+    if (_publicBaseUrl.isNotEmpty && trimmed.startsWith(_publicBaseUrl)) {
       final key = trimmed.substring(_publicBaseUrl.length);
       return key.startsWith('/') ? key.substring(1) : key;
-    }
-
-    // Check S3 host path style: https://<host>/<bucket>/<key>
-    final s3Prefix = 'https://$_s3Host/$_bucketName/';
-    if (trimmed.startsWith(s3Prefix)) {
-      return trimmed.substring(s3Prefix.length);
     }
 
     // If it doesn't look like an HTTP URL, assume it's already a relative storage key
@@ -221,7 +222,7 @@ class R2StorageService {
   }
 
   // ---------------------------------------------------------------------------
-  // AWS Signature Version 4 (SigV4) Implementation
+  // Worker calls
   // ---------------------------------------------------------------------------
 
   Future<R2UploadResult> _performUpload({
@@ -229,68 +230,24 @@ class R2StorageService {
     required Uint8List bytes,
     required String contentType,
   }) async {
-    final host = _s3Host;
-    final bucket = _bucketName;
-    final encodedKey = key.split('/').map(Uri.encodeComponent).join('/');
-    final canonicalUri = '/$bucket/$encodedKey';
-
-    final now = DateTime.now().toUtc();
-    final amzDate = _formatAmzDate(now);
-    final dateStamp = _formatDateStamp(now);
-    final payloadHash = sha256.convert(bytes).toString();
-
-    const signedHeaders = 'content-type;host;x-amz-content-sha256;x-amz-date';
-    final canonicalHeaders =
-        'content-type:$contentType\nhost:$host\nx-amz-content-sha256:$payloadHash\nx-amz-date:$amzDate\n';
-
-    final canonicalRequest = [
-      'PUT',
-      canonicalUri,
-      '', // empty query string
-      canonicalHeaders,
-      signedHeaders,
-      payloadHash,
-    ].join('\n');
-
-    final credentialScope = '$dateStamp/auto/s3/aws4_request';
-    final stringToSign = [
-      'AWS4-HMAC-SHA256',
-      amzDate,
-      credentialScope,
-      sha256.convert(utf8.encode(canonicalRequest)).toString(),
-    ].join('\n');
-
-    final signingKey = _getSignatureKey(_secretAccessKey, dateStamp, 'auto', 's3');
-    final signature = Hmac(sha256, signingKey)
-        .convert(utf8.encode(stringToSign))
-        .toString();
-
-    final authHeader =
-        'AWS4-HMAC-SHA256 Credential=$_accessKeyId/$credentialScope, SignedHeaders=$signedHeaders, Signature=$signature';
-
     final response = await _dio.put<void>(
-      'https://$host$canonicalUri',
+      _objectUrl(key),
       data: Stream.fromIterable([bytes]),
       options: Options(
         headers: {
+          ...await _authHeaders(),
           'Content-Type': contentType,
-          'Host': host,
-          'x-amz-date': amzDate,
-          'x-amz-content-sha256': payloadHash,
-          'Authorization': authHeader,
           'Content-Length': bytes.length.toString(),
         },
       ),
     );
 
     if (response.statusCode != 200 && response.statusCode != 201) {
-      throw ServerFailure('R2 upload failed with status ${response.statusCode}');
+      throw ServerFailure('Photo upload failed with status ${response.statusCode}');
     }
 
-    final publicUrl = '$_publicBaseUrl/$key';
-
     return R2UploadResult(
-      publicUrl: publicUrl,
+      publicUrl: '$_publicBaseUrl/$key',
       storageKey: key,
       bytesLength: bytes.length,
       contentType: contentType,
@@ -298,89 +255,11 @@ class R2StorageService {
   }
 
   Future<bool> _performDelete({required String key}) async {
-    final host = _s3Host;
-    final bucket = _bucketName;
-    final encodedKey = key.split('/').map(Uri.encodeComponent).join('/');
-    final canonicalUri = '/$bucket/$encodedKey';
-
-    final now = DateTime.now().toUtc();
-    final amzDate = _formatAmzDate(now);
-    final dateStamp = _formatDateStamp(now);
-    final payloadHash = sha256.convert(const []).toString();
-
-    const signedHeaders = 'host;x-amz-content-sha256;x-amz-date';
-    final canonicalHeaders =
-        'host:$host\nx-amz-content-sha256:$payloadHash\nx-amz-date:$amzDate\n';
-
-    final canonicalRequest = [
-      'DELETE',
-      canonicalUri,
-      '',
-      canonicalHeaders,
-      signedHeaders,
-      payloadHash,
-    ].join('\n');
-
-    final credentialScope = '$dateStamp/auto/s3/aws4_request';
-    final stringToSign = [
-      'AWS4-HMAC-SHA256',
-      amzDate,
-      credentialScope,
-      sha256.convert(utf8.encode(canonicalRequest)).toString(),
-    ].join('\n');
-
-    final signingKey = _getSignatureKey(_secretAccessKey, dateStamp, 'auto', 's3');
-    final signature = Hmac(sha256, signingKey)
-        .convert(utf8.encode(stringToSign))
-        .toString();
-
-    final authHeader =
-        'AWS4-HMAC-SHA256 Credential=$_accessKeyId/$credentialScope, SignedHeaders=$signedHeaders, Signature=$signature';
-
     final response = await _dio.delete<void>(
-      'https://$host$canonicalUri',
-      options: Options(
-        headers: {
-          'Host': host,
-          'x-amz-date': amzDate,
-          'x-amz-content-sha256': payloadHash,
-          'Authorization': authHeader,
-        },
-      ),
+      _objectUrl(key),
+      options: Options(headers: await _authHeaders()),
     );
-
     return response.statusCode == 200 || response.statusCode == 204;
-  }
-
-  String _formatAmzDate(DateTime dt) {
-    return '${dt.year.toString().padLeft(4, '0')}'
-        '${dt.month.toString().padLeft(2, '0')}'
-        '${dt.day.toString().padLeft(2, '0')}T'
-        '${dt.hour.toString().padLeft(2, '0')}'
-        '${dt.minute.toString().padLeft(2, '0')}'
-        '${dt.second.toString().padLeft(2, '0')}Z';
-  }
-
-  String _formatDateStamp(DateTime dt) {
-    return '${dt.year.toString().padLeft(4, '0')}'
-        '${dt.month.toString().padLeft(2, '0')}'
-        '${dt.day.toString().padLeft(2, '0')}';
-  }
-
-  List<int> _hmacSha256(List<int> key, List<int> data) {
-    return Hmac(sha256, key).convert(data).bytes;
-  }
-
-  List<int> _getSignatureKey(
-    String key,
-    String dateStamp,
-    String regionName,
-    String serviceName,
-  ) {
-    final kDate = _hmacSha256(utf8.encode('AWS4$key'), utf8.encode(dateStamp));
-    final kRegion = _hmacSha256(kDate, utf8.encode(regionName));
-    final kService = _hmacSha256(kRegion, utf8.encode(serviceName));
-    return _hmacSha256(kService, utf8.encode('aws4_request'));
   }
 
   String _resolveExtension(String path) {
