@@ -137,9 +137,12 @@ class MemorialProfileHeader extends StatelessWidget {
                           child: SafeArea(
                             bottom: false,
                             child: Padding(
+                              // IconButtons carry 4px of tap-target padding,
+                              // so 4 here puts the back button 8px from the
+                              // edge — the same spot as the Add/Edit AppBar.
                               padding: EdgeInsets.symmetric(
-                                horizontal: 14.w,
-                                vertical: 8.h,
+                                horizontal: 4.w,
+                                vertical: 4.h,
                               ),
                               child: Row(
                                 children: [
@@ -162,7 +165,8 @@ class MemorialProfileHeader extends StatelessWidget {
                                         : 'memorial.add_favorite'.tr(),
                                     onPressed: onToggleFavorite,
                                   ),
-                                  SizedBox(width: 8.w),
+                                  // No spacer: the two tap-target paddings
+                                  // already leave an 8px gap between circles.
                                   _buildCircleButton(
                                     icon: Icons.delete_outline_rounded,
                                     tooltip: 'memorial.delete_memorial'.tr(),
@@ -397,28 +401,27 @@ class MemorialProfileHeader extends StatelessWidget {
     Color iconColor = Colors.white,
     bool isLoading = false,
   }) {
-    return Container(
-      width: 38.r,
-      height: 38.r,
-      decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.45),
-        shape: BoxShape.circle,
+    // Same default IconButton metrics as the Add/Edit screen's AppBar back
+    // button (40×40 visual, 24px icon, 48px tap target). The dark fill lives
+    // on the button itself, and the white foreground makes the hover/press
+    // overlay white so the tap effect is visible over the dark cover.
+    return IconButton(
+      tooltip: tooltip,
+      onPressed: onPressed,
+      style: IconButton.styleFrom(
+        backgroundColor: Colors.black.withValues(alpha: 0.45),
+        foregroundColor: Colors.white,
       ),
-      child: IconButton(
-        tooltip: tooltip,
-        padding: EdgeInsets.zero,
-        icon: isLoading
-            ? SizedBox(
-                width: 16.r,
-                height: 16.r,
-                child: const CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Colors.white,
-                ),
-              )
-            : AppIcon(icon: icon, color: iconColor, size: 19.sp),
-        onPressed: onPressed,
-      ),
+      icon: isLoading
+          ? SizedBox(
+              width: 16.r,
+              height: 16.r,
+              child: const CircularProgressIndicator(
+                strokeWidth: 2,
+                color: Colors.white,
+              ),
+            )
+          : AppIcon(icon: icon, color: iconColor),
     );
   }
 }
