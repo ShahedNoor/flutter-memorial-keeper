@@ -1,0 +1,56 @@
+name: Build Windows App
+
+# Builds the Windows desktop app on a GitHub-hosted Windows runner
+# (Visual Studio is preinstalled there), so no local Visual Studio is needed.
+# Download the result from the run's "Artifacts" section.
+
+on:
+  push:
+    branches:
+      - main
+      - shahednoor
+  workflow_dispatch:
+
+concurrency:
+  group: windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-windows:
+    name: Build Windows Release
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Set up .env file
+        shell: bash
+        env:
+          ENV_CONTENT: ${{ secrets.ENV_FILE }}
+        run: |
+          if [ -z "$ENV_CONTENT" ]; then
+            echo "::error::GitHub Secret 'ENV_FILE' is missing or empty! Add it in Repository Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          echo "$ENV_CONTENT" > .env
+
+      - name: Build Windows release
+        run: flutter build windows --release
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: memorial-keeper-windows
+          path: build/windows/x64/runner/Release/
+          retention-days: 14

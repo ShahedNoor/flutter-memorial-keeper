@@ -36,10 +36,7 @@ class DefaultFirebaseOptions {
           'you can reconfigure this by running the FlutterFire CLI again.',
         );
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -58,5 +55,15 @@ class DefaultFirebaseOptions {
     messagingSenderId: '1081913766740',
     projectId: 'memorial-keeper',
     storageBucket: 'memorial-keeper.firebasestorage.app',
+  );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyDJbXq2fWTYxTGPNnqTYLyC-FyVAElwy8Y',
+    appId: '1:1081913766740:web:4d59ed39c3da7217dfcec1',
+    messagingSenderId: '1081913766740',
+    projectId: 'memorial-keeper',
+    authDomain: 'memorial-keeper.firebaseapp.com',
+    storageBucket: 'memorial-keeper.firebasestorage.app',
+    measurementId: 'G-N2JY0SSVCF',
   );
 }
