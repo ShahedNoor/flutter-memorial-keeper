@@ -1,7 +1,10 @@
 import 'dart:convert';
+import 'dart:io' show Platform;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart'
+    show databaseFactoryFfi, sqfliteFfiInit;
 import 'package:uuid/uuid.dart';
 
 class LocalDatabaseService {
@@ -22,8 +25,18 @@ class LocalDatabaseService {
   }
 
   Future<Database> _initDatabase() async {
-    final docsDir = await getApplicationDocumentsDirectory();
-    final dbPath = p.join(docsDir.path, _dbName);
+    // sqflite has no desktop implementation; use the FFI-backed factory there.
+    // Desktop also stores the DB in app-support (AppData) rather than the
+    // user's visible Documents folder.
+    final isDesktop = Platform.isWindows || Platform.isLinux || Platform.isMacOS;
+    if (isDesktop) {
+      sqfliteFfiInit();
+      databaseFactory = databaseFactoryFfi;
+    }
+    final baseDir = isDesktop
+        ? await getApplicationSupportDirectory()
+        : await getApplicationDocumentsDirectory();
+    final dbPath = p.join(baseDir.path, _dbName);
 
     return await openDatabase(
       dbPath,

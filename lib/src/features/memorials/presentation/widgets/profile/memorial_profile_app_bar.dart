@@ -67,7 +67,7 @@ class MemorialProfileAppBar extends StatelessWidget {
             shape: BoxShape.circle,
           ),
           child: IconButton(
-            tooltip: 'Share Tribute Card',
+            tooltip: 'memorial.share_tribute_card'.tr(),
             icon: isSharing
                 ? SizedBox(
                     width: 16.r,
@@ -97,8 +97,8 @@ class MemorialProfileAppBar extends StatelessWidget {
           ),
           child: IconButton(
             tooltip: memorial.isFavorite
-                ? 'Remove from Favorites'
-                : 'Add to Favorites',
+                ? 'memorial.remove_favorite'.tr()
+                : 'memorial.add_favorite'.tr(),
             icon: Icon(
               memorial.isFavorite
                   ? Icons.favorite_rounded
@@ -143,7 +143,7 @@ class MemorialProfileAppBar extends StatelessWidget {
                     ),
                     SizedBox(width: 10.w),
                     Text(
-                      'Delete Memorial',
+                      'memorial.delete_memorial'.tr(),
                       style: TextStyle(
                         color: Colors.redAccent,
                         fontSize: 13.sp,

@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:memorialkeeper/firebase_options.dart';
 
 class AppConfig {
   AppConfig._();
@@ -15,7 +16,10 @@ class AppConfig {
   static String get baseUrl => _getBaseUrl();
 
   static Future<void> init() async {
-    await Firebase.initializeApp();
+    // Explicit options are required on Windows (no google-services.json there).
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
     dio = Dio(
       BaseOptions(
         baseUrl: _getBaseUrl(),

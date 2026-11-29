@@ -167,7 +167,7 @@ class _GraveMapPickerSheetState extends State<GraveMapPickerSheet> {
       }
       if (!silent) {
         showGlobalToast(
-            message: 'Centered on your GPS location', status: 'success');
+            message: 'memorial.centered_on_gps'.tr(), status: 'success');
       }
     }
   }
@@ -282,7 +282,7 @@ class _GraveMapPickerSheetState extends State<GraveMapPickerSheet> {
                         borderRadius: BorderRadius.circular(12.r),
                       ),
                       child: Text(
-                        'Target Plot',
+                        'memorial.target_plot'.tr(),
                         style: TextStyle(
                           color: cs.onInverseSurface,
                           fontSize: 10.sp,
@@ -378,7 +378,7 @@ class _GraveMapPickerSheetState extends State<GraveMapPickerSheet> {
                                   onSubmitted: _performSearch,
                                   decoration: InputDecoration(
                                     hintText:
-                                        'Search cemetery, city, or area...',
+                                        'memorial.search_cemetery_hint'.tr(),
                                     hintStyle: tt.bodyMedium?.copyWith(
                                       color: cs.onSurfaceVariant
                                           .withValues(alpha: 0.7),
@@ -468,7 +468,7 @@ class _GraveMapPickerSheetState extends State<GraveMapPickerSheet> {
                                 child: Row(
                                   children: [
                                     Text(
-                                      'SUGGESTIONS',
+                                      'memorial.suggestions'.tr(),
                                       style: TextStyle(
                                         fontSize: 10.sp,
                                         fontWeight: FontWeight.w700,
@@ -479,7 +479,7 @@ class _GraveMapPickerSheetState extends State<GraveMapPickerSheet> {
                                     ),
                                     const Spacer(),
                                     Text(
-                                      '${_searchResults.length} found',
+                                      'memorial.found_count'.tr(namedArgs: {'count': '${_searchResults.length}'}),
                                       style: TextStyle(
                                         fontSize: 10.sp,
                                         fontWeight: FontWeight.w500,
@@ -587,7 +587,7 @@ class _GraveMapPickerSheetState extends State<GraveMapPickerSheet> {
                                                                         6.r),
                                                           ),
                                                           child: Text(
-                                                            'Cemetery',
+                                                            'memorial.cemetery'.tr(),
                                                             style: TextStyle(
                                                               fontSize: 9.5.sp,
                                                               fontWeight:
@@ -684,8 +684,8 @@ class _GraveMapPickerSheetState extends State<GraveMapPickerSheet> {
                     ),
                   ),
                   tooltip: _currentLayer == MapLayerType.streets
-                      ? 'Switch to Satellite View'
-                      : 'Switch to Streets View',
+                      ? 'memorial.switch_satellite'.tr()
+                      : 'memorial.switch_streets'.tr(),
                   onPressed: () {
                     setState(() {
                       _currentLayer = _currentLayer == MapLayerType.streets
@@ -715,8 +715,8 @@ class _GraveMapPickerSheetState extends State<GraveMapPickerSheet> {
                     ),
                   ),
                   tooltip: widget.isReadOnly
-                      ? 'Center on Resting Place'
-                      : 'My GPS Location',
+                      ? 'memorial.center_resting_place'.tr()
+                      : 'memorial.my_gps_location'.tr(),
                   onPressed: widget.isReadOnly
                       ? () {
                           if (widget.initialLat != null &&
@@ -818,8 +818,8 @@ class _GraveMapPickerSheetState extends State<GraveMapPickerSheet> {
                     children: [
                       Text(
                         widget.title != null && widget.title!.trim().isNotEmpty
-                            ? '${widget.title}\'s Resting Place'
-                            : 'Resting Place Map',
+                            ? 'memorial.resting_place_of'.tr(namedArgs: {'name': widget.title ?? ''})
+                            : 'memorial.resting_place_map'.tr(),
                         style: TextStyle(
                           fontSize: 12.5.sp,
                           fontWeight: FontWeight.bold,
@@ -906,8 +906,8 @@ class _GraveMapPickerSheetState extends State<GraveMapPickerSheet> {
                       widget.subtitle != null && widget.subtitle!.trim().isNotEmpty
                           ? widget.subtitle!
                           : (widget.title != null
-                              ? '${widget.title}\'s Resting Place'
-                              : 'Resting Place Location'),
+                              ? 'memorial.resting_place_of'.tr(namedArgs: {'name': widget.title ?? ''})
+                              : 'memorial.resting_place_location'.tr()),
                       style: TextStyle(
                         fontSize: 13.sp,
                         fontWeight: FontWeight.bold,
@@ -949,13 +949,13 @@ class _GraveMapPickerSheetState extends State<GraveMapPickerSheet> {
                   lat,
                   lng,
                   label: widget.title != null
-                      ? '${widget.title} Resting Place'
+                      ? 'memorial.resting_place_of'.tr(namedArgs: {'name': widget.title ?? ''})
                       : null,
                 );
               },
               icon: Icon(Icons.navigation_rounded, size: 18.sp),
               label: Text(
-                'Open Turn-by-turn Navigation',
+                'memorial.open_navigation'.tr(),
                 style: TextStyle(
                   fontSize: 13.5.sp,
                   fontWeight: FontWeight.bold,
@@ -1014,7 +1014,7 @@ class _GraveMapPickerSheetState extends State<GraveMapPickerSheet> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Selected Coordinates',
+                      'memorial.selected_coordinates'.tr(),
                       style: TextStyle(
                         fontSize: 11.sp,
                         color: cs.onSurfaceVariant,
@@ -1061,7 +1061,7 @@ class _GraveMapPickerSheetState extends State<GraveMapPickerSheet> {
               );
             },
             child: Text(
-              'Confirm Resting Place Location',
+              'memorial.confirm_location'.tr(),
               style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold),
             ),
           ),

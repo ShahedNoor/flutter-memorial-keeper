@@ -1,10 +1,12 @@
 import 'dart:io';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../../../../shared/helpers/image_helper.dart';
 import '../../domain/entities/memorial.dart';
 import 'share_privacy_sheet.dart';
+import '../l10n/memorial_l10n.dart';
 
 /// Dignified, high-resolution tribute card rendered for sharing on social apps (WhatsApp, Facebook, etc.).
 class MemorialShareCard extends StatelessWidget {
@@ -19,11 +21,7 @@ class MemorialShareCard extends StatelessWidget {
 
   String _formatDate(DateTime? dt) {
     if (dt == null) return '';
-    const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
-    ];
-    return '${dt.day} ${months[dt.month - 1]} ${dt.year}';
+    return '${dt.day} ${localizedMonth(dt.month)} ${dt.year}';
   }
 
   @override
@@ -98,7 +96,7 @@ class MemorialShareCard extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 10.w),
                 child: Text(
-                  'IN LOVING MEMORY',
+                  'memorial.in_loving_memory'.tr(),
                   style: TextStyle(
                     color: const Color(0xFFD4AF37),
                     fontSize: 10.5.sp,
@@ -217,7 +215,7 @@ class MemorialShareCard extends StatelessWidget {
               ),
             ),
             child: Text(
-              memorial.displayRelationship,
+              memorial.localizedRelationship,
               style: TextStyle(
                 color: const Color(0xFFD1FAE5),
                 fontSize: 11.5.sp,
@@ -258,7 +256,7 @@ class MemorialShareCard extends StatelessWidget {
                   if (privacyOptions.showAge && memorial.age != null) ...[
                     SizedBox(width: 8.w),
                     Text(
-                      '(${memorial.age} yrs)',
+                      'memorial.age_yrs'.tr(namedArgs: {'age': '${memorial.age}'}),
                       style: TextStyle(
                         color: const Color(0xFF6EE7B7),
                         fontSize: 11.5.sp,
@@ -324,7 +322,7 @@ class MemorialShareCard extends StatelessWidget {
               memorial.notesOrDua != null &&
                       memorial.notesOrDua!.trim().isNotEmpty
                   ? '"${memorial.notesOrDua!.trim()}"'
-                  : '"May Allah forgive their shortcomings, illuminate their grave, and grant them the highest gardens of Jannatul Firdaus. Ameen."',
+                  : 'memorial.default_dua'.tr(),
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: const Color(0xFFECFDF5),
@@ -349,7 +347,7 @@ class MemorialShareCard extends StatelessWidget {
               ),
               SizedBox(width: 6.w),
               Text(
-                'Preserved on Memorial Keeper',
+                'memorial.preserved_on'.tr(),
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.5),
                   fontSize: 10.sp,

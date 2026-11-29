@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../imports/core_imports.dart';
 import '../../domain/entities/memorial.dart';
+import '../l10n/memorial_l10n.dart';
 
 /// Privacy options for rendering the shareable tribute card.
 enum DateSharePrivacy {
@@ -60,21 +61,7 @@ class _SharePrivacySheetState extends State<SharePrivacySheet> {
 
   String _formatDate(DateTime? dt) {
     if (dt == null) return '';
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec'
-    ];
-    return '${dt.day} ${months[dt.month - 1]} ${dt.year}';
+    return '${dt.day} ${localizedMonth(dt.month)} ${dt.year}';
   }
 
   String? _getPreviewDateString() {
@@ -101,11 +88,11 @@ class _SharePrivacySheetState extends State<SharePrivacySheet> {
   String _getDatePrivacySubtitle() {
     switch (_datePrivacy) {
       case DateSharePrivacy.yearsOnly:
-        return 'Shows years only (e.g. 1935 — 2016) to protect exact day & month.';
+        return 'memorial.years_only_desc'.tr();
       case DateSharePrivacy.exactDates:
-        return 'Shows full calendar dates of birth and passing.';
+        return 'memorial.full_dates_desc'.tr();
       case DateSharePrivacy.hideDates:
-        return 'Keeps all lifespan dates completely private.';
+        return 'memorial.hide_dates_desc'.tr();
     }
   }
 
@@ -194,14 +181,14 @@ class _SharePrivacySheetState extends State<SharePrivacySheet> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Share Privacy Settings',
+                        'memorial.share_privacy_title'.tr(),
                         style: tt.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                           color: cs.onSurface,
                         ),
                       ),
                       Text(
-                        'Control what details appear on the card',
+                        'memorial.share_privacy_subtitle'.tr(),
                         style: TextStyle(
                           fontSize: 11.5.sp,
                           color: cs.onSurfaceVariant,
@@ -224,7 +211,7 @@ class _SharePrivacySheetState extends State<SharePrivacySheet> {
 
             // 1. Date Format Segmented Control
             Text(
-              'Lifespan Dates Format',
+              'memorial.dates_format'.tr(),
               style: TextStyle(
                 fontSize: 12.5.sp,
                 fontWeight: FontWeight.w700,
@@ -243,17 +230,17 @@ class _SharePrivacySheetState extends State<SharePrivacySheet> {
               child: Row(
                 children: [
                   _buildSegmentItem(
-                    label: 'Years Only',
+                    label: 'memorial.years_only'.tr(),
                     value: DateSharePrivacy.yearsOnly,
                     cs: cs,
                   ),
                   _buildSegmentItem(
-                    label: 'Full Dates',
+                    label: 'memorial.full_dates'.tr(),
                     value: DateSharePrivacy.exactDates,
                     cs: cs,
                   ),
                   _buildSegmentItem(
-                    label: 'Hide Dates',
+                    label: 'memorial.hide_dates'.tr(),
                     value: DateSharePrivacy.hideDates,
                     cs: cs,
                   ),
@@ -291,8 +278,8 @@ class _SharePrivacySheetState extends State<SharePrivacySheet> {
                       _datePrivacy != DateSharePrivacy.hideDates) ...[
                     _buildSwitchItem(
                       icon: Icons.cake_outlined,
-                      title: 'Include Age',
-                      subtitle: '${memorial.age} years old',
+                      title: 'memorial.include_age'.tr(),
+                      subtitle: 'memorial.years_old'.tr(namedArgs: {'age': '${memorial.age}'}),
                       value: _showAge,
                       onChanged: (val) => setState(() => _showAge = val),
                       cs: cs,
@@ -308,7 +295,7 @@ class _SharePrivacySheetState extends State<SharePrivacySheet> {
                   if (hasCemetery)
                     _buildSwitchItem(
                       icon: Icons.location_on_outlined,
-                      title: 'Include Cemetery',
+                      title: 'memorial.include_cemetery'.tr(),
                       subtitle: memorial.cemeteryName!,
                       value: _showRestingPlace,
                       onChanged: (val) =>
@@ -344,7 +331,7 @@ class _SharePrivacySheetState extends State<SharePrivacySheet> {
                       )
                     : Icon(Icons.share_rounded, size: 18.sp),
                 label: Text(
-                  _isGenerating ? 'Generating...' : 'Share Tribute Card',
+                  _isGenerating ? 'memorial.generating'.tr() : 'memorial.share_tribute_card'.tr(),
                   style: TextStyle(
                     fontSize: 13.5.sp,
                     fontWeight: FontWeight.bold,
@@ -409,7 +396,7 @@ class _SharePrivacySheetState extends State<SharePrivacySheet> {
                     ),
                     SizedBox(width: 4.w),
                     Text(
-                      'CARD FORMAT PREVIEW',
+                      'memorial.card_preview'.tr(),
                       style: TextStyle(
                         fontSize: 9.5.sp,
                         fontWeight: FontWeight.bold,
@@ -474,7 +461,7 @@ class _SharePrivacySheetState extends State<SharePrivacySheet> {
                   if (_showAge && memorial.age != null) ...[
                     SizedBox(width: 6.w),
                     Text(
-                      '(${memorial.age} yrs)',
+                      'memorial.age_yrs'.tr(namedArgs: {'age': '${memorial.age}'}),
                       style: TextStyle(
                         color: const Color(0xFF6EE7B7),
                         fontSize: 11.sp,
@@ -487,7 +474,7 @@ class _SharePrivacySheetState extends State<SharePrivacySheet> {
             )
           else
             Text(
-              'Lifespan dates hidden for privacy',
+              'memorial.dates_hidden'.tr(),
               style: TextStyle(
                 fontSize: 11.sp,
                 fontStyle: FontStyle.italic,

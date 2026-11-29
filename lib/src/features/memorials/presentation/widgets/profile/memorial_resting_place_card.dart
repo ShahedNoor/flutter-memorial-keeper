@@ -58,7 +58,7 @@ class MemorialRestingPlaceCard extends StatelessWidget {
               SizedBox(width: 10.w),
               Expanded(
                 child: Text(
-                  'Resting Place Details',
+                  'memorial.resting_place_details'.tr(),
                   style: tt.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: cs.onSurface,
@@ -78,7 +78,7 @@ class MemorialRestingPlaceCard extends StatelessWidget {
                       Icon(Icons.gps_fixed, size: 11.sp, color: cs.primary),
                       SizedBox(width: 4.w),
                       Text(
-                        'GPS Verified',
+                        'memorial.gps_verified'.tr(),
                         style: TextStyle(
                           fontSize: 10.sp,
                           fontWeight: FontWeight.bold,
@@ -96,7 +96,7 @@ class MemorialRestingPlaceCard extends StatelessWidget {
           Text(
             hasCemetery
                 ? memorial.cemeteryName!
-                : 'Resting place location not specified',
+                : 'memorial.location_not_specified'.tr(),
             style: TextStyle(
               fontSize: 15.sp,
               fontWeight: FontWeight.w700,
@@ -214,8 +214,8 @@ class MemorialRestingPlaceCard extends StatelessWidget {
                           SizedBox(width: 4.w),
                           Text(
                             memorial.mapStyle == 'satellite'
-                                ? 'Satellite'
-                                : 'Street Map',
+                                ? 'memorial.satellite'.tr()
+                                : 'memorial.street_map'.tr(),
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 9.5.sp,
@@ -267,7 +267,7 @@ class MemorialRestingPlaceCard extends StatelessWidget {
                               ),
                               SizedBox(width: 4.w),
                               Text(
-                                'Expand Map',
+                                'memorial.expand_map'.tr(),
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 10.5.sp,
@@ -301,12 +301,12 @@ class MemorialRestingPlaceCard extends StatelessWidget {
                       LocationService.instance.openInMaps(
                         memorial.latitude!,
                         memorial.longitude!,
-                        label: '${memorial.fullName} Resting Place',
+                        label: 'memorial.resting_place_of'.tr(namedArgs: {'name': memorial.fullName}),
                       );
                     },
                     icon: Icon(Icons.navigation_outlined, size: 16.sp),
                     label: Text(
-                      'Turn-by-turn Navigation',
+                      'memorial.navigation'.tr(),
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w600,

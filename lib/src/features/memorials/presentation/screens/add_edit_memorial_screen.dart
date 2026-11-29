@@ -8,6 +8,7 @@ import 'package:memorialkeeper/src/features/auth/presentation/providers/session_
 import '../../domain/entities/memorial.dart';
 import '../providers/memorial_bloc.dart';
 import '../widgets/widgets.dart';
+import '../l10n/memorial_l10n.dart';
 
 /// Screen for creating or updating a Memorial record.
 class AddEditMemorialScreen extends StatefulWidget {
@@ -53,29 +54,29 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
 
   bool get _isEditing => widget.existingMemorial != null;
 
-  static const List<RelationshipOption> _familyRelationships = [
-    (key: 'father', label: 'Father'),
-    (key: 'mother', label: 'Mother'),
-    (key: 'grandfather_paternal', label: 'Grandfather (Paternal)'),
-    (key: 'grandmother_paternal', label: 'Grandmother (Paternal)'),
-    (key: 'grandfather_maternal', label: 'Grandfather (Maternal)'),
-    (key: 'grandmother_maternal', label: 'Grandmother (Maternal)'),
-    (key: 'spouse', label: 'Spouse'),
-    (key: 'brother', label: 'Brother'),
-    (key: 'sister', label: 'Sister'),
-    (key: 'son', label: 'Son'),
-    (key: 'daughter', label: 'Daughter'),
-    (key: 'uncle', label: 'Uncle'),
-    (key: 'aunt', label: 'Aunt'),
+  static List<RelationshipOption> get _familyRelationships => [
+    (key: 'father', label: relationshipLabel('father')),
+    (key: 'mother', label: relationshipLabel('mother')),
+    (key: 'grandfather_paternal', label: relationshipLabel('grandfather_paternal')),
+    (key: 'grandmother_paternal', label: relationshipLabel('grandmother_paternal')),
+    (key: 'grandfather_maternal', label: relationshipLabel('grandfather_maternal')),
+    (key: 'grandmother_maternal', label: relationshipLabel('grandmother_maternal')),
+    (key: 'spouse', label: relationshipLabel('spouse')),
+    (key: 'brother', label: relationshipLabel('brother')),
+    (key: 'sister', label: relationshipLabel('sister')),
+    (key: 'son', label: relationshipLabel('son')),
+    (key: 'daughter', label: relationshipLabel('daughter')),
+    (key: 'uncle', label: relationshipLabel('uncle')),
+    (key: 'aunt', label: relationshipLabel('aunt')),
   ];
 
-  static const List<RelationshipOption> _othersRelationships = [
-    (key: 'friends', label: 'Friend'),
-    (key: 'teachers', label: 'Mentor / Teacher'),
-    (key: 'elders', label: 'Elder / Community Leader'),
-    (key: 'neighbors', label: 'Neighbor'),
-    (key: 'colleagues', label: 'Colleague'),
-    (key: 'other', label: 'Other'),
+  static List<RelationshipOption> get _othersRelationships => [
+    (key: 'friends', label: relationshipLabel('friends')),
+    (key: 'teachers', label: relationshipLabel('teachers')),
+    (key: 'elders', label: relationshipLabel('elders')),
+    (key: 'neighbors', label: relationshipLabel('neighbors')),
+    (key: 'colleagues', label: relationshipLabel('colleagues')),
+    (key: 'other', label: relationshipLabel('other')),
   ];
 
   @override
@@ -179,7 +180,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
         _longitude = pos.longitude;
       });
       showGlobalToast(
-        message: 'GPS coordinates recorded from current location',
+        message: 'memorial.gps_recorded'.tr(),
         status: 'success',
       );
     }
@@ -217,8 +218,8 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
           imageFile: File(picked.path),
           isCircle: !isGravePhoto,
           title: isGravePhoto
-              ? 'Frame Resting Place Photo'
-              : 'Crop Profile Photo',
+              ? 'memorial.crop_grave_photo'.tr()
+              : 'memorial.crop_profile_photo'.tr(),
           aspectRatio: !isGravePhoto ? 1 : null,
         );
 
@@ -401,7 +402,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
       }
 
       showGlobalToast(
-        message: _isEditing ? 'Record updated' : 'Record added successfully',
+        message: _isEditing ? 'memorial.record_updated'.tr() : 'memorial.record_added'.tr(),
         status: 'success',
       );
 
@@ -437,7 +438,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
           .read<MemorialBloc>()
           .add(DeleteMemorialEvent(widget.existingMemorial!.id));
       showGlobalToast(
-        message: 'Deleted record for ${widget.existingMemorial!.fullName}',
+        message: 'memorial.record_deleted'.tr(namedArgs: {'name': widget.existingMemorial!.fullName}),
         status: 'info',
       );
       Navigator.of(context).pop();
@@ -461,7 +462,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
       backgroundColor: cs.surface,
       appBar: AppBar(
         title: Text(
-          _isEditing ? 'Edit Memorial Record' : 'Add Departed Loved One',
+          _isEditing ? 'memorial.edit_title'.tr() : 'memorial.add_title'.tr(),
           style: tt.titleMedium?.copyWith(
             fontWeight: FontWeight.bold,
             color: cs.onSurface,
@@ -502,7 +503,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
 
             // 2. Gender Segmented Selector
             Text(
-              'Gender',
+              'memorial.gender'.tr(),
               style: tt.labelLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 8.h),
@@ -510,7 +511,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
               children: [
                 Expanded(
                   child: _buildChoiceChip(
-                    label: 'Male',
+                    label: 'memorial.male'.tr(),
                     isSelected: _gender == 'male',
                     onTap: () => setState(() => _gender = 'male'),
                     cs: cs,
@@ -519,7 +520,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
                 SizedBox(width: 12.w),
                 Expanded(
                   child: _buildChoiceChip(
-                    label: 'Female',
+                    label: 'memorial.female'.tr(),
                     isSelected: _gender == 'female',
                     onTap: () => setState(() => _gender = 'female'),
                     cs: cs,
@@ -531,19 +532,19 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
 
             // 3. Name Fields
             Text(
-              'Full Name',
+              'memorial.full_name'.tr(),
               style: tt.labelLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 8.h),
             TextFormField(
               controller: _nameController,
               decoration: _inputDecoration(
-                hint: 'e.g. Haji Abdul Gafur',
+                hint: 'memorial.full_name_hint'.tr(),
                 prefixIcon: HugeIcons.strokeRoundedUser,
               ),
               validator: (val) {
                 if (val == null || val.trim().isEmpty) {
-                  return 'Please enter full name';
+                  return 'memorial.full_name_required'.tr();
                 }
                 return null;
               },
@@ -551,14 +552,14 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
             SizedBox(height: 16.h),
 
             Text(
-              'Alternative Name (Optional)',
+              'memorial.alt_name'.tr(),
               style: tt.labelLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 8.h),
             TextFormField(
               controller: _arabicNameController,
               decoration: _inputDecoration(
-                hint: 'e.g. Nickname, Maiden Name, or Arabic name',
+                hint: 'memorial.alt_name_hint'.tr(),
                 prefixIcon: HugeIcons.strokeRoundedEdit02,
               ),
             ),
@@ -566,7 +567,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
 
             // 4. Category & Relationship
             Text(
-              'Category',
+              'memorial.category'.tr(),
               style: tt.labelLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 8.h),
@@ -574,7 +575,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
               children: [
                 Expanded(
                   child: _buildChoiceChip(
-                    label: 'Family',
+                    label: 'memorial.category_family'.tr(),
                     isSelected: _category == 'family',
                     onTap: () {
                       setState(() {
@@ -588,7 +589,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
                 SizedBox(width: 12.w),
                 Expanded(
                   child: _buildChoiceChip(
-                    label: 'Others & Friends',
+                    label: 'memorial.category_others'.tr(),
                     isSelected: _category == 'others',
                     onTap: () {
                       setState(() {
@@ -604,7 +605,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
             SizedBox(height: 16.h),
 
             Text(
-              'Relationship',
+              'memorial.relationship'.tr(),
               style: tt.labelLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 8.h),
@@ -622,7 +623,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
               borderRadius: BorderRadius.circular(14.r),
               child: InputDecorator(
                 decoration: _inputDecoration(
-                  hint: 'Select relationship',
+                  hint: 'memorial.select_relationship'.tr(),
                   prefixIcon: HugeIcons.strokeRoundedUserGroup,
                 ).copyWith(
                   suffixIcon: Padding(
@@ -649,8 +650,8 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
               controller: _customRelationController,
               decoration: _inputDecoration(
                 hint: _category == 'family'
-                    ? 'Optional custom title (e.g. Eldest Paternal Uncle)'
-                    : 'Optional custom title (e.g. High School Mentor)',
+                    ? 'memorial.custom_title_family_hint'.tr()
+                    : 'memorial.custom_title_others_hint'.tr(),
                 prefixIcon: HugeIcons.strokeRoundedBookmark01,
               ),
             ),
@@ -725,7 +726,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
 
             // 7. Special Notes / Dua / Epitaph
             Text(
-              'Memory Note / Special Dua',
+              'memorial.memory_note'.tr(),
               style: tt.labelLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 8.h),
@@ -734,7 +735,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
               maxLines: 3,
               decoration: _inputDecoration(
                 hint:
-                    'e.g. May Allah grant him highest ranks in Jannah. Remembered for his generosity.',
+                    'memorial.memory_note_hint'.tr(),
               ),
             ),
             SizedBox(height: 32.h),
@@ -761,7 +762,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
                       ),
                     )
                   : Text(
-                      _isEditing ? 'Save Changes' : 'Preserve Memorial Record',
+                      _isEditing ? 'memorial.save_changes'.tr() : 'memorial.preserve_record'.tr(),
                       style: tt.titleSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: Colors.white,

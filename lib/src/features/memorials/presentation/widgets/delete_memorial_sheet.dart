@@ -100,7 +100,7 @@ class _DeleteMemorialModalState extends State<_DeleteMemorialModal> {
               ),
               SizedBox(height: 14.h),
               Text(
-                'Delete Memorial Record?',
+                'memorial.delete_title'.tr(),
                 style: tt.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: cs.onSurface,
@@ -108,7 +108,7 @@ class _DeleteMemorialModalState extends State<_DeleteMemorialModal> {
               ),
               SizedBox(height: 8.h),
               Text(
-                'Are you sure you want to delete the record for "${widget.fullName}"? This action cannot be undone.',
+                'memorial.delete_message'.tr(namedArgs: {'name': widget.fullName}),
                 textAlign: TextAlign.center,
                 style: tt.bodySmall?.copyWith(
                   color: cs.onSurfaceVariant,
@@ -136,7 +136,7 @@ class _DeleteMemorialModalState extends State<_DeleteMemorialModal> {
                     Expanded(
                       child: Text.rich(
                         TextSpan(
-                          text: 'Type ',
+                          text: 'memorial.delete_type_prefix'.tr(),
                           children: [
                             TextSpan(
                               text: 'delete',
@@ -145,7 +145,7 @@ class _DeleteMemorialModalState extends State<_DeleteMemorialModal> {
                                 color: cs.error,
                               ),
                             ),
-                            const TextSpan(text: ' below to confirm:'),
+                            TextSpan(text: 'memorial.delete_type_suffix'.tr()),
                           ],
                         ),
                         style: tt.bodySmall?.copyWith(
@@ -165,7 +165,7 @@ class _DeleteMemorialModalState extends State<_DeleteMemorialModal> {
                   if (_isValid) Navigator.pop(context, true);
                 },
                 decoration: InputDecoration(
-                  hintText: 'Type "delete" here',
+                  hintText: 'memorial.delete_hint'.tr(),
                   hintStyle: tt.bodySmall?.copyWith(
                     color: cs.onSurfaceVariant.withValues(alpha: 0.6),
                     fontSize: 13.sp,
@@ -226,7 +226,7 @@ class _DeleteMemorialModalState extends State<_DeleteMemorialModal> {
                         ),
                       ),
                       onPressed: () => Navigator.pop(context, false),
-                      child: Text('Cancel', style: tt.labelLarge),
+                      child: Text('common.cancel'.tr(), style: tt.labelLarge),
                     ),
                   ),
                   SizedBox(width: 12.w),
@@ -249,7 +249,7 @@ class _DeleteMemorialModalState extends State<_DeleteMemorialModal> {
                           ? () => Navigator.pop(context, true)
                           : null,
                       child: Text(
-                        'Delete',
+                        'common.delete'.tr(),
                         style: tt.labelLarge?.copyWith(
                           color: _isValid
                               ? Colors.white

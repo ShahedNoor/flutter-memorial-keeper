@@ -58,7 +58,7 @@ class RestingPlaceSection extends StatelessWidget {
               ),
               SizedBox(width: 8.w),
               Text(
-                'Resting Place Details',
+                'memorial.resting_place_details'.tr(),
                 style: tt.titleSmall?.copyWith(fontWeight: FontWeight.bold),
               ),
             ],
@@ -67,7 +67,7 @@ class RestingPlaceSection extends StatelessWidget {
           TextFormField(
             controller: cemeteryNameController,
             decoration: inputDecoration(
-              hint: 'Cemetery Name (e.g. Azimpur Graveyard)',
+              hint: 'memorial.cemetery_hint'.tr(),
             ),
           ),
           SizedBox(height: 10.h),
@@ -77,7 +77,7 @@ class RestingPlaceSection extends StatelessWidget {
                 child: TextFormField(
                   controller: cemeteryAreaController,
                   decoration: inputDecoration(
-                    hint: 'Area / City (e.g. Dhaka)',
+                    hint: 'memorial.area_hint'.tr(),
                   ),
                 ),
               ),
@@ -86,7 +86,7 @@ class RestingPlaceSection extends StatelessWidget {
                 child: TextFormField(
                   controller: gravePlotController,
                   decoration: inputDecoration(
-                    hint: 'Plot / Line (e.g. Plot 14)',
+                    hint: 'memorial.plot_hint'.tr(),
                   ),
                 ),
               ),
@@ -158,7 +158,7 @@ class RestingPlaceSection extends StatelessWidget {
                                   ),
                                   SizedBox(width: 5.w),
                                   Text(
-                                    'GPS PINNED',
+                                    'memorial.gps_pinned'.tr(),
                                     style: TextStyle(
                                       fontSize: 9.5.sp,
                                       fontWeight: FontWeight.w700,
@@ -182,7 +182,7 @@ class RestingPlaceSection extends StatelessWidget {
                               ),
                               SizedBox(height: 1.h),
                               Text(
-                                'Tap to preview or adjust plot',
+                                'memorial.tap_preview_adjust'.tr(),
                                 style: TextStyle(
                                   fontSize: 10.5.sp,
                                   color: cs.onSurfaceVariant.withValues(alpha: 0.8),
@@ -213,7 +213,7 @@ class RestingPlaceSection extends StatelessWidget {
                                   ),
                                   SizedBox(width: 3.w),
                                   Text(
-                                    'Adjust',
+                                    'memorial.adjust'.tr(),
                                     style: TextStyle(
                                       fontSize: 11.sp,
                                       fontWeight: FontWeight.w600,
@@ -259,7 +259,7 @@ class RestingPlaceSection extends StatelessWidget {
                     onPressed: onTapPickOnMap,
                     icon: Icon(Icons.map_outlined, size: 18.sp, color: cs.primary),
                     label: Text(
-                      'Pick on Map',
+                      'memorial.pick_on_map'.tr(),
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w600,
@@ -281,7 +281,7 @@ class RestingPlaceSection extends StatelessWidget {
                     onPressed: onTapLocateMe,
                     icon: Icon(Icons.my_location, size: 18.sp, color: cs.onSurfaceVariant),
                     label: Text(
-                      'Use GPS',
+                      'memorial.use_gps'.tr(),
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w600,
@@ -326,7 +326,7 @@ class RestingPlaceSection extends StatelessWidget {
                         ),
                         SizedBox(height: 6.h),
                         Text(
-                          'Add Resting Place / Tombstone Photo',
+                          'memorial.add_grave_photo'.tr(),
                           style: tt.bodySmall?.copyWith(
                             color: cs.onSurfaceVariant,
                             fontWeight: FontWeight.w500,
@@ -347,7 +347,7 @@ class RestingPlaceSection extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8.r),
                         ),
                         child: Text(
-                          'Tap to change',
+                          'memorial.tap_to_change'.tr(),
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 10.sp,

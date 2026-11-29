@@ -48,7 +48,7 @@ class MemorialProfileActionBar extends StatelessWidget {
             },
             icon: Icon(Icons.edit_rounded, size: 16.sp),
             label: Text(
-              'Edit Profile',
+              'memorial.edit_profile'.tr(),
               style: TextStyle(
                 fontSize: 13.sp,
                 fontWeight: FontWeight.bold,
@@ -84,7 +84,7 @@ class MemorialProfileActionBar extends StatelessWidget {
                   )
                 : Icon(Icons.share_rounded, size: 16.sp),
             label: Text(
-              isSharing ? 'Sharing...' : 'Share Card',
+              isSharing ? 'memorial.sharing'.tr() : 'memorial.share_card'.tr(),
               style: TextStyle(
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w600,
@@ -104,7 +104,7 @@ class MemorialProfileActionBar extends StatelessWidget {
               borderRadius: BorderRadius.circular(12.r),
             ),
             child: IconButton(
-              tooltip: 'Open in Maps',
+              tooltip: 'memorial.open_in_maps'.tr(),
               icon: Icon(
                 Icons.directions_rounded,
                 color: cs.primary,
@@ -114,7 +114,7 @@ class MemorialProfileActionBar extends StatelessWidget {
                 LocationService.instance.openInMaps(
                   memorial.latitude!,
                   memorial.longitude!,
-                  label: '${memorial.fullName} Resting Place',
+                  label: 'memorial.resting_place_of'.tr(namedArgs: {'name': memorial.fullName}),
                 );
               },
             ),

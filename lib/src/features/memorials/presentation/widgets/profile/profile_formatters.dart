@@ -1,11 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
+import '../../l10n/memorial_l10n.dart';
+
 /// Formats a DateTime into a readable memorial date string.
 String formatMemorialDate(DateTime? dt) {
   if (dt == null) return '';
-  const months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
-  ];
-  return '${dt.day} ${months[dt.month - 1]} ${dt.year}';
+  return '${dt.day} ${localizedMonth(dt.month)} ${dt.year}';
 }
 
 String formatTimeSincePassing(DateTime? dt, int? year) {
@@ -17,12 +16,12 @@ String formatTimeSincePassing(DateTime? dt, int? year) {
   final years = (difference.inDays / 365.25).floor();
 
   if (years >= 1) {
-    return '$years ${years == 1 ? 'year' : 'years'} ago';
+    return (years == 1 ? 'memorial.years_ago_one' : 'memorial.years_ago_other').tr(namedArgs: {'n': '$years'});
   }
   final months = (difference.inDays / 30.4).floor();
   if (months >= 1) {
-    return '$months ${months == 1 ? 'month' : 'months'} ago';
+    return (months == 1 ? 'memorial.months_ago_one' : 'memorial.months_ago_other').tr(namedArgs: {'n': '$months'});
   }
   final days = difference.inDays;
-  return '$days ${days == 1 ? 'day' : 'days'} ago';
+  return (days == 1 ? 'memorial.days_ago_one' : 'memorial.days_ago_other').tr(namedArgs: {'n': '$days'});
 }

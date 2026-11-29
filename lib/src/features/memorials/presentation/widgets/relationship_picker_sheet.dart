@@ -57,7 +57,7 @@ Future<String?> showRelationshipPickerSheet(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Select Relationship',
+                      'memorial.select_relationship'.tr(),
                       style: tt.titleSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: cs.onSurface,

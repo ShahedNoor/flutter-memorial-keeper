@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'google_desktop_auth_service.dart';
 import '../utils/utils.dart';
 import '../config/app_config.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -173,32 +175,45 @@ class AuthService {
     }
   }
 
+  /// `google_sign_in` has no Windows/Linux implementation; desktop uses the
+  /// browser-based flow in [GoogleDesktopAuthService] instead.
+  bool get _isDesktop => Platform.isWindows || Platform.isLinux;
+
+  Future<OAuthCredential?> _mobileGoogleCredential() async {
+    await _ensureGoogleSignInInitialized();
+
+    final GoogleSignInAccount account;
+    try {
+      account = await GoogleSignIn.instance.authenticate();
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) return null;
+      rethrow;
+    }
+
+    final String? idToken = account.authentication.idToken;
+    if (idToken == null) {
+      throw const ServerFailure('No ID token received from Google sign-in.');
+    }
+    return GoogleAuthProvider.credential(idToken: idToken);
+  }
+
+  Future<OAuthCredential?> _desktopGoogleCredential() async {
+    final tokens = await GoogleDesktopAuthService.instance.authenticate();
+    if (tokens == null) return null;
+    return GoogleAuthProvider.credential(
+      idToken: tokens.idToken,
+      accessToken: tokens.accessToken,
+    );
+  }
+
   FutureEither<Map<String, dynamic>?> loginWithGoogle() async {
     return runTask(
       () async {
-        await _ensureGoogleSignInInitialized();
-
-        final GoogleSignInAccount account;
-        try {
-          account = await GoogleSignIn.instance.authenticate();
-        } on GoogleSignInException catch (e) {
-          if (e.code == GoogleSignInExceptionCode.canceled) {
-            // User cancelled Google sign-in dialog
-            return null;
-          }
-          rethrow;
-        }
-
-        final GoogleSignInAuthentication auth = account.authentication;
-        final String? idToken = auth.idToken;
-
-        if (idToken == null) {
-          throw const ServerFailure('No ID token received from Google sign-in.');
-        }
-
-        final OAuthCredential credential = GoogleAuthProvider.credential(
-          idToken: idToken,
-        );
+        final credential = _isDesktop
+            ? await _desktopGoogleCredential()
+            : await _mobileGoogleCredential();
+        // null → the user cancelled the Google dialog / browser flow
+        if (credential == null) return null;
 
         final userCredential =
             await _firebaseAuth.signInWithCredential(credential);
@@ -249,9 +264,15 @@ class AuthService {
   FutureEither<void> logout() async {
     return runTask(
       () async {
-        try {
-          await GoogleSignIn.instance.signOut();
-        } catch (_) {}
+        if (!_isDesktop) {
+          try {
+            await GoogleSignIn.instance.signOut();
+          } catch (e) {
+            // Not signed in through the plugin — Firebase sign-out still runs.
+            AppLogger.warning('Google plugin sign-out skipped: $e',
+                category: LogCategory.auth);
+          }
+        }
         await _firebaseAuth.signOut();
       },
       operation: 'auth.logout',

@@ -62,7 +62,7 @@ class _MemorialProfileScreenState extends State<MemorialProfileScreen> {
 
       if (boundary == null) {
         showGlobalToast(
-          message: 'Failed to generate tribute image',
+          message: 'memorial.share_failed_generate'.tr(),
           status: 'error',
         );
         return;
@@ -73,7 +73,7 @@ class _MemorialProfileScreenState extends State<MemorialProfileScreen> {
 
       if (byteData == null) {
         showGlobalToast(
-          message: 'Failed to encode tribute image',
+          message: 'memorial.share_failed_encode'.tr(),
           status: 'error',
         );
         return;
@@ -98,7 +98,7 @@ class _MemorialProfileScreenState extends State<MemorialProfileScreen> {
         ShareParams(
           files: [XFile(file.path)],
           text:
-              'Remembering ${memorial.fullName} • Preserved on Memorial Keeper',
+              'memorial.share_text'.tr(namedArgs: {'name': memorial.fullName}),
           sharePositionOrigin: origin,
         ),
       );
@@ -106,7 +106,7 @@ class _MemorialProfileScreenState extends State<MemorialProfileScreen> {
       AppLogger.error('Failed to share memorial tribute',
           error: e, category: LogCategory.app);
       showGlobalToast(
-        message: 'Could not share tribute card',
+        message: 'memorial.share_failed'.tr(),
         status: 'error',
       );
     } finally {
@@ -121,8 +121,8 @@ class _MemorialProfileScreenState extends State<MemorialProfileScreen> {
     context.read<MemorialBloc>().add(ToggleFavoriteEvent(memorial.id));
     showGlobalToast(
       message: memorial.isFavorite
-          ? 'Removed from favorites'
-          : 'Added to favorites',
+          ? 'memorial.favorite_removed'.tr()
+          : 'memorial.favorite_added'.tr(),
       status: 'info',
     );
   }
@@ -150,7 +150,7 @@ class _MemorialProfileScreenState extends State<MemorialProfileScreen> {
 
       context.read<MemorialBloc>().add(DeleteMemorialEvent(memorial.id));
       showGlobalToast(
-        message: 'Deleted record for ${memorial.fullName}',
+        message: 'memorial.record_deleted'.tr(namedArgs: {'name': memorial.fullName}),
         status: 'info',
       );
       Navigator.of(context).pop();

@@ -78,7 +78,7 @@ class MemorialAvatarPicker extends StatelessWidget {
           ),
           SizedBox(height: 8.h),
           Text(
-            photoPath == null ? 'Tap to add photo' : 'Tap to change photo',
+            photoPath == null ? 'memorial.tap_add_photo'.tr() : 'memorial.tap_change_photo'.tr(),
             style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
           ),
         ],

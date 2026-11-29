@@ -1,0 +1,13 @@
+name = "memorial-keeper-storage"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# The Worker talks to R2 through this binding — no access keys anywhere.
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "memorial-keeper"
+
+[vars]
+FIREBASE_PROJECT_ID = "memorial-keeper"
+KEY_PREFIX = "memorialkeeper"
+MAX_UPLOAD_BYTES = "15728640" # 15 MB

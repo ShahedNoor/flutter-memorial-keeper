@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../imports/core_imports.dart';
 import '../../../domain/entities/memorial.dart';
 import 'profile_formatters.dart';
+import '../../l10n/memorial_l10n.dart';
 
 /// Card displaying detailed biographical information and record timeline.
 class MemorialRecordDetailsCard extends StatelessWidget {
@@ -51,7 +52,7 @@ class MemorialRecordDetailsCard extends StatelessWidget {
               SizedBox(width: 10.w),
               Expanded(
                 child: Text(
-                  'Personal Record',
+                  'memorial.personal_record'.tr(),
                   style: tt.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: cs.onSurface,
@@ -61,19 +62,19 @@ class MemorialRecordDetailsCard extends StatelessWidget {
             ],
           ),
           SizedBox(height: 14.h),
-          _buildDetailRow('Full Name', memorial.fullName, cs),
+          _buildDetailRow('memorial.full_name'.tr(), memorial.fullName, cs),
           if (memorial.arabicName != null &&
               memorial.arabicName!.trim().isNotEmpty)
-            _buildDetailRow('Alt Name', memorial.arabicName!, cs),
-          _buildDetailRow('Relationship', memorial.displayRelationship, cs),
-          _buildDetailRow('Gender', memorial.gender.toUpperCase(), cs),
-          _buildDetailRow('Category', memorial.category.toUpperCase(), cs),
-          if (birthStr != null) _buildDetailRow('Date of Birth', birthStr!, cs),
-          if (passStr != null) _buildDetailRow('Date of Passing', passStr!, cs),
+            _buildDetailRow('memorial.alt_name_short'.tr(), memorial.arabicName!, cs),
+          _buildDetailRow('memorial.relationship'.tr(), memorial.localizedRelationship, cs),
+          _buildDetailRow('memorial.gender'.tr(), memorial.localizedGender, cs),
+          _buildDetailRow('memorial.category'.tr(), memorial.localizedCategory, cs),
+          if (birthStr != null) _buildDetailRow('memorial.date_of_birth'.tr(), birthStr!, cs),
+          if (passStr != null) _buildDetailRow('memorial.date_of_passing'.tr(), passStr!, cs),
           if (memorial.age != null)
-            _buildDetailRow('Age at Passing', '${memorial.age} years', cs),
+            _buildDetailRow('memorial.age_at_passing'.tr(), 'memorial.age_years'.tr(namedArgs: {'age': '${memorial.age}'}), cs),
           _buildDetailRow(
-            'Recorded in App',
+            'memorial.recorded_in_app'.tr(),
             formatMemorialDate(memorial.createdAt),
             cs,
           ),
