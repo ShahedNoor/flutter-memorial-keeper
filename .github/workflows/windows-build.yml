@@ -45,6 +45,22 @@ jobs:
           fi
           echo "$ENV_CONTENT" > .env
 
+      # Desktop Google Sign-In client, kept as separate secrets so ENV_FILE
+      # doesn't need editing. Optional: without them the app shows a
+      # "not configured" message instead of signing in with Google.
+      - name: Add Google desktop OAuth client to .env
+        shell: bash
+        env:
+          GOOGLE_DESKTOP_CLIENT_ID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
+          GOOGLE_DESKTOP_CLIENT_SECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
+        run: |
+          if [ -z "$GOOGLE_DESKTOP_CLIENT_ID" ] || [ -z "$GOOGLE_DESKTOP_CLIENT_SECRET" ]; then
+            echo "::warning::GOOGLE_DESKTOP_CLIENT_ID / GOOGLE_DESKTOP_CLIENT_SECRET secrets not set; Google sign-in will be unavailable on Windows."
+          else
+            printf '\nGOOGLE_DESKTOP_CLIENT_ID=%s\nGOOGLE_DESKTOP_CLIENT_SECRET=%s\n' \
+              "$GOOGLE_DESKTOP_CLIENT_ID" "$GOOGLE_DESKTOP_CLIENT_SECRET" >> .env
+          fi
+
       - name: Build Windows release
         run: flutter build windows --release
 
