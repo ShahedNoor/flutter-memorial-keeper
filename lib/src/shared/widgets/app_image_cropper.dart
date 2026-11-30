@@ -16,6 +16,9 @@ class AppImageCropperScreen {
   /// After cropping, the image is automatically compressed by [ImageCompressionService]
   /// at high perceptual quality (85) preserving exact resolution.
   ///
+  /// On desktop there is no native cropper plugin, so the image is
+  /// centre-cropped to a square (for circular avatars) and compressed in Dart.
+  ///
   /// Returns the processed [File], or `null` if the user cancelled.
   static Future<File?> cropAndCompress(
     BuildContext context, {
@@ -24,6 +27,14 @@ class AppImageCropperScreen {
     String? title,
     double? aspectRatio,
   }) async {
+    if (_isDesktop) {
+      return ImageCompressionService.instance.compressOnDesktop(
+        imageFile,
+        quality: 85,
+        cropSquare: isCircle,
+      );
+    }
+
     final cs = context.colors;
     final displayTitle = title ?? (isCircle ? 'Crop Profile Photo' : 'Frame Photo');
 
@@ -84,4 +95,10 @@ class AppImageCropperScreen {
       quality: 85,
     );
   }
+
+  static bool get _isDesktop =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.windows ||
+          defaultTargetPlatform == TargetPlatform.linux ||
+          defaultTargetPlatform == TargetPlatform.macOS);
 }

@@ -211,27 +211,35 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
     if (action == 'camera' || action == 'gallery') {
       final source =
           action == 'camera' ? ImageSource.camera : ImageSource.gallery;
-      final picked = await picker.pickImage(source: source);
-      if (picked != null && mounted) {
-        final processed = await AppImageCropperScreen.cropAndCompress(
-          context,
-          imageFile: File(picked.path),
-          isCircle: !isGravePhoto,
-          title: isGravePhoto
-              ? 'memorial.crop_grave_photo'.tr()
-              : 'memorial.crop_profile_photo'.tr(),
-          aspectRatio: !isGravePhoto ? 1 : null,
-        );
+      try {
+        final picked = await picker.pickImage(source: source);
+        if (picked != null && mounted) {
+          final processed = await AppImageCropperScreen.cropAndCompress(
+            context,
+            imageFile: File(picked.path),
+            isCircle: !isGravePhoto,
+            title: isGravePhoto
+                ? 'memorial.crop_grave_photo'.tr()
+                : 'memorial.crop_profile_photo'.tr(),
+            aspectRatio: !isGravePhoto ? 1 : null,
+          );
 
-        if (processed != null && mounted) {
-          setState(() {
-            if (isGravePhoto) {
-              _gravePhotoPath = processed.path;
-            } else {
-              _profilePhotoPath = processed.path;
-            }
-          });
+          if (processed != null && mounted) {
+            setState(() {
+              if (isGravePhoto) {
+                _gravePhotoPath = processed.path;
+              } else {
+                _profilePhotoPath = processed.path;
+              }
+            });
+          }
         }
+      } catch (e, stack) {
+        AppLogger.error('Photo pick failed', error: e, stackTrace: stack);
+        showGlobalToast(
+          message: 'memorial.photo_pick_failed'.tr(),
+          status: 'error',
+        );
       }
     }
   }

@@ -1,6 +1,13 @@
 import 'package:memorialkeeper/src/imports/core_imports.dart';
 import 'package:memorialkeeper/src/imports/packages_imports.dart';
 
+/// Camera capture isn't supported by image_picker on desktop, so the
+/// "take photo" option is only offered on mobile.
+bool get _canUseCamera =>
+    kIsWeb ||
+    defaultTargetPlatform == TargetPlatform.android ||
+    defaultTargetPlatform == TargetPlatform.iOS;
+
 /// Shows a modern floating bottom sheet to pick or remove a photo.
 Future<String?> showPhotoPickerSheet(
   BuildContext context, {
@@ -75,15 +82,17 @@ Future<String?> showPhotoPickerSheet(
                   ],
                 ),
                 SizedBox(height: 14.h),
-                _PhotoOptionCard(
-                  title: 'memorial.take_photo'.tr(),
-                  subtitle: 'memorial.take_photo_desc'.tr(),
-                  icon: HugeIcons.strokeRoundedCamera01,
-                  cs: cs,
-                  tt: tt,
-                  onTap: () => Navigator.pop(ctx, 'camera'),
-                ),
-                SizedBox(height: 10.h),
+                if (_canUseCamera) ...[
+                  _PhotoOptionCard(
+                    title: 'memorial.take_photo'.tr(),
+                    subtitle: 'memorial.take_photo_desc'.tr(),
+                    icon: HugeIcons.strokeRoundedCamera01,
+                    cs: cs,
+                    tt: tt,
+                    onTap: () => Navigator.pop(ctx, 'camera'),
+                  ),
+                  SizedBox(height: 10.h),
+                ],
                 _PhotoOptionCard(
                   title: 'memorial.choose_gallery'.tr(),
                   subtitle: 'memorial.choose_gallery_desc'.tr(),
