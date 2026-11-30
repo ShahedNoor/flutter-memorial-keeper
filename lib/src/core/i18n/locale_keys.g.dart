@@ -316,6 +316,7 @@ abstract class  LocaleKeys {
   static const memorial_month_11 = 'memorial.month_11';
   static const memorial_month_12 = 'memorial.month_12';
   static const memorial_centered_on_gps = 'memorial.centered_on_gps';
+  static const memorial_photo_pick_failed = 'memorial.photo_pick_failed';
   static const memorial = 'memorial';
   static const relationship_father = 'relationship.father';
   static const relationship_mother = 'relationship.mother';
