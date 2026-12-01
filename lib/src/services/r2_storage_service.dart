@@ -221,6 +221,23 @@ class R2StorageService {
     );
   }
 
+  /// Deletes every photo stored under the signed-in user's folder.
+  /// Used when the user deletes their account.
+  FutureEither<int> deleteAllUserFiles() async {
+    return runTask(
+      () async {
+        final response = await _dio.delete<Map<String, dynamic>>(
+          '$_workerUrl/users/me',
+          options: Options(headers: await _authHeaders()),
+        );
+        return (response.data?['deleted'] as num?)?.toInt() ?? 0;
+      },
+      operation: 'r2.deleteAllUserFiles',
+      category: LogCategory.backend,
+      requiresNetwork: true,
+    );
+  }
+
   // ---------------------------------------------------------------------------
   // Worker calls
   // ---------------------------------------------------------------------------

@@ -29,6 +29,10 @@ abstract class AuthRepository {
   /// Sign out the current user
   FutureEither<void> logout();
 
+  /// Permanently delete the signed-in account and its cloud data.
+  /// Fails with [ReauthenticationRequiredFailure] if a fresh sign-in is needed.
+  FutureEither<void> deleteAccount();
+
   /// Check if the user is currently authenticated natively
   FutureEither<AppUser?> checkAuthState();
 

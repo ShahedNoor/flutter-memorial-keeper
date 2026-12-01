@@ -94,6 +94,11 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  FutureEither<void> deleteAccount() {
+    return _remoteDataSource.deleteAccount();
+  }
+
+  @override
   FutureEither<AppUser?> checkAuthState() async {
     final result = await _remoteDataSource.getCurrentUser();
 

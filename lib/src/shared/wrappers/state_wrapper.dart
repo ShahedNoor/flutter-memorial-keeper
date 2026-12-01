@@ -16,6 +16,9 @@ import '../../features/memorials/presentation/providers/memorial_bloc.dart';
 import '../../features/dua/data/repositories/dua_repository_impl.dart';
 import '../../features/dua/domain/usecases/get_duas_usecase.dart';
 import '../../features/dua/presentation/providers/dua_cubit.dart';
+import '../../features/settings/presentation/providers/theme_mode_cubit.dart';
+import '../../features/settings/presentation/providers/delete_account_cubit.dart';
+import '../../features/auth/domain/usecases/delete_account_use_case.dart';
 
 /// A wrapper to initialize the chosen State Management library.
 class StateWrapper extends StatelessWidget {
@@ -47,6 +50,12 @@ class StateWrapper extends StatelessWidget {
             toggleFavoriteUseCase: ToggleFavoriteUseCase(memorialRepo),
             syncMemorialsUseCase: SyncMemorialsUseCase(memorialRepo),
           )..add(const LoadMemorials()),
+        ),
+        BlocProvider<ThemeModeCubit>(create: (_) => ThemeModeCubit()),
+        BlocProvider<DeleteAccountCubit>(
+          create: (_) => DeleteAccountCubit(
+            deleteAccount: DeleteAccountUseCase(authRepo),
+          ),
         ),
         BlocProvider<DuaCubit>(
           create: (_) => DuaCubit(

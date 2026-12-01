@@ -7,6 +7,8 @@
  *
  *   PUT    /objects/<key>   body = file bytes, Content-Type = image/*
  *   DELETE /objects/<key>
+ *   DELETE /users/me        delete every object in the caller's folder
+ *                           (used when the user deletes their account)
  */
 
 const JWKS_URL =
@@ -28,6 +30,14 @@ export default {
 
 async function handle(request, env) {
   const url = new URL(request.url);
+
+  if (url.pathname === '/users/me') {
+    if (request.method !== 'DELETE') throw new HttpError(405, 'Method not allowed');
+    const uid = await verifyFirebaseToken(request, env);
+    const deleted = await deleteFolder(env, `${env.KEY_PREFIX}/users/${uid}/`);
+    return json({ deleted }, 200);
+  }
+
   if (!url.pathname.startsWith('/objects/')) throw new HttpError(404, 'Not found');
 
   const key = decodeURIComponent(url.pathname.slice('/objects/'.length));
@@ -59,6 +69,22 @@ async function handle(request, env) {
     default:
       throw new HttpError(405, 'Method not allowed');
   }
+}
+
+/** Deletes every object under [prefix] (R2 lists and deletes up to 1000 at a time). */
+async function deleteFolder(env, prefix) {
+  let deleted = 0;
+  let cursor;
+  do {
+    const page = await env.BUCKET.list({ prefix, cursor, limit: 1000 });
+    const keys = page.objects.map((o) => o.key);
+    if (keys.length) {
+      await env.BUCKET.delete(keys);
+      deleted += keys.length;
+    }
+    cursor = page.truncated ? page.cursor : undefined;
+  } while (cursor);
+  return deleted;
 }
 
 // --- Firebase ID token verification (RS256, Google securetoken keys) --------
