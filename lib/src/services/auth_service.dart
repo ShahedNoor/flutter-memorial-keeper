@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io' show Platform;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'google_desktop_auth_service.dart';
+import 'r2_storage_service.dart';
 import '../utils/utils.dart';
 import '../config/app_config.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -276,6 +277,74 @@ class AuthService {
         await _firebaseAuth.signOut();
       },
       operation: 'auth.logout',
+      category: LogCategory.auth,
+      requiresNetwork: true,
+    );
+  }
+
+  /// Firebase only allows deleting an account shortly after signing in.
+  static const Duration _recentLoginWindow = Duration(minutes: 5);
+
+  /// Permanently deletes the signed-in user's account and cloud data:
+  /// photos in R2, memorials and profile in Firestore, then the Firebase user.
+  ///
+  /// The recent-login check runs first, so nothing is deleted when Firebase
+  /// would refuse the final step. Memorials saved on this device are kept.
+  FutureEither<void> deleteAccount() async {
+    return runTask(
+      () async {
+        final user = _firebaseAuth.currentUser;
+        if (user == null) {
+          throw const ServerFailure('No signed-in account to delete.');
+        }
+
+        final authTime = (await user.getIdTokenResult(true)).authTime;
+        if (authTime == null ||
+            DateTime.now().difference(authTime) > _recentLoginWindow) {
+          throw const ReauthenticationRequiredFailure(
+            'Please sign in again before deleting your account.',
+          );
+        }
+
+        // 1. Photos (any failure aborts before data or account are removed).
+        final photos = await R2StorageService.instance.deleteAllUserFiles();
+        photos.fold((failure) => throw failure, (_) {});
+
+        // 2. Firestore: memorials, then the profile document.
+        final userDoc = _firestore.collection('users').doc(user.uid);
+        final memorials = await userDoc.collection('memorials').get();
+        for (var i = 0; i < memorials.docs.length; i += 400) {
+          final batch = _firestore.batch();
+          for (final doc in memorials.docs.skip(i).take(400)) {
+            batch.delete(doc.reference);
+          }
+          await batch.commit();
+        }
+        await userDoc.delete();
+
+        // 3. The Firebase account itself.
+        try {
+          await user.delete();
+        } on FirebaseAuthException catch (e) {
+          if (e.code == 'requires-recent-login') {
+            throw ReauthenticationRequiredFailure(
+              'Please sign in again before deleting your account.',
+              error: e,
+            );
+          }
+          rethrow;
+        }
+
+        if (!_isDesktop) {
+          try {
+            await GoogleSignIn.instance.signOut();
+          } catch (e) {
+            AppLogger.warning('Google plugin sign-out skipped: $e',
+                category: LogCategory.auth);
+          }
+        }
+      },
+      operation: 'auth.deleteAccount',
       category: LogCategory.auth,
       requiresNetwork: true,
     );

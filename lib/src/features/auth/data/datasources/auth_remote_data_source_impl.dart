@@ -38,6 +38,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   FutureEither<void> logout() => _authService.logout();
 
   @override
+  FutureEither<void> deleteAccount() => _authService.deleteAccount();
+
+  @override
   FutureEither<Map<String, dynamic>?> getCurrentUser() =>
       _authService.getCurrentUser();
 

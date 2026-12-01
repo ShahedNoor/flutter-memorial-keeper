@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:memorialkeeper/src/app.dart';
+import 'package:memorialkeeper/src/features/settings/presentation/providers/theme_mode_cubit.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -19,7 +21,11 @@ void main() {
       path: 'assets/translations',
         fallbackLocale: const Locale('en'),
         saveLocale: false,
-      child: const App(),
+      // App reads the appearance setting; main.dart provides it via StateWrapper.
+      child: BlocProvider(
+        create: (_) => ThemeModeCubit(),
+        child: const App(),
+      ),
       )
     );
 

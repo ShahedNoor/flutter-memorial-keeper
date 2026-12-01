@@ -41,6 +41,12 @@ final class NetworkFailure extends Failure {
   const NetworkFailure(super.message, {super.error});
 }
 
+/// The action needs a fresh sign-in (Firebase's sensitive-operation rule),
+/// e.g. deleting the account more than a few minutes after signing in.
+final class ReauthenticationRequiredFailure extends Failure {
+  const ReauthenticationRequiredFailure(super.message, {super.error});
+}
+
 final class UnknownFailure extends Failure {
   const UnknownFailure(super.message, {super.error});
 }

@@ -74,6 +74,7 @@ dependencies:
 
   # Device & System
   device_info_plus: ^11.2.0
+  package_info_plus: ^9.0.1
   app_version_update: ^6.2.0
 
 
@@ -116,5 +117,20 @@ flutter:
     # - assets/images/
     - assets/icons/
     - assets/translations/
+    - assets/fonts/HindSiliguri/OFL.txt
     - .env
+
+  # Bundled Bengali UI font (SIL OFL 1.1, see assets/fonts/HindSiliguri/OFL.txt).
+  # Used when the app language is Bangla so Windows doesn't mix Segoe UI and
+  # Nirmala UI inside one sentence (that collapses the spaces between words).
+  fonts:
+    - family: HindSiliguri
+      fonts:
+        - asset: assets/fonts/HindSiliguri/HindSiliguri-Regular.ttf
+        - asset: assets/fonts/HindSiliguri/HindSiliguri-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/HindSiliguri/HindSiliguri-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/HindSiliguri/HindSiliguri-Bold.ttf
+          weight: 700
 

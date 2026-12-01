@@ -21,6 +21,8 @@ abstract class AuthRemoteDataSource {
 
   FutureEither<void> logout();
 
+  FutureEither<void> deleteAccount();
+
   FutureEither<Map<String, dynamic>?> getCurrentUser();
 
   FutureEither<Map<String, dynamic>> updateProfile({

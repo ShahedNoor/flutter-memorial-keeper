@@ -89,11 +89,17 @@ class AppDesignTokens extends ThemeExtension<AppDesignTokens> {
   }
 
 ThemeData _buildTheme(
-    ColorScheme colorScheme, AppColorsExtension customColors) {
-  final textTheme = buildTextTheme();
+    ColorScheme colorScheme, AppColorsExtension customColors,
+    {String? fontFamily}) {
+  // Apply the font before any derived styles (inputs, nav bars, app bar) are
+  // built from the text theme, so every text style picks it up.
+  final textTheme = fontFamily == null
+      ? buildTextTheme()
+      : buildTextTheme().apply(fontFamily: fontFamily);
 
   return ThemeData(
     useMaterial3: true,
+    fontFamily: fontFamily,
     primaryColor: colorScheme.primary,
     colorScheme: colorScheme,
     textTheme: textTheme,
@@ -365,7 +371,7 @@ ThemeData _buildTheme(
   );
   }
 
-ThemeData buildLightTheme({required String primaryColorHex}) {
+ThemeData buildLightTheme({required String primaryColorHex, String? fontFamily}) {
   final seed =
       _colorFromHex(primaryColorHex.isNotEmpty ? primaryColorHex : '#0D5C46');
   final colorScheme = ColorScheme.fromSeed(
@@ -388,10 +394,10 @@ ThemeData buildLightTheme({required String primaryColorHex}) {
     outlineVariant: const Color(0xFFE2EBE7),
     brightness: Brightness.light,
   );
-  return _buildTheme(colorScheme, AppPalettes.light);
+  return _buildTheme(colorScheme, AppPalettes.light, fontFamily: fontFamily);
 }
 
-ThemeData buildDarkTheme({required String primaryColorHex}) {
+ThemeData buildDarkTheme({required String primaryColorHex, String? fontFamily}) {
   final seed =
       _colorFromHex(primaryColorHex.isNotEmpty ? primaryColorHex : '#10B981');
   final colorScheme = ColorScheme.fromSeed(
@@ -412,7 +418,7 @@ ThemeData buildDarkTheme({required String primaryColorHex}) {
     outlineVariant: const Color(0xFF1F332D),
     brightness: Brightness.dark,
   );
-  return _buildTheme(colorScheme, AppPalettes.dark);
+  return _buildTheme(colorScheme, AppPalettes.dark, fontFamily: fontFamily);
 }
 
 CupertinoThemeData buildCupertinoTheme({required String primaryColorHex}) {

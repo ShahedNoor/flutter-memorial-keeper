@@ -13,6 +13,7 @@ abstract final class AppRoutes {
   static const String forgotPassword = '/forgot-password';
   static const String addMemorial = '/memorials/add';
   static const String memorialDetail = '/memorials/detail';
+  static const String privacyPolicy = '/settings/privacy-policy';
   /// Debug-only component gallery.
   static const String uiShowcase = '/debug/ui-showcase';
 }
