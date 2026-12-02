@@ -14,6 +14,7 @@ abstract final class AppRoutes {
   static const String addMemorial = '/memorials/add';
   static const String memorialDetail = '/memorials/detail';
   static const String privacyPolicy = '/settings/privacy-policy';
+  static const String terms = '/settings/terms';
   /// Debug-only component gallery.
   static const String uiShowcase = '/debug/ui-showcase';
 }

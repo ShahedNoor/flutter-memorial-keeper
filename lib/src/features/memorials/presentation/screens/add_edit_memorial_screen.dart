@@ -478,13 +478,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
         ),
         elevation: 0,
         backgroundColor: cs.surface,
-        leading: IconButton(
-          icon: AppIcon(
-            icon: HugeIcons.strokeRoundedArrowLeft01,
-            color: cs.onSurface,
-          ),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+        leading: const AppBackButton(),
         actions: [
           if (_isEditing)
             IconButton(

@@ -148,8 +148,7 @@ class _DuaLibraryScreenState extends State<DuaLibraryScreen> {
           // Dua Cards List
           Expanded(
             child: RefreshIndicator(
-              onRefresh: () =>
-                  context.read<DuaCubit>().loadDuas(forceRefresh: true),
+              onRefresh: () => context.read<DuaCubit>().loadDuas(),
               color: cs.primary,
               child: duas.isEmpty
                   ? Center(

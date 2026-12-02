@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:hugeicons/hugeicons.dart';
 
 import '../../../../../imports/core_imports.dart';
 import '../../../domain/entities/memorial.dart';
@@ -146,12 +145,7 @@ class MemorialProfileHeader extends StatelessWidget {
                               ),
                               child: Row(
                                 children: [
-                                  _buildCircleButton(
-                                    // Same chevron as the Add/Edit screen.
-                                    icon: HugeIcons.strokeRoundedArrowLeft01,
-                                    tooltip: 'common.back'.tr(),
-                                    onPressed: () => Navigator.of(context).pop(),
-                                  ),
+                                  const AppBackButton(),
                                   const Spacer(),
                                   _buildCircleButton(
                                     icon: memorial.isFavorite

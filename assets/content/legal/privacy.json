@@ -1,0 +1,81 @@
+{
+  "updatedAt": "2026-11-30T00:00:00Z",
+  "locales": {
+    "en": {
+      "title": "Privacy Policy",
+      "intro": "Memorial Keeper helps you preserve the memory of departed loved ones. This policy explains what the app stores, where it is kept, and the choices you have.",
+      "sections": [
+        {
+          "title": "Information you add",
+          "body": "Names, dates, relationships, resting-place locations, notes and photos that you enter for memorials. If you sign in, also your name, email address, profile photo and date of birth."
+        },
+        {
+          "title": "Where it is stored",
+          "body": "Without an account, everything stays on your device. When you sign in, your memorials and profile are synced to Google Firebase (Cloud Firestore) and your photos are stored with Cloudflare R2. All data is sent over encrypted connections. Photos are kept at unlisted links: they don't appear anywhere public, but anyone who has the exact link can open the photo."
+        },
+        {
+          "title": "Signing in",
+          "body": "Sign-in uses Firebase Authentication with email and password or your Google account. The app never sees your Google password."
+        },
+        {
+          "title": "Location",
+          "body": "Location is used only when you choose to record the GPS position of a grave. It is saved with that memorial. The app does not track your location in the background."
+        },
+        {
+          "title": "What we don't do",
+          "body": "No ads, no selling or sharing of your data, and no tracking across other apps or websites."
+        },
+        {
+          "title": "Your choices",
+          "body": "You can edit or delete any memorial, export a backup at any time, and delete your account from Settings. Deleting your account permanently removes your profile, the memorials backed up to the cloud and all uploaded photos. Memorials saved on your device stay there until you delete them or uninstall the app."
+        },
+        {
+          "title": "Children",
+          "body": "Memorial Keeper is not directed at children under 13."
+        },
+        {
+          "title": "Contact",
+          "body": "If you have questions about this policy or your data, contact the developer through the support email shown on the app's store page."
+        }
+      ]
+    },
+    "bn": {
+      "title": "গোপনীয়তা নীতি",
+      "intro": "মেমোরিয়াল কিপার প্রয়াত প্রিয়জনদের স্মৃতি সংরক্ষণে সাহায্য করে। এই নীতিতে বলা হয়েছে অ্যাপ কী তথ্য রাখে, কোথায় রাখে এবং আপনার কী কী বিকল্প আছে।",
+      "sections": [
+        {
+          "title": "আপনি যে তথ্য দেন",
+          "body": "স্মৃতির জন্য আপনার দেওয়া নাম, তারিখ, সম্পর্ক, কবরস্থানের অবস্থান, নোট ও ছবি। সাইন ইন করলে আপনার নাম, ইমেইল, প্রোফাইল ছবি ও জন্মতারিখও।"
+        },
+        {
+          "title": "তথ্য কোথায় রাখা হয়",
+          "body": "অ্যাকাউন্ট ছাড়া সব তথ্য আপনার ডিভাইসেই থাকে। সাইন ইন করলে আপনার স্মৃতি ও প্রোফাইল Google Firebase (Cloud Firestore)-এ সিঙ্ক হয় এবং ছবিগুলো Cloudflare R2-তে রাখা হয়। সব তথ্য এনক্রিপ্টেড সংযোগে পাঠানো হয়। ছবিগুলো অপ্রকাশিত লিংকে থাকে: কোথাও প্রকাশ্যে দেখা যায় না, তবে যার কাছে সঠিক লিংক আছে সে ছবিটি খুলতে পারবে।"
+        },
+        {
+          "title": "সাইন ইন",
+          "body": "সাইন ইনের জন্য Firebase Authentication ব্যবহার করা হয়, ইমেইল-পাসওয়ার্ড বা আপনার Google অ্যাকাউন্ট দিয়ে। অ্যাপ কখনো আপনার Google পাসওয়ার্ড দেখতে পায় না।"
+        },
+        {
+          "title": "অবস্থান",
+          "body": "আপনি কবরের GPS অবস্থান রেকর্ড করতে চাইলেই শুধু অবস্থান ব্যবহার করা হয়। এটি সেই স্মৃতির সাথে সংরক্ষিত হয়। অ্যাপ পেছনে আপনার অবস্থান ট্র্যাক করে না।"
+        },
+        {
+          "title": "আমরা যা করি না",
+          "body": "কোনো বিজ্ঞাপন নেই, আপনার তথ্য বিক্রি বা শেয়ার করা হয় না, এবং অন্য অ্যাপ বা ওয়েবসাইটে আপনাকে ট্র্যাক করা হয় না।"
+        },
+        {
+          "title": "আপনার বিকল্প",
+          "body": "আপনি যেকোনো স্মৃতি সম্পাদনা বা মুছতে পারেন, যেকোনো সময় ব্যাকআপ এক্সপোর্ট করতে পারেন এবং সেটিংস থেকে অ্যাকাউন্ট মুছে ফেলতে পারেন। অ্যাকাউন্ট মুছলে আপনার প্রোফাইল, ক্লাউডে ব্যাকআপ করা স্মৃতি ও আপলোড করা সব ছবি স্থায়ীভাবে মুছে যায়। ডিভাইসে সংরক্ষিত স্মৃতিগুলো আপনি না মোছা বা অ্যাপ আনইনস্টল না করা পর্যন্ত সেখানেই থাকে।"
+        },
+        {
+          "title": "শিশু",
+          "body": "মেমোরিয়াল কিপার ১৩ বছরের কম বয়সী শিশুদের জন্য তৈরি নয়।"
+        },
+        {
+          "title": "যোগাযোগ",
+          "body": "এই নীতি বা আপনার তথ্য নিয়ে কোনো প্রশ্ন থাকলে অ্যাপ স্টোর পেজে দেওয়া সাপোর্ট ইমেইলে ডেভেলপারের সাথে যোগাযোগ করুন।"
+        }
+      ]
+    }
+  }
+}

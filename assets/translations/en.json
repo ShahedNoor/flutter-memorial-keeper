@@ -155,7 +155,9 @@
     "restore_new": "New records added",
     "restore_updated": "Existing records updated",
     "restore_failed": "Failed / skipped",
-    "ok": "OK"
+    "ok": "OK",
+    "terms_title": "Terms & Conditions",
+    "terms_desc": "The rules for using the app"
   },
   "auth": {
     "log_in": "Log in",
@@ -388,25 +390,8 @@
     "colleagues": "Colleague",
     "other": "Other"
   },
-  "privacy": {
-    "title": "Privacy Policy",
-    "updated": "Last updated: 30 November 2026",
-    "intro": "Memorial Keeper helps you preserve the memory of departed loved ones. This policy explains what the app stores, where it is kept, and the choices you have.",
-    "data_title": "Information you add",
-    "data_body": "Names, dates, relationships, resting-place locations, notes and photos that you enter for memorials. If you sign in, also your name, email address, profile photo and date of birth.",
-    "storage_title": "Where it is stored",
-    "storage_body": "Without an account, everything stays on your device. When you sign in, your memorials and profile are synced to Google Firebase (Cloud Firestore) and your photos are stored with Cloudflare R2. All data is sent over encrypted connections. Photos are kept at unlisted links: they don't appear anywhere public, but anyone who has the exact link can open the photo.",
-    "signin_title": "Signing in",
-    "signin_body": "Sign-in uses Firebase Authentication with email and password or your Google account. The app never sees your Google password.",
-    "location_title": "Location",
-    "location_body": "Location is used only when you choose to record the GPS position of a grave. It is saved with that memorial. The app does not track your location in the background.",
-    "sharing_title": "What we don't do",
-    "sharing_body": "No ads, no selling or sharing of your data, and no tracking across other apps or websites.",
-    "choices_title": "Your choices",
-    "choices_body": "You can edit or delete any memorial, export a backup at any time, and delete your account from Settings. Deleting your account permanently removes your profile, the memorials backed up to the cloud and all uploaded photos. Memorials saved on your device stay there until you delete them or uninstall the app.",
-    "children_title": "Children",
-    "children_body": "Memorial Keeper is not directed at children under 13.",
-    "contact_title": "Contact",
-    "contact_body": "If you have questions about this policy or your data, contact the developer through the support email shown on the app's store page."
+  "legal": {
+    "updated": "Last updated: {date}",
+    "load_failed": "Couldn't load this page."
   }
 }
