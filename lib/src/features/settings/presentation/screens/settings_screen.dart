@@ -119,6 +119,12 @@ class SettingsScreen extends StatelessWidget {
                     onTap: () => context.push(AppRoutes.privacyPolicy),
                   ),
                   _SettingsTile(
+                    icon: HugeIcons.strokeRoundedFile01,
+                    title: 'settings.terms_title'.tr(),
+                    subtitle: 'settings.terms_desc'.tr(),
+                    onTap: () => context.push(AppRoutes.terms),
+                  ),
+                  _SettingsTile(
                     icon: HugeIcons.strokeRoundedLicense,
                     title: 'settings.licenses_title'.tr(),
                     subtitle: 'settings.licenses_desc'.tr(),

@@ -17,7 +17,8 @@ import 'package:flutter/foundation.dart';
 import 'package:memorialkeeper/src/features/memorials/domain/entities/memorial.dart';
 import 'package:memorialkeeper/src/features/memorials/presentation/screens/add_edit_memorial_screen.dart';
 import 'package:memorialkeeper/src/features/memorials/presentation/screens/memorial_profile_screen.dart';
-import 'package:memorialkeeper/src/features/settings/presentation/screens/privacy_policy_screen.dart';
+import 'package:memorialkeeper/src/features/legal/domain/entities/legal_content.dart';
+import 'package:memorialkeeper/src/features/legal/presentation/screens/legal_content_screen.dart';
 
 final GoRouter appRouter = GoRouter(
   navigatorKey: rootNavigatorKey,
@@ -66,7 +67,14 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.privacyPolicy,
       name: 'privacyPolicy',
-      builder: (context, state) => const PrivacyPolicyScreen(),
+      builder: (context, state) =>
+          const LegalContentScreen(type: LegalDocumentType.privacy),
+    ),
+    GoRoute(
+      path: AppRoutes.terms,
+      name: 'terms',
+      builder: (context, state) =>
+          const LegalContentScreen(type: LegalDocumentType.terms),
     ),
     if (kDebugMode)
       GoRoute(

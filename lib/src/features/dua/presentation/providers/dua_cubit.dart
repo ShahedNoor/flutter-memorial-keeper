@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../../../services/storage_service.dart';
@@ -75,31 +76,47 @@ class DuaCubit extends Cubit<DuaState> {
   static const String _kArabicFontSizeKey = 'dua_arabic_font_size';
   static const String _kTranslationFontSizeKey = 'dua_translation_font_size';
 
-  DuaCubit({required GetDuasUseCase getDuasUseCase})
-      : _getDuasUseCase = getDuasUseCase,
+  DuaCubit({
+    required GetLocalDuasUseCase getLocalDuas,
+    required RefreshDuasUseCase refreshDuas,
+  })  : _getLocalDuas = getLocalDuas,
+        _refreshDuas = refreshDuas,
         super(DuaState(
-          arabicFontSize: StorageService.instance.getDouble(_kArabicFontSizeKey) ??
-              defaultArabicFontSize,
+          arabicFontSize:
+              StorageService.instance.getDouble(_kArabicFontSizeKey) ??
+                  defaultArabicFontSize,
           translationFontSize:
               StorageService.instance.getDouble(_kTranslationFontSizeKey) ??
                   defaultTranslationFontSize,
         ));
 
-  final GetDuasUseCase _getDuasUseCase;
+  final GetLocalDuasUseCase _getLocalDuas;
+  final RefreshDuasUseCase _refreshDuas;
 
-  Future<void> loadDuas({bool forceRefresh = false}) async {
-    emit(state.copyWith(isLoading: true));
-    final result = await _getDuasUseCase(forceRefresh);
-    result.fold(
-      (failure) => emit(state.copyWith(
-        isLoading: false,
-        errorMessage: failure.message,
-      )),
-      (duas) => emit(state.copyWith(
-        isLoading: false,
-        duas: duas,
-      )),
-    );
+  /// Shows the saved Duas at once (offline too), then refreshes from
+  /// Firestore in the background. Pull-to-refresh awaits the whole thing.
+  Future<void> loadDuas() async {
+    if (state.duas.isEmpty) {
+      emit(state.copyWith(isLoading: true));
+      final local = await _getLocalDuas(());
+      if (isClosed) return;
+      local.fold(
+        (failure) => emit(state.copyWith(
+          isLoading: false,
+          errorMessage: failure.message,
+        )),
+        (duas) => emit(state.copyWith(isLoading: false, duas: duas)),
+      );
+    }
+
+    final remote = await _refreshDuas(());
+    if (isClosed) return;
+    // A failed refresh (offline, timeout) is fine: the saved list stays.
+    remote.fold((_) {}, (duas) {
+      if (duas != null && !listEquals(duas, state.duas)) {
+        emit(state.copyWith(duas: duas));
+      }
+    });
   }
 
   void switchLanguage(String languageCode) {
@@ -135,7 +152,9 @@ class DuaCubit extends Cubit<DuaState> {
       arabicFontSize: defaultArabicFontSize,
       translationFontSize: defaultTranslationFontSize,
     ));
-    StorageService.instance.setDouble(_kArabicFontSizeKey, defaultArabicFontSize);
-    StorageService.instance.setDouble(_kTranslationFontSizeKey, defaultTranslationFontSize);
+    StorageService.instance
+        .setDouble(_kArabicFontSizeKey, defaultArabicFontSize);
+    StorageService.instance
+        .setDouble(_kTranslationFontSizeKey, defaultTranslationFontSize);
   }
 }

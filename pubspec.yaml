@@ -117,6 +117,8 @@ flutter:
     # - assets/images/
     - assets/icons/
     - assets/translations/
+    - assets/content/
+    - assets/content/legal/
     - assets/fonts/HindSiliguri/OFL.txt
     - .env
 

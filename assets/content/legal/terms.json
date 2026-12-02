@@ -1,0 +1,89 @@
+{
+  "updatedAt": "2026-12-02T00:00:00Z",
+  "locales": {
+    "en": {
+      "title": "Terms & Conditions",
+      "intro": "These terms apply when you use Memorial Keeper. By using the app you agree to them. Please also read the Privacy Policy, which explains how your data is handled.",
+      "sections": [
+        {
+          "title": "Using the app",
+          "body": "Memorial Keeper is a personal tool for recording and remembering departed loved ones: their details, resting places, photos and Duas. Use it lawfully and with respect for the people you record and their families."
+        },
+        {
+          "title": "Your account",
+          "body": "You can use the app without an account. If you sign in, keep your sign-in details safe; you are responsible for activity under your account. Tell us if you think someone else is using it."
+        },
+        {
+          "title": "Your content",
+          "body": "The names, dates, notes and photos you add remain yours. Only add content you have the right to share, and do not upload anything unlawful, hateful or that invades someone's privacy. Storing your content lets the app show it, back it up and sync it for you; we don't use it for anything else."
+        },
+        {
+          "title": "Duas and religious content",
+          "body": "Duas and other religious text in the app are provided for remembrance and reference. We take care to present them accurately, but please consult a qualified scholar for religious guidance."
+        },
+        {
+          "title": "Backups and availability",
+          "body": "We work to keep the app and cloud sync reliable, but we can't promise it will always be available or free of errors. Export a backup from Settings from time to time, so your records are safe if a device is lost."
+        },
+        {
+          "title": "Ending your use",
+          "body": "You can stop using the app at any time and delete your account from Settings. We may suspend accounts that break these terms or misuse the service."
+        },
+        {
+          "title": "Limitation of liability",
+          "body": "The app is provided \"as is\". To the extent the law allows, we are not liable for indirect losses or for loss of data that you could have prevented by keeping a backup."
+        },
+        {
+          "title": "Changes to these terms",
+          "body": "We may update these terms as the app changes. The date at the top shows the latest version. Continuing to use the app after an update means you accept the new terms."
+        },
+        {
+          "title": "Contact",
+          "body": "Questions about these terms? Contact the developer through the support email shown on the app's store page."
+        }
+      ]
+    },
+    "bn": {
+      "title": "শর্তাবলি",
+      "intro": "মেমোরিয়াল কিপার ব্যবহার করলে এই শর্তাবলি প্রযোজ্য। অ্যাপ ব্যবহার করে আপনি এগুলো মেনে নিচ্ছেন। আপনার তথ্য কীভাবে রাখা হয় তা জানতে গোপনীয়তা নীতিও পড়ুন।",
+      "sections": [
+        {
+          "title": "অ্যাপের ব্যবহার",
+          "body": "মেমোরিয়াল কিপার প্রয়াত প্রিয়জনদের তথ্য, কবরস্থান, ছবি ও দোয়া সংরক্ষণ ও স্মরণের একটি ব্যক্তিগত মাধ্যম। আইন মেনে এবং যাদের তথ্য রাখছেন তাদের ও তাদের পরিবারের প্রতি সম্মান রেখে এটি ব্যবহার করুন।"
+        },
+        {
+          "title": "আপনার অ্যাকাউন্ট",
+          "body": "অ্যাকাউন্ট ছাড়াও অ্যাপ ব্যবহার করা যায়। সাইন ইন করলে আপনার সাইন-ইন তথ্য নিরাপদে রাখুন; আপনার অ্যাকাউন্টে যা হয় তার দায় আপনার। অন্য কেউ ব্যবহার করছে মনে হলে আমাদের জানান।"
+        },
+        {
+          "title": "আপনার কনটেন্ট",
+          "body": "আপনার দেওয়া নাম, তারিখ, নোট ও ছবি আপনারই থাকে। শুধু সেই কনটেন্ট যোগ করুন যা শেয়ার করার অধিকার আপনার আছে, এবং বেআইনি, ঘৃণাপূর্ণ বা কারো গোপনীয়তা লঙ্ঘন করে এমন কিছু আপলোড করবেন না। আপনার কনটেন্ট শুধু আপনাকে দেখানো, ব্যাকআপ ও সিঙ্ক করার জন্য রাখা হয়; অন্য কোনো কাজে ব্যবহার করা হয় না।"
+        },
+        {
+          "title": "দোয়া ও ধর্মীয় বিষয়",
+          "body": "অ্যাপের দোয়া ও অন্যান্য ধর্মীয় লেখা স্মরণ ও সহায়তার জন্য দেওয়া হয়েছে। আমরা সঠিকভাবে উপস্থাপনের চেষ্টা করি, তবে ধর্মীয় নির্দেশনার জন্য একজন যোগ্য আলেমের পরামর্শ নিন।"
+        },
+        {
+          "title": "ব্যাকআপ ও সেবার প্রাপ্যতা",
+          "body": "অ্যাপ ও ক্লাউড সিঙ্ক নির্ভরযোগ্য রাখতে আমরা কাজ করি, তবে এটি সবসময় চালু বা ত্রুটিমুক্ত থাকবে এমন নিশ্চয়তা দিতে পারি না। ডিভাইস হারালেও যেন তথ্য নিরাপদ থাকে, সেজন্য মাঝে মাঝে সেটিংস থেকে ব্যাকআপ এক্সপোর্ট করুন।"
+        },
+        {
+          "title": "ব্যবহার বন্ধ করা",
+          "body": "আপনি যেকোনো সময় অ্যাপ ব্যবহার বন্ধ করতে এবং সেটিংস থেকে অ্যাকাউন্ট মুছে ফেলতে পারেন। এই শর্ত ভঙ্গ বা সেবার অপব্যবহার করলে আমরা অ্যাকাউন্ট স্থগিত করতে পারি।"
+        },
+        {
+          "title": "দায়ের সীমা",
+          "body": "অ্যাপটি \"যেমন আছে\" সেভাবে দেওয়া হয়। আইনের অনুমতি সাপেক্ষে, পরোক্ষ ক্ষতির জন্য বা ব্যাকআপ রেখে এড়ানো যেত এমন তথ্য হারানোর জন্য আমরা দায়ী নই।"
+        },
+        {
+          "title": "শর্তাবলির পরিবর্তন",
+          "body": "অ্যাপের পরিবর্তনের সাথে আমরা এই শর্তাবলি হালনাগাদ করতে পারি। উপরের তারিখটি সর্বশেষ সংস্করণ নির্দেশ করে। হালনাগাদের পর অ্যাপ ব্যবহার চালিয়ে গেলে আপনি নতুন শর্ত মেনে নিচ্ছেন।"
+        },
+        {
+          "title": "যোগাযোগ",
+          "body": "এই শর্তাবলি নিয়ে প্রশ্ন থাকলে অ্যাপ স্টোর পেজে দেওয়া সাপোর্ট ইমেইলে ডেভেলপারের সাথে যোগাযোগ করুন।"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "memorialkeeper-content-admin",
+  "private": true,
+  "description": "Push the app's Privacy Policy, Terms and Duas to Firestore, and pull them back into the app's bundled copies.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node content.mjs push --dry-run",
+    "push": "node content.mjs push",
+    "pull": "node content.mjs pull"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

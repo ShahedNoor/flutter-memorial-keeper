@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// Memorial Keeper Firestore rules.
+//
+// - users/{uid} and its memorials: only the signed-in owner (this also lets
+//   "Delete account" remove them).
+// - content/{doc} (privacy, terms) and duas/{id}: anyone can read, so the app
+//   and the website work without signing in; only admins can write.
+//   An admin is a user with the custom claim `admin: true`
+//   (set it with: node tools/content-admin/content.mjs set-admin <email>).
+// - Everything else is closed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      match /memorials/{memorialId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    match /content/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /duas/{duaId} {
+      // Public read. The app loads the whole collection and skips drafts
+      // (`published: false`) itself: rules can't filter a query, so hiding
+      // drafts here would make that query fail for everyone.
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -22,19 +22,6 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final theme = context.theme;
 
-    // Check if we can pop
-    final bool canPop = context.canPop();
-
-    void handleBack() {
-      if (onPressed != null) {
-        onPressed!();
-      } else if (canPop) {
-        context.pop();
-      } else {
-        context.go(AppRoutes.home);
-      }
-    }
-
     return AppBar(
       centerTitle: centerTitle,
       elevation: 0,
@@ -50,19 +37,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
                   fontWeight: FontWeight.w600,
                 ),
           ),
-      leadingWidth: 40.w,
-      leading: GestureDetector(
-        onTap: handleBack,
-        child: ColoredBox(
-          color: Colors.transparent,
-          child: 
-              HugeIcon(
-                icon: HugeIcons.strokeRoundedArrowLeft01,
-                size: 24.sp,
-              )
-,
-        ),
-      ),
+      leading: AppBackButton(onPressed: onPressed),
       iconTheme: theme.appBarTheme.iconTheme,
       actions: actions ?? [],
     );

@@ -15,31 +15,28 @@ class DuaRepositoryImpl implements DuaRepository {
         _remoteDataSource = remoteDataSource ?? DuaRemoteDataSourceImpl();
 
   @override
-  FutureEither<List<Dua>> getDuas({bool forceRefresh = false}) async {
-    return runTask(
-      () async {
-        // 1. Fetch from Firestore
-        final remoteDuas = await _remoteDataSource.fetchDuasFromFirestore();
-        if (remoteDuas.isNotEmpty) {
-          // Cache successful Firestore sync
-          await _localDataSource.cacheDuas(remoteDuas);
-          return remoteDuas.map((d) => d.toEntity()).toList();
-        }
+  FutureEither<List<Dua>> getLocalDuas() => runTask(
+        () async {
+          final cached = _localDataSource.getCachedDuas();
+          final list = cached.isNotEmpty
+              ? cached
+              : await _localDataSource.loadBundledDuas();
+          return list.map((d) => d.toEntity()).toList();
+        },
+        operation: 'duas.getLocal',
+      );
 
-        // 2. If Firestore is empty/unavailable, return cached or fallback Duas
-        final cached = await _localDataSource.getCachedDuas();
-        if (cached.isNotEmpty) {
-          return cached.map((d) => d.toEntity()).toList();
-        }
-
-        // 3. Fallback built-in Duas
-        return _localDataSource
-            .getFallbackDuas()
-            .map((d) => d.toEntity())
-            .toList();
-      },
-      operation: 'getDuas',
-      category: LogCategory.app,
-    );
-  }
+  @override
+  FutureEither<List<Dua>?> fetchRemoteDuas() => runTask(
+        () async {
+          final remote = await _remoteDataSource.fetchDuasFromFirestore();
+          // An empty collection means nothing is published yet: keep the
+          // saved list rather than showing an empty screen.
+          if (remote.isEmpty) return null;
+          await _localDataSource.cacheDuas(remote);
+          return remote.map((d) => d.toEntity()).toList();
+        },
+        operation: 'duas.fetchRemote',
+        category: LogCategory.network,
+      );
 }

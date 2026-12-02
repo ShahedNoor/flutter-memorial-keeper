@@ -152,6 +152,8 @@ abstract class  LocaleKeys {
   static const settings_restore_updated = 'settings.restore_updated';
   static const settings_restore_failed = 'settings.restore_failed';
   static const settings_ok = 'settings.ok';
+  static const settings_terms_title = 'settings.terms_title';
+  static const settings_terms_desc = 'settings.terms_desc';
   static const settings = 'settings';
   static const auth_log_in = 'auth.log_in';
   static const auth_log_in_subtitle = 'auth.log_in_subtitle';
@@ -377,25 +379,8 @@ abstract class  LocaleKeys {
   static const relationship_neighbors = 'relationship.neighbors';
   static const relationship_colleagues = 'relationship.colleagues';
   static const relationship = 'relationship';
-  static const privacy_title = 'privacy.title';
-  static const privacy_updated = 'privacy.updated';
-  static const privacy_intro = 'privacy.intro';
-  static const privacy_data_title = 'privacy.data_title';
-  static const privacy_data_body = 'privacy.data_body';
-  static const privacy_storage_title = 'privacy.storage_title';
-  static const privacy_storage_body = 'privacy.storage_body';
-  static const privacy_signin_title = 'privacy.signin_title';
-  static const privacy_signin_body = 'privacy.signin_body';
-  static const privacy_location_title = 'privacy.location_title';
-  static const privacy_location_body = 'privacy.location_body';
-  static const privacy_sharing_title = 'privacy.sharing_title';
-  static const privacy_sharing_body = 'privacy.sharing_body';
-  static const privacy_choices_title = 'privacy.choices_title';
-  static const privacy_choices_body = 'privacy.choices_body';
-  static const privacy_children_title = 'privacy.children_title';
-  static const privacy_children_body = 'privacy.children_body';
-  static const privacy_contact_title = 'privacy.contact_title';
-  static const privacy_contact_body = 'privacy.contact_body';
-  static const privacy = 'privacy';
+  static const legal_updated = 'legal.updated';
+  static const legal_load_failed = 'legal.load_failed';
+  static const legal = 'legal';
 
 }

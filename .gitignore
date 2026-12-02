@@ -50,3 +50,8 @@ app.*.map.json
 
 # Downloaded Windows CI builds
 win-build/
+
+# Content admin script: dependencies and Firebase service-account keys
+tools/content-admin/node_modules/
+*-firebase-adminsdk-*.json
+*service-account*.json
