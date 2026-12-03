@@ -3,6 +3,7 @@ import 'dart:io' show Platform;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'google_desktop_auth_service.dart';
 import 'r2_storage_service.dart';
+import 'local_database_service.dart';
 import '../utils/utils.dart';
 import '../config/app_config.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -334,6 +335,10 @@ class AuthService {
           }
           rethrow;
         }
+
+        // 4. The account's memorials on this device become guest memorials
+        //    again, so they stay visible and can join another account.
+        await LocalDatabaseService.instance.releaseAccountMemorials(user.uid);
 
         if (!_isDesktop) {
           try {

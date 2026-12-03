@@ -400,5 +400,19 @@
   "legal": {
     "updated": "Last updated: {date}",
     "load_failed": "Couldn't load this page."
+  },
+  "backup": {
+    "guest_title": {
+      "one": "Back up 1 memorial to this account?",
+      "other": "Back up {} memorials to this account?"
+    },
+    "guest_body": "They were added on this device while you were signed out. This account already has its own memorials; backing up adds these alongside them. Nothing is deleted either way.",
+    "guest_back_up": "Back up to this account",
+    "guest_keep_local": "Keep on this device only",
+    "banner": {
+      "one": "1 memorial on this device isn't backed up.",
+      "other": "{} memorials on this device aren't backed up."
+    },
+    "banner_action": "Back up"
   }
 }

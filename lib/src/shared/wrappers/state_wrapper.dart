@@ -10,6 +10,7 @@ import '../../features/memorials/domain/usecases/update_memorial_usecase.dart';
 import '../../features/memorials/domain/usecases/delete_memorial_usecase.dart';
 import '../../features/memorials/domain/usecases/toggle_favorite_usecase.dart';
 import '../../features/memorials/domain/usecases/sync_memorials_usecase.dart';
+import '../../features/memorials/domain/usecases/guest_backup_usecases.dart';
 import '../../features/memorials/presentation/providers/memorial_bloc.dart';
 
 import '../../features/dua/data/repositories/dua_repository_impl.dart';
@@ -52,6 +53,11 @@ class StateWrapper extends StatelessWidget {
               deleteMemorialUseCase: DeleteMemorialUseCase(memorialRepo),
               toggleFavoriteUseCase: ToggleFavoriteUseCase(memorialRepo),
               syncMemorialsUseCase: SyncMemorialsUseCase(memorialRepo),
+              prepareGuestBackupUseCase:
+                  PrepareGuestBackupUseCase(memorialRepo),
+              answerGuestBackupUseCase: AnswerGuestBackupUseCase(memorialRepo),
+              countGuestMemorialsUseCase:
+                  CountGuestMemorialsUseCase(memorialRepo),
             )..add(const LoadMemorials()),
           ),
           BlocProvider<ThemeModeCubit>(create: (_) => ThemeModeCubit()),
