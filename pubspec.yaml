@@ -1,5 +1,5 @@
 name: memorialkeeper
-description: Preserve family tree, resting places, photos &amp; Dua for departed loved ones.
+description: Preserve family tree, resting places, photos & Dua for departed loved ones.
 publish_to: "none"
 version: 1.0.0+1
 
@@ -117,7 +117,7 @@ msix_config:
   publisher: CN=00000000-0000-0000-0000-000000000000 # TODO: Partner Center "Package/Identity/Publisher"
   # msix_version is passed by .github/workflows/store.yml from `version:`
   # above as x.y.z.0 (the Store requires the 4th number to be 0).
-  description: Preserve family tree, resting places, photos and Duas for departed loved ones.
+  # Top-level `description:` above is used for the package description.
   logo_path: ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png
   languages: en-us, bn-bd
   capabilities: internetClient

@@ -64,29 +64,47 @@ class LocalDatabaseService {
     }
   }
 
-  /// Builds before v4 filled a new database with fictional sample memorials.
-  /// Removes the ones the user never edited (same name and note, and
-  /// `createdAt == updatedAt`), leaving a tombstone so sync also removes any
-  /// copy that reached the cloud.
-  Future<void> _removeLegacySampleMemorials(Database db) async {
-    const samples = <String, String>{
-      'Haji Abdul Gafur':
-          'A deeply pious elder who built the village madrasa. May Allah grant him Jannatul Firdaus.',
-      'Begum Rokeya Khatun':
-          'Gentle soul who always recited the Quran at dawn. Remember her in your daily prayers.',
-      'Muhammad Shamsul Huda':
-          'Loving father and guide. Always emphasized honesty, compassion, and prayer.',
-      'Fatema Zohra Begum':
-          'A mother whose warmth was a sanctuary for our family. O Allah, make her grave a garden of paradise.',
-      'Prof. Dr. Jamaluddin Ahmed':
-          'Inspiring academic and humanitarian. Left an indelible mark on generations of students.',
-      'Shafiqur Rahman':
-          'True friend who stood by through thick and thin. May Allah reunite us in Jannah.',
-      'Maulana Abdul Hai':
-          'Led prayers for over 40 years. Known for his soft-spoken wisdom and generosity.',
-    };
+  /// Builds before v4 filled a new database with these fictional sample
+  /// memorials (name -> note). They may still sit on old installs and in
+  /// cloud backups.
+  static const Map<String, String> _legacySamples = {
+    'Haji Abdul Gafur':
+        'A deeply pious elder who built the village madrasa. May Allah grant him Jannatul Firdaus.',
+    'Begum Rokeya Khatun':
+        'Gentle soul who always recited the Quran at dawn. Remember her in your daily prayers.',
+    'Muhammad Shamsul Huda':
+        'Loving father and guide. Always emphasized honesty, compassion, and prayer.',
+    'Fatema Zohra Begum':
+        'A mother whose warmth was a sanctuary for our family. O Allah, make her grave a garden of paradise.',
+    'Prof. Dr. Jamaluddin Ahmed':
+        'Inspiring academic and humanitarian. Left an indelible mark on generations of students.',
+    'Shafiqur Rahman':
+        'True friend who stood by through thick and thin. May Allah reunite us in Jannah.',
+    'Maulana Abdul Hai':
+        'Led prayers for over 40 years. Known for his soft-spoken wisdom and generosity.',
+  };
+
+  /// True for an old sample memorial the user never edited (same name and
+  /// note, and `createdAt == updatedAt`).
+  static bool isLegacySample({
+    required String fullName,
+    required String? notesOrDua,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) {
+    final note = _legacySamples[fullName];
+    return note != null && note == notesOrDua && createdAt == updatedAt;
+  }
+
+  /// Deletes unedited old sample memorials from this device, leaving a
+  /// tombstone for each so the next sync also deletes the cloud copy.
+  Future<int> removeLegacySampleMemorials() async =>
+      _removeLegacySampleMemorials(await database);
+
+  Future<int> _removeLegacySampleMemorials(Database db) async {
     final now = DateTime.now().toIso8601String();
-    for (final MapEntry(key: name, value: note) in samples.entries) {
+    var removed = 0;
+    for (final MapEntry(key: name, value: note) in _legacySamples.entries) {
       final rows = await db.query(
         tableMemorials,
         columns: ['id'],
@@ -101,8 +119,10 @@ class LocalDatabaseService {
           conflictAlgorithm: ConflictAlgorithm.replace,
         );
         await db.delete(tableMemorials, where: 'id = ?', whereArgs: [id]);
+        removed++;
       }
     }
+    return removed;
   }
 
   Future<void> _onCreate(Database db, int version) async {
