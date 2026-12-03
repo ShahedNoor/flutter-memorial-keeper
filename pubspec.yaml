@@ -104,6 +104,26 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  msix: ^3.18.0
+
+# Microsoft Store package: `dart run msix:create` builds the Windows app and
+# writes an unsigned .msix (store: true) — the Store signs it on submission.
+# identity_name, publisher and publisher_display_name MUST be copied from
+# Partner Center > the app > Product management > Product identity.
+msix_config:
+  display_name: Memorial Keeper
+  publisher_display_name: Shahed Noor # TODO: Partner Center "Package/Identity/Publisher display name"
+  identity_name: TODO.MemorialKeeper # TODO: Partner Center "Package/Identity/Name"
+  publisher: CN=00000000-0000-0000-0000-000000000000 # TODO: Partner Center "Package/Identity/Publisher"
+  # msix_version is passed by .github/workflows/store.yml from `version:`
+  # above as x.y.z.0 (the Store requires the 4th number to be 0).
+  description: Preserve family tree, resting places, photos and Duas for departed loved ones.
+  logo_path: ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png
+  languages: en-us, bn-bd
+  capabilities: internetClient
+  store: true
+  output_path: build/msix
+  output_name: memorial-keeper
 
 # Code Generation
 

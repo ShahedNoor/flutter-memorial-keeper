@@ -47,6 +47,15 @@ abstract class  LocaleKeys {
   static const home_records_recorded = 'home.records_recorded';
   static const home_no_matching_records = 'home.no_matching_records';
   static const home_try_searching_other = 'home.try_searching_other';
+  static const home_welcome_title = 'home.welcome_title';
+  static const home_welcome_body = 'home.welcome_body';
+  static const home_welcome_step_who = 'home.welcome_step_who';
+  static const home_welcome_step_place = 'home.welcome_step_place';
+  static const home_welcome_step_memories = 'home.welcome_step_memories';
+  static const home_welcome_add_first = 'home.welcome_add_first';
+  static const home_welcome_restore = 'home.welcome_restore';
+  static const home_empty_category = 'home.empty_category';
+  static const home_empty_category_hint = 'home.empty_category_hint';
   static const home = 'home';
   static const memorials_directory_title = 'memorials.directory_title';
   static const memorials_tab_family = 'memorials.tab_family';

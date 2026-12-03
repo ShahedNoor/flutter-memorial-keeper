@@ -46,7 +46,16 @@
     "records_found": "Found",
     "records_recorded": "Recorded",
     "no_matching_records": "No matching records found",
-    "try_searching_other": "Try searching with another name, relationship, or cemetery."
+    "try_searching_other": "Try searching with another name, relationship, or cemetery.",
+    "welcome_title": "Start with someone you remember",
+    "welcome_body": "Add a loved one who has passed away. Your records stay on this device, and you can back them up by signing in.",
+    "welcome_step_who": "Their name and who they were to you",
+    "welcome_step_place": "Where they rest, pinned on the map",
+    "welcome_step_memories": "Photos, memories and a Dua for them",
+    "welcome_add_first": "Add your first loved one",
+    "welcome_restore": "Already have a backup? Sign in to restore",
+    "empty_category": "No one in this category yet",
+    "empty_category_hint": "Choose another category, or add a loved one."
   },
   "memorials": {
     "directory_title": "Memorial Directory",
