@@ -12,6 +12,7 @@ import '../features/memorials/data/models/memorial_model.dart';
 import '../features/memorials/domain/entities/memorial.dart';
 import '../utils/logger.dart';
 import 'local_database_service.dart';
+import 'sync_service.dart';
 
 /// Result summary returned after importing a backup file.
 class ImportResult {
@@ -73,8 +74,8 @@ class BackupRestoreService {
   /// the system share/save dialog (easily opened in Google Sheets or Excel).
   Future<bool> exportToCsv() async {
     try {
-      final rawMemorials =
-          await LocalDatabaseService.instance.getAllMemorialsRaw();
+      final rawMemorials = await LocalDatabaseService.instance
+          .getAllMemorialsRaw(userId: SyncService.instance.currentUserId);
       final memorials =
           rawMemorials.map((m) => MemorialModel.fromMap(m)).toList();
 
@@ -123,8 +124,8 @@ class BackupRestoreService {
   /// then prompts the system share dialog.
   Future<bool> exportToExcel() async {
     try {
-      final rawMemorials =
-          await LocalDatabaseService.instance.getAllMemorialsRaw();
+      final rawMemorials = await LocalDatabaseService.instance
+          .getAllMemorialsRaw(userId: SyncService.instance.currentUserId);
       final memorials =
           rawMemorials.map((m) => MemorialModel.fromMap(m)).toList();
 
@@ -187,8 +188,8 @@ class BackupRestoreService {
   /// Exports full local database as a structured JSON file.
   Future<bool> exportToJson() async {
     try {
-      final rawMemorials =
-          await LocalDatabaseService.instance.getAllMemorialsRaw();
+      final rawMemorials = await LocalDatabaseService.instance
+          .getAllMemorialsRaw(userId: SyncService.instance.currentUserId);
 
       final exportPayload = {
         'version': 1,
@@ -379,7 +380,14 @@ class BackupRestoreService {
           final model = MemorialModel.fromMap(item);
           final existing =
               await LocalDatabaseService.instance.getMemorialById(model.id);
-          await LocalDatabaseService.instance.insertMemorial(model.toMap());
+          // Keep an existing row's owner; new rows go to the signed-in
+          // account (or stay guest when signed out).
+          await LocalDatabaseService.instance.insertMemorial(
+            model.toMap(),
+            ownerId: existing != null
+                ? existing['ownerId'] as String?
+                : SyncService.instance.currentUserId,
+          );
           if (existing != null) {
             updated++;
           } else {
@@ -547,7 +555,12 @@ class BackupRestoreService {
         );
 
         final model = MemorialModel.fromEntity(memorial);
-        await LocalDatabaseService.instance.insertMemorial(model.toMap());
+        await LocalDatabaseService.instance.insertMemorial(
+          model.toMap(),
+          ownerId: existingMap != null
+              ? existingMap['ownerId'] as String?
+              : SyncService.instance.currentUserId,
+        );
 
         if (existingMap != null) {
           updated++;

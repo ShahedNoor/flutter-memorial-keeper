@@ -7,6 +7,8 @@ import '../../domain/usecases/update_memorial_usecase.dart';
 import '../../domain/usecases/delete_memorial_usecase.dart';
 import '../../domain/usecases/toggle_favorite_usecase.dart';
 import '../../domain/usecases/sync_memorials_usecase.dart';
+import '../../domain/entities/guest_backup.dart';
+import '../../domain/usecases/guest_backup_usecases.dart';
 
 // --- Events ---
 
@@ -78,6 +80,31 @@ class SyncMemorialsEvent extends MemorialEvent {
   List<Object?> get props => [userId, isManual];
 }
 
+/// A user signed in: settle guest memorials, then sync the account.
+class AccountSignedIn extends MemorialEvent {
+  const AccountSignedIn(this.userId);
+  final String userId;
+
+  @override
+  List<Object?> get props => [userId];
+}
+
+/// The user signed out: show only this device's guest memorials.
+class AccountSignedOut extends MemorialEvent {
+  const AccountSignedOut();
+}
+
+/// The user's answer to "Back up these memorials to this account?":
+/// true = back up, false = keep on this device, null = dismissed (no answer
+/// recorded; the home banner still offers it).
+class GuestBackupAnswered extends MemorialEvent {
+  const GuestBackupAnswered({required this.backUp});
+  final bool? backUp;
+
+  @override
+  List<Object?> get props => [backUp];
+}
+
 // --- States ---
 
 class MemorialState extends Equatable {
@@ -89,7 +116,16 @@ class MemorialState extends Equatable {
     this.isSyncing = false,
     this.errorMessage,
     this.actionSuccessMessage,
+    this.guestCount = 0,
+    this.guestBackupPrompt,
   });
+
+  /// Guest memorials on this device that no account has backed up.
+  final int guestCount;
+
+  /// Set when the signed-in account already has memorials and the user must
+  /// decide whether these [guestBackupPrompt] guest memorials join it.
+  final int? guestBackupPrompt;
 
   final List<Memorial> memorials;
   final String selectedCategory;
@@ -137,6 +173,9 @@ class MemorialState extends Equatable {
     String? actionSuccessMessage,
     bool clearActionSuccess = false,
     bool clearError = false,
+    int? guestCount,
+    int? guestBackupPrompt,
+    bool clearGuestBackupPrompt = false,
   }) {
     return MemorialState(
       memorials: memorials ?? this.memorials,
@@ -148,6 +187,10 @@ class MemorialState extends Equatable {
       actionSuccessMessage: clearActionSuccess
           ? null
           : (actionSuccessMessage ?? this.actionSuccessMessage),
+      guestCount: guestCount ?? this.guestCount,
+      guestBackupPrompt: clearGuestBackupPrompt
+          ? null
+          : (guestBackupPrompt ?? this.guestBackupPrompt),
     );
   }
 
@@ -160,6 +203,8 @@ class MemorialState extends Equatable {
         isSyncing,
         errorMessage,
         actionSuccessMessage,
+        guestCount,
+        guestBackupPrompt,
       ];
 }
 
@@ -173,12 +218,18 @@ class MemorialBloc extends Bloc<MemorialEvent, MemorialState> {
     required DeleteMemorialUseCase deleteMemorialUseCase,
     required ToggleFavoriteUseCase toggleFavoriteUseCase,
     required SyncMemorialsUseCase syncMemorialsUseCase,
+    required PrepareGuestBackupUseCase prepareGuestBackupUseCase,
+    required AnswerGuestBackupUseCase answerGuestBackupUseCase,
+    required CountGuestMemorialsUseCase countGuestMemorialsUseCase,
   })  : _getMemorialsUseCase = getMemorialsUseCase,
         _addMemorialUseCase = addMemorialUseCase,
         _updateMemorialUseCase = updateMemorialUseCase,
         _deleteMemorialUseCase = deleteMemorialUseCase,
         _toggleFavoriteUseCase = toggleFavoriteUseCase,
         _syncMemorialsUseCase = syncMemorialsUseCase,
+        _prepareGuestBackupUseCase = prepareGuestBackupUseCase,
+        _answerGuestBackupUseCase = answerGuestBackupUseCase,
+        _countGuestMemorialsUseCase = countGuestMemorialsUseCase,
         super(const MemorialState(isLoading: true)) {
     on<LoadMemorials>(_onLoadMemorials);
     on<AddMemorialEvent>(_onAddMemorial);
@@ -188,7 +239,17 @@ class MemorialBloc extends Bloc<MemorialEvent, MemorialState> {
     on<CategoryFilterChanged>(_onCategoryFilterChanged);
     on<SearchQueryChanged>(_onSearchQueryChanged);
     on<SyncMemorialsEvent>(_onSyncMemorials);
+    on<AccountSignedIn>(_onAccountSignedIn);
+    on<AccountSignedOut>(_onAccountSignedOut);
+    on<GuestBackupAnswered>(_onGuestBackupAnswered);
   }
+
+  final PrepareGuestBackupUseCase _prepareGuestBackupUseCase;
+  final AnswerGuestBackupUseCase _answerGuestBackupUseCase;
+  final CountGuestMemorialsUseCase _countGuestMemorialsUseCase;
+
+  /// The signed-in account, for answering the guest backup question.
+  String? _userId;
 
   final GetMemorialsUseCase _getMemorialsUseCase;
   final AddMemorialUseCase _addMemorialUseCase;
@@ -348,5 +409,72 @@ class MemorialBloc extends Bloc<MemorialEvent, MemorialState> {
         );
       },
     );
+  }
+
+  Future<void> _onAccountSignedIn(
+    AccountSignedIn event,
+    Emitter<MemorialState> emit,
+  ) async {
+    _userId = event.userId;
+    emit(state.copyWith(isSyncing: true, clearError: true));
+
+    // On failure (e.g. offline) guest memorials simply stay on the device;
+    // the home banner still offers to back them up.
+    final outcome = await _prepareGuestBackupUseCase(event.userId);
+    final askAbout = outcome.fold(
+      (_) => null,
+      (o) => switch (o) {
+        GuestBackupNeedsAnswer(:final count) => count,
+        GuestMemorialsAdopted() || GuestBackupNotNeeded() => null,
+      },
+    );
+    if (askAbout != null) emit(state.copyWith(guestBackupPrompt: askAbout));
+
+    // Guest memorials are never part of an account's sync, so syncing now
+    // is safe while the question is still open.
+    await _syncMemorialsUseCase(event.userId);
+    await _reload(emit);
+  }
+
+  Future<void> _onAccountSignedOut(
+    AccountSignedOut event,
+    Emitter<MemorialState> emit,
+  ) async {
+    _userId = null;
+    emit(state.copyWith(clearGuestBackupPrompt: true));
+    await _reload(emit);
+  }
+
+  Future<void> _onGuestBackupAnswered(
+    GuestBackupAnswered event,
+    Emitter<MemorialState> emit,
+  ) async {
+    final userId = _userId;
+    final backUp = event.backUp;
+    emit(state.copyWith(clearGuestBackupPrompt: true));
+    if (userId == null || backUp == null) return;
+
+    final result =
+        await _answerGuestBackupUseCase((userId: userId, backUp: backUp));
+    if (backUp && result.isRight()) {
+      emit(state.copyWith(isSyncing: true));
+      await _syncMemorialsUseCase(userId);
+    }
+    await _reload(emit);
+  }
+
+  /// Reloads the visible memorials and the guest count from the device.
+  Future<void> _reload(Emitter<MemorialState> emit) async {
+    final memorials = await _getMemorialsUseCase((
+      category: null,
+      searchQuery: null,
+    ));
+    final guests = await _countGuestMemorialsUseCase(null);
+    emit(state.copyWith(
+      isLoading: false,
+      isSyncing: false,
+      memorials: memorials.getOrElse((_) => state.memorials),
+      guestCount: guests.getOrElse((_) => state.guestCount),
+    ));
   }
 }

@@ -1,4 +1,5 @@
 import 'package:memorialkeeper/src/utils/utils.dart';
+import '../entities/guest_backup.dart';
 import '../entities/memorial.dart';
 
 abstract class MemorialRepository {
@@ -25,4 +26,16 @@ abstract class MemorialRepository {
 
   /// Synchronize memorials between local SQLite and remote Firestore
   FutureEither<dynamic> syncMemorials({String? userId});
+
+  /// On sign-in of [userId]: adopts guest memorials when no question is
+  /// needed (empty account, or already in its cloud); otherwise says how
+  /// many need the user's answer.
+  FutureEither<GuestBackupOutcome> prepareGuestBackup(String userId);
+
+  /// Backs the guest memorials up to [userId] ([backUp]) or keeps them on
+  /// this device only. Returns how many were added to the account.
+  FutureEither<int> answerGuestBackup(String userId, {required bool backUp});
+
+  /// Guest memorials on this device (in no account yet).
+  FutureEither<int> countGuestMemorials();
 }

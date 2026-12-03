@@ -389,5 +389,12 @@ abstract class  LocaleKeys {
   static const legal_updated = 'legal.updated';
   static const legal_load_failed = 'legal.load_failed';
   static const legal = 'legal';
+  static const backup_guest_title = 'backup.guest_title';
+  static const backup_guest_body = 'backup.guest_body';
+  static const backup_guest_back_up = 'backup.guest_back_up';
+  static const backup_guest_keep_local = 'backup.guest_keep_local';
+  static const backup_banner = 'backup.banner';
+  static const backup_banner_action = 'backup.banner_action';
+  static const backup = 'backup';
 
 }

@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:memorialkeeper/src/imports/core_imports.dart';
 import 'package:memorialkeeper/src/imports/packages_imports.dart';
 import 'package:memorialkeeper/src/features/auth/presentation/providers/session_bloc.dart';
+import 'package:memorialkeeper/src/services/memorial_photo_service.dart';
 import '../../domain/entities/memorial.dart';
 import '../providers/memorial_bloc.dart';
 import '../widgets/widgets.dart';
@@ -258,6 +259,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
 
       String? finalProfilePhotoPath = _profilePhotoPath;
       if (finalProfilePhotoPath != null &&
+          finalProfilePhotoPath != widget.existingMemorial?.profilePhotoPath &&
           !finalProfilePhotoPath.startsWith('http') &&
           File(finalProfilePhotoPath).existsSync()) {
         final compressedProfile =
@@ -291,6 +293,12 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
             finalProfilePhotoPath = uploaded.publicUrl;
           },
         );
+        // Not uploaded (signed out or offline): keep a copy in the app's own
+        // folder (the temp file may be cleared); sync uploads it later.
+        if (MemorialPhotoService.isOnDevice(finalProfilePhotoPath)) {
+          finalProfilePhotoPath = await MemorialPhotoService.instance
+              .keepOnDevice(compressedProfile);
+        }
       } else if (finalProfilePhotoPath == null &&
           widget.existingMemorial?.profilePhotoPath != null &&
           widget.existingMemorial!.profilePhotoPath!.startsWith('http')) {
@@ -303,6 +311,7 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
 
       String? finalGravePhotoPath = _gravePhotoPath;
       if (finalGravePhotoPath != null &&
+          finalGravePhotoPath != widget.existingMemorial?.gravePhotoPath &&
           !finalGravePhotoPath.startsWith('http') &&
           File(finalGravePhotoPath).existsSync()) {
         final compressedGrave =
@@ -335,6 +344,10 @@ class _AddEditMemorialScreenState extends State<AddEditMemorialScreen> {
             finalGravePhotoPath = uploaded.publicUrl;
           },
         );
+        if (MemorialPhotoService.isOnDevice(finalGravePhotoPath)) {
+          finalGravePhotoPath = await MemorialPhotoService.instance
+              .keepOnDevice(compressedGrave);
+        }
       } else if (finalGravePhotoPath == null &&
           widget.existingMemorial?.gravePhotoPath != null &&
           widget.existingMemorial!.gravePhotoPath!.startsWith('http')) {
