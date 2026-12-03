@@ -3,6 +3,7 @@ import 'package:memorialkeeper/src/imports/packages_imports.dart';
 import 'package:memorialkeeper/src/features/memorials/domain/entities/memorial.dart';
 import 'package:memorialkeeper/src/features/memorials/presentation/providers/memorial_bloc.dart';
 import 'package:memorialkeeper/src/features/memorials/presentation/widgets/delete_memorial_sheet.dart';
+import 'package:memorialkeeper/src/features/memorials/presentation/widgets/on_device_only_chip.dart';
 import '../../../memorials/presentation/l10n/memorial_l10n.dart';
 
 /// Dignified memorial card with avatar frame, relationship badge, lifespan, and resting place pill.
@@ -135,23 +136,30 @@ class MemorialCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                         SizedBox(height: 3.h),
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 6.w,
-                            vertical: 2.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: cs.secondaryContainer,
-                            borderRadius: BorderRadius.circular(6.r),
-                          ),
-                          child: Text(
-                            memorial.localizedRelationship,
-                            style: tt.labelSmall?.copyWith(
-                              color: cs.onSecondaryContainer,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 11.sp,
+                        Wrap(
+                          spacing: 6.w,
+                          runSpacing: 4.h,
+                          children: [
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 6.w,
+                                vertical: 2.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: cs.secondaryContainer,
+                                borderRadius: BorderRadius.circular(6.r),
+                              ),
+                              child: Text(
+                                memorial.localizedRelationship,
+                                style: tt.labelSmall?.copyWith(
+                                  color: cs.onSecondaryContainer,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 11.sp,
+                                ),
+                              ),
                             ),
-                          ),
+                            OnDeviceOnlyChip(memorial: memorial),
+                          ],
                         ),
                         if (memorial.lifespanDisplay.isNotEmpty) ...[
                           SizedBox(height: 6.h),
@@ -193,7 +201,8 @@ class MemorialCard extends StatelessWidget {
                 SizedBox(height: 12.h),
                 // Resting Place Pill
                 InkWell(
-                  onTap: (memorial.latitude != null && memorial.longitude != null)
+                  onTap: (memorial.latitude != null &&
+                          memorial.longitude != null)
                       ? () => LocationService.instance.openInMaps(
                             memorial.latitude!,
                             memorial.longitude!,

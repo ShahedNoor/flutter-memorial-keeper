@@ -163,19 +163,6 @@ class _HomePageState extends State<HomePage> {
                   SizedBox(height: 16.h),
                 ],
 
-                if (isSignedIn &&
-                    memorialState.guestCount > 0 &&
-                    memorialState.guestBackupPrompt == null &&
-                    !_isSearchActive) ...[
-                  GuestBackupBanner(
-                    count: memorialState.guestCount,
-                    onBackUp: () => context
-                        .read<MemorialBloc>()
-                        .add(const GuestBackupAnswered(backUp: true)),
-                  ),
-                  SizedBox(height: 16.h),
-                ],
-
                 if (isFirstRun)
                   HomeWelcomeCard(
                     onAddMemorial: () => context.push(AppRoutes.addMemorial),

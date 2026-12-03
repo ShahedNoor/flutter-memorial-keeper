@@ -40,7 +40,7 @@ class SessionListenerWrapper extends StatelessWidget {
             if (sheetContext == null || count == null) return;
             final bloc = context.read<MemorialBloc>();
             final backUp = await showGuestBackupSheet(sheetContext, count);
-            // Dismissed: no answer recorded; the home banner still offers it.
+            // Dismissed: no answer recorded; the home status card still offers it.
             bloc.add(GuestBackupAnswered(backUp: backUp));
           },
         ),

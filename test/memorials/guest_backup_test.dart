@@ -172,4 +172,44 @@ void main() {
     await repoAdd(base.copyWith(id: 'y'));
     expect(await owned('alice'), ['y']);
   });
+
+  test('memorials say whether they are only on this device', () async {
+    await add('mine', owner: 'alice');
+    await add('guest');
+    sync.signedIn = 'alice';
+
+    final byId = {
+      for (final m in (await repo.getMemorials()).getOrElse((f) => throw f))
+        m.id: m.isOnDeviceOnly,
+    };
+    expect(byId, {'mine': false, 'guest': true});
+
+    // Backing up clears the mark.
+    await repo.answerGuestBackup('alice', backUp: true);
+    final guest =
+        (await repo.getMemorialById('guest')).getOrElse((f) => throw f);
+    expect(guest!.isOnDeviceOnly, isFalse);
+  });
+
+  test('add and edit return the saved device-only state', () async {
+    final now = DateTime(2026, 12, 3);
+    final base = MemorialModel.fromMap({
+      'id': 'x',
+      'fullName': 'X',
+      'category': 'family',
+      'relationship': 'father',
+      'createdAt': now.toIso8601String(),
+      'updatedAt': now.toIso8601String(),
+    });
+
+    final added = (await repo.addMemorial(base)).getOrElse((f) => throw f);
+    expect(added.isOnDeviceOnly, isTrue);
+
+    // The edit form builds a fresh Memorial without the flag.
+    sync.signedIn = 'alice';
+    final edited = (await repo.updateMemorial(base.copyWith(fullName: 'Y')))
+        .getOrElse((f) => throw f);
+    expect(edited.isOnDeviceOnly, isTrue);
+    expect(edited.fullName, 'Y');
+  });
 }

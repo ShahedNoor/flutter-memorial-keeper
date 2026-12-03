@@ -409,10 +409,12 @@
     "guest_body": "They were added on this device while you were signed out. This account already has its own memorials; backing up adds these alongside them. Nothing is deleted either way.",
     "guest_back_up": "Back up to this account",
     "guest_keep_local": "Keep on this device only",
-    "banner": {
-      "one": "1 memorial on this device isn't backed up.",
-      "other": "{} memorials on this device aren't backed up."
+    "not_backed_up": {
+      "one": "1 memorial not backed up",
+      "other": "{} memorials not backed up"
     },
-    "banner_action": "Back up"
+    "not_backed_up_hint": "Only on this device. Tap to add to your account.",
+    "back_up_action": "Back up",
+    "on_device_only": "On this device only"
   }
 }

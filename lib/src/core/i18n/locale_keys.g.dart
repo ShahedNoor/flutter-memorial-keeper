@@ -393,8 +393,10 @@ abstract class  LocaleKeys {
   static const backup_guest_body = 'backup.guest_body';
   static const backup_guest_back_up = 'backup.guest_back_up';
   static const backup_guest_keep_local = 'backup.guest_keep_local';
-  static const backup_banner = 'backup.banner';
-  static const backup_banner_action = 'backup.banner_action';
+  static const backup_not_backed_up = 'backup.not_backed_up';
+  static const backup_not_backed_up_hint = 'backup.not_backed_up_hint';
+  static const backup_back_up_action = 'backup.back_up_action';
+  static const backup_on_device_only = 'backup.on_device_only';
   static const backup = 'backup';
 
 }
