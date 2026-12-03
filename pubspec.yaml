@@ -111,10 +111,12 @@ dev_dependencies:
 # identity_name, publisher and publisher_display_name MUST be copied from
 # Partner Center > the app > Product management > Product identity.
 msix_config:
+  # Identity from Partner Center > Memorial Keeper > Product identity
+  # (Store ID 9P0VFV9STH20).
   display_name: Memorial Keeper
-  publisher_display_name: Shahed Noor # TODO: Partner Center "Package/Identity/Publisher display name"
-  identity_name: TODO.MemorialKeeper # TODO: Partner Center "Package/Identity/Name"
-  publisher: CN=00000000-0000-0000-0000-000000000000 # TODO: Partner Center "Package/Identity/Publisher"
+  publisher_display_name: Shahed Noor
+  identity_name: ShahedNoor.MemorialKeeper
+  publisher: CN=7DEF5563-B3F8-438C-A476-4344D6F21A6E
   # msix_version is passed by .github/workflows/store.yml from `version:`
   # above as x.y.z.0 (the Store requires the 4th number to be 0).
   # Top-level `description:` above is used for the package description.
