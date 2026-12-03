@@ -4,6 +4,7 @@ export 'sync_and_stats_card.dart';
 export 'category_filter_bar.dart';
 export 'memorial_card.dart';
 export 'home_empty_state.dart';
+export 'home_welcome_card.dart';
 export 'settings_backup_sheet.dart';
 export 'memorials_peek_sheet.dart';
 export 'resting_places_peek_sheet.dart';

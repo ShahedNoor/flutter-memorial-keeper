@@ -1,6 +1,8 @@
 import 'package:memorialkeeper/src/imports/core_imports.dart';
 import 'package:memorialkeeper/src/imports/packages_imports.dart';
 
+import 'package:memorialkeeper/src/features/auth/presentation/providers/session_bloc.dart';
+import 'package:memorialkeeper/src/features/auth/presentation/widgets/auth_bottom_sheet.dart';
 import 'package:memorialkeeper/src/features/memorials/presentation/providers/memorial_bloc.dart';
 import '../widgets/widgets.dart';
 
@@ -42,6 +44,13 @@ class _HomePageState extends State<HomePage> {
 
     final memorialState = context.watch<MemorialBloc>().state;
     final allMemorials = memorialState.memorials;
+    // First run (nothing saved yet): show the welcome card instead of empty
+    // stats, filters and list.
+    final isFirstRun = allMemorials.isEmpty &&
+        !memorialState.isLoading &&
+        !memorialState.isSyncing &&
+        !_isSearchActive;
+    final isSignedIn = context.watch<SessionBloc>().state.isAuthenticated;
 
     final filteredMemorials = allMemorials.where((m) {
       final matchesCategory =
@@ -152,7 +161,16 @@ class _HomePageState extends State<HomePage> {
                   // Daily Dua Banner with live counter
                   const DuaHeroCard(),
                   SizedBox(height: 16.h),
+                ],
 
+                if (isFirstRun)
+                  HomeWelcomeCard(
+                    onAddMemorial: () => context.push(AppRoutes.addMemorial),
+                    onRestore:
+                        isSignedIn ? null : () => AuthBottomSheet.show(context),
+                  ),
+
+                if (!_isSearchActive && !isFirstRun) ...[
                   // Dynamically compute real stats from all recorded memorials
                   Builder(
                     builder: (context) {
@@ -216,70 +234,70 @@ class _HomePageState extends State<HomePage> {
                   SizedBox(height: 20.h),
                 ],
 
-                // Section Title with Badge
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      _isSearchActive
-                          ? 'home.search_results'.tr()
-                          : 'home.family_records'.tr(),
-                      style: tt.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: cs.onSurface,
-                      ),
-                    ),
-                    Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
-                      decoration: BoxDecoration(
-                        color: cs.primaryContainer,
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
-                      child: Text(
+                if (!isFirstRun) ...[
+                  // Section Title with Badge
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
                         _isSearchActive
-                            ? '${filteredMemorials.length} ${'home.records_found'.tr()}'
-                            : '${filteredMemorials.length} ${'home.records_recorded'.tr()}',
-                        style: tt.labelSmall?.copyWith(
-                          color: cs.primary,
-                          fontWeight: FontWeight.w700,
+                            ? 'home.search_results'.tr()
+                            : 'home.family_records'.tr(),
+                        style: tt.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: cs.onSurface,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 12.h),
-
-                // Category Filter Pills
-                CategoryFilterBar(
-                  selectedCategory: _selectedCategory,
-                  onCategorySelected: (cat) {
-                    setState(() => _selectedCategory = cat);
-                  },
-                ),
-                SizedBox(height: 16.h),
-
-                // Memorial List / Empty State
-                if (filteredMemorials.isEmpty) ...[
-                  if (_isSearchActive)
-                    HomeEmptyState(
-                      message: _searchQuery.isNotEmpty
-                          ? 'No records matching "$_searchQuery"'
-                          : 'No records found',
-                      subtitle:
-                          'Try searching with another name, relationship, or cemetery.',
-                    )
-                  else
-                    const HomeEmptyState(),
-                ] else
-                  ...filteredMemorials.map(
-                    (memorial) => MemorialCard(
-                      memorial: memorial,
-                      onTap: () {
-                        context.push(AppRoutes.memorialDetail, extra: memorial);
-                      },
-                    ),
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 8.w, vertical: 2.h),
+                        decoration: BoxDecoration(
+                          color: cs.primaryContainer,
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                        child: Text(
+                          _isSearchActive
+                              ? '${filteredMemorials.length} ${'home.records_found'.tr()}'
+                              : '${filteredMemorials.length} ${'home.records_recorded'.tr()}',
+                          style: tt.labelSmall?.copyWith(
+                            color: cs.primary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
+                  SizedBox(height: 12.h),
+
+                  // Category Filter Pills
+                  CategoryFilterBar(
+                    selectedCategory: _selectedCategory,
+                    onCategorySelected: (cat) {
+                      setState(() => _selectedCategory = cat);
+                    },
+                  ),
+                  SizedBox(height: 16.h),
+
+                  // Memorial List / Empty State
+                  if (filteredMemorials.isEmpty) ...[
+                    if (_isSearchActive)
+                      HomeEmptyState(
+                        message: 'home.no_matching_records'.tr(),
+                        subtitle: 'home.try_searching_other'.tr(),
+                      )
+                    else
+                      const HomeEmptyState(),
+                  ] else
+                    ...filteredMemorials.map(
+                      (memorial) => MemorialCard(
+                        memorial: memorial,
+                        onTap: () {
+                          context.push(AppRoutes.memorialDetail,
+                              extra: memorial);
+                        },
+                      ),
+                    ),
+                ],
 
                 SizedBox(height: 80.h), // Clearance for FAB
               ]),
@@ -287,27 +305,30 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: 'home_add_memorial_fab',
-        backgroundColor: cs.primary,
-        foregroundColor: Colors.white,
-        elevation: 3,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.r),
-        ),
-        onPressed: () {
-          context.push(AppRoutes.addMemorial);
-        },
-        icon: AppIcon(
-          icon: HugeIcons.strokeRoundedAdd01,
-          color: Colors.white,
-          size: 20.sp,
-        ),
-        label: Text(
-          'home.add_memorial'.tr(),
-          style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold),
-        ),
-      ),
+      // The welcome card has its own "add" button on first run.
+      floatingActionButton: isFirstRun
+          ? null
+          : FloatingActionButton.extended(
+              heroTag: 'home_add_memorial_fab',
+              backgroundColor: cs.primary,
+              foregroundColor: Colors.white,
+              elevation: 3,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+              onPressed: () {
+                context.push(AppRoutes.addMemorial);
+              },
+              icon: AppIcon(
+                icon: HugeIcons.strokeRoundedAdd01,
+                color: Colors.white,
+                size: 20.sp,
+              ),
+              label: Text(
+                'home.add_memorial'.tr(),
+                style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold),
+              ),
+            ),
     );
   }
 }

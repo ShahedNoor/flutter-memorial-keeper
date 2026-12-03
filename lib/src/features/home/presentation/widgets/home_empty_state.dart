@@ -5,12 +5,13 @@ import 'package:memorialkeeper/src/imports/packages_imports.dart';
 class HomeEmptyState extends StatelessWidget {
   const HomeEmptyState({
     super.key,
-    this.message = 'No records found in this category',
-    this.subtitle = 'Tap the button below to add a family member.',
+    this.message,
+    this.subtitle,
   });
 
-  final String message;
-  final String subtitle;
+  /// Defaults to the "nothing in this category" text.
+  final String? message;
+  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +38,8 @@ class HomeEmptyState extends StatelessWidget {
             ),
             SizedBox(height: 12.h),
             Text(
-              message,
+              message ?? 'home.empty_category'.tr(),
+              textAlign: TextAlign.center,
               style: tt.titleSmall?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: cs.onSurface,
@@ -45,7 +47,8 @@ class HomeEmptyState extends StatelessWidget {
             ),
             SizedBox(height: 4.h),
             Text(
-              subtitle,
+              subtitle ?? 'home.empty_category_hint'.tr(),
+              textAlign: TextAlign.center,
               style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
             ),
           ],
