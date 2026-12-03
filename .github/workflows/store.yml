@@ -1,0 +1,84 @@
+﻿name: Microsoft Store package
+
+# Builds the unsigned .msix for Partner Center (msix_config in pubspec.yaml).
+# Download it from the run's "Artifacts" and upload it in Partner Center >
+# the app > a submission > Packages. Never attached to GitHub Releases:
+# an unsigned MSIX can't be installed outside the Store.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - pubspec.yaml
+      - .github/workflows/store.yml
+
+concurrency:
+  group: store-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  msix:
+    name: Build MSIX
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Same .env as the release build (public values only; it ships in the app).
+      - name: Set up .env file
+        shell: bash
+        env:
+          ENV_CONTENT: ${{ secrets.ENV_FILE }}
+          GOOGLE_DESKTOP_CLIENT_ID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
+          GOOGLE_DESKTOP_CLIENT_SECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
+        run: |
+          if [ -z "$ENV_CONTENT" ]; then
+            echo "::error::GitHub Secret 'ENV_FILE' is missing or empty!"
+            exit 1
+          fi
+          echo "$ENV_CONTENT" > .env
+          if [ -n "$GOOGLE_DESKTOP_CLIENT_ID" ] && [ -n "$GOOGLE_DESKTOP_CLIENT_SECRET" ]; then
+            printf '\nGOOGLE_DESKTOP_CLIENT_ID=%s\nGOOGLE_DESKTOP_CLIENT_SECRET=%s\n' \
+              "$GOOGLE_DESKTOP_CLIENT_ID" "$GOOGLE_DESKTOP_CLIENT_SECRET" >> .env
+          else
+            echo "::warning::Google desktop OAuth secrets not set; Google sign-in will be unavailable."
+          fi
+
+      # pubspec version 1.2.3+4 -> MSIX version 1.2.3.0
+      - name: Read version
+        id: version
+        shell: bash
+        run: |
+          V=$(grep '^version:' pubspec.yaml | sed 's/version: //' | tr -d '[:space:]"'"'" | cut -d'+' -f1)
+          echo "msix=$V.0" >> "$GITHUB_OUTPUT"
+          echo "MSIX version: $V.0"
+
+      - name: Build MSIX
+        run: dart run msix:create --version ${{ steps.version.outputs.msix }}
+
+      - name: Check package contents
+        shell: bash
+        run: |
+          ls -la build/msix
+          LIST=$(7z l build/msix/memorial-keeper.msix)
+          for f in 'AppxManifest\.xml' 'memorial_keeper\.exe' 'flutter_assets.\.env' 'app\.so' 'Images.StoreLogo'; do
+            echo "$LIST" | grep -Eq "$f" || { echo "::error::MSIX is missing $f"; exit 1; }
+          done
+          7z e -so build/msix/memorial-keeper.msix AppxManifest.xml
+
+      - name: Upload MSIX
+        uses: actions/upload-artifact@v4
+        with:
+          name: memorial-keeper-msix-${{ steps.version.outputs.msix }}
+          path: build/msix/*.msix
+          retention-days: 14
