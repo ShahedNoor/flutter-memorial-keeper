@@ -19,8 +19,7 @@ class SyncResult {
     this.message = 'Sync completed successfully',
   });
 
-  bool get hasChanges =>
-      pushedCount > 0 || pulledCount > 0 || deletedCount > 0;
+  bool get hasChanges => pushedCount > 0 || pulledCount > 0 || deletedCount > 0;
 }
 
 class SyncService {
@@ -29,8 +28,7 @@ class SyncService {
     MemorialRemoteDataSource? remoteDataSource,
     FirebaseAuth? auth,
   })  : _dbService = dbService ?? LocalDatabaseService.instance,
-        _remoteDataSource =
-            remoteDataSource ?? MemorialRemoteDataSourceImpl(),
+        _remoteDataSource = remoteDataSource ?? MemorialRemoteDataSourceImpl(),
         _auth = auth ?? AppConfig.firebaseAuth;
 
   static final SyncService instance = SyncService._();
@@ -67,6 +65,10 @@ class SyncService {
         int pulledCount = 0;
         int deletedCount = 0;
 
+        // 0. Drop unedited sample memorials from old builds (tombstoned, so
+        //    step 1 deletes their cloud copies too).
+        await _dbService.removeLegacySampleMemorials();
+
         // 1. Process deleted tombstones
         final deletedIds = await _dbService.getDeletedMemorialIds();
         if (deletedIds.isNotEmpty) {
@@ -86,7 +88,8 @@ class SyncService {
 
         // 2. Fetch both local and remote collections
         final localRows = await _dbService.getAllMemorialsRaw();
-        final localList = localRows.map((r) => MemorialModel.fromMap(r)).toList();
+        final localList =
+            localRows.map((r) => MemorialModel.fromMap(r)).toList();
         final localMap = {for (final m in localList) m.id: m};
 
         final remoteList = await _remoteDataSource.fetchMemorials(targetUserId);
@@ -115,7 +118,8 @@ class SyncService {
             if (localModel.updatedAt.isAfter(remoteModel.updatedAt)) {
               // Local is newer -> Push to remote
               try {
-                await _remoteDataSource.upsertMemorial(targetUserId, localModel);
+                await _remoteDataSource.upsertMemorial(
+                    targetUserId, localModel);
                 await _dbService.markMemorialSynced(localId);
                 pushedCount++;
               } catch (e) {
@@ -143,6 +147,25 @@ class SyncService {
           final remoteModel = entry.value;
 
           if (!localMap.containsKey(remoteId)) {
+            // An unedited sample from an old build that only the cloud still
+            // has (e.g. pushed by another device): delete it, don't pull it.
+            if (LocalDatabaseService.isLegacySample(
+              fullName: remoteModel.fullName,
+              notesOrDua: remoteModel.notesOrDua,
+              createdAt: remoteModel.createdAt,
+              updatedAt: remoteModel.updatedAt,
+            )) {
+              try {
+                await _remoteDataSource.deleteMemorial(targetUserId, remoteId);
+                deletedCount++;
+              } catch (e) {
+                AppLogger.warning(
+                  'Failed to delete sample memorial $remoteId from cloud: $e',
+                  category: LogCategory.database,
+                );
+              }
+              continue;
+            }
             // Remote has item that local lacks -> Insert into local SQLite
             await _dbService.upsertMemorial(remoteModel.toMap());
             pulledCount++;
@@ -153,7 +176,8 @@ class SyncService {
           pushedCount: pushedCount,
           pulledCount: pulledCount,
           deletedCount: deletedCount,
-          message: 'Synced: $pushedCount uploaded, $pulledCount downloaded, $deletedCount removed',
+          message:
+              'Synced: $pushedCount uploaded, $pulledCount downloaded, $deletedCount removed',
         );
 
         AppLogger.success(
