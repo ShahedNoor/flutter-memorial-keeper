@@ -124,8 +124,6 @@ abstract class  LocaleKeys {
   static const settings_about_legalese = 'settings.about_legalese';
   static const settings_privacy_title = 'settings.privacy_title';
   static const settings_privacy_desc = 'settings.privacy_desc';
-  static const settings_licenses_title = 'settings.licenses_title';
-  static const settings_licenses_desc = 'settings.licenses_desc';
   static const settings_edit_profile_desc = 'settings.edit_profile_desc';
   static const settings_sign_out = 'settings.sign_out';
   static const settings_sign_out_desc = 'settings.sign_out_desc';

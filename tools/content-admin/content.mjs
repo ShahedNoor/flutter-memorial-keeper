@@ -15,7 +15,7 @@
 //       Firestore  ->  assets/content  (run before each app release, so the
 //       offline copy matches what is live)
 //
-//   node content.mjs set-admin <email>      give a user the `admin` claim
+//   node content.mjs set-admin <email>      add a user to admins/{uid}
 //   node content.mjs remove-admin <email>
 //
 // Credentials: a Firebase service-account key (Console > Project settings >
@@ -187,14 +187,12 @@ async function pull() {
 
 async function setAdmin(email, isAdmin) {
   if (!email) fail('Usage: node content.mjs set-admin <email>');
-  const { auth } = await connect();
+  const { db, auth, Timestamp } = await connect();
   const user = await auth.getUserByEmail(email);
-  const claims = { ...(user.customClaims ?? {}) };
-  if (isAdmin) claims.admin = true;
-  else delete claims.admin;
-  await auth.setCustomUserClaims(user.uid, claims);
-  console.log(`✓ ${email} is ${isAdmin ? 'now an admin' : 'no longer an admin'}. ` +
-    'They must sign out and in again (or refresh their ID token) for it to apply.');
+  const ref = db.collection('admins').doc(user.uid);
+  if (isAdmin) await ref.set({ email, addedAt: Timestamp.now() });
+  else await ref.delete();
+  console.log(`✓ ${email} is ${isAdmin ? 'now an admin' : 'no longer an admin'} (admins/${user.uid}).`);
 }
 
 // ---------------------------------------------------------------------- main

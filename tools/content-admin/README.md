@@ -37,7 +37,7 @@ the two until the web admin panel exists.
 node content.mjs push --dry-run   # check the files, writes nothing
 node content.mjs push             # files -> Firestore
 node content.mjs pull             # Firestore -> files (do this before each release)
-node content.mjs set-admin you@example.com   # for the future admin panel
+node content.mjs set-admin you@example.com   # adds admins/{uid} for the admin panel
 ```
 
 - `push` won't overwrite a legal page that is newer in Firestore unless you add `--force`.
