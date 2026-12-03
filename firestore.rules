@@ -6,8 +6,8 @@ rules_version = '2';
 //   "Delete account" remove them).
 // - content/{doc} (privacy, terms) and duas/{id}: anyone can read, so the app
 //   and the website work without signing in; only admins can write.
-//   An admin is a user with the custom claim `admin: true`
-//   (set it with: node tools/content-admin/content.mjs set-admin <email>).
+//   An admin is a user with a document at admins/{uid} (create it in the
+//   Firebase console, or: node tools/content-admin/content.mjs set-admin <email>).
 // - Everything else is closed.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -21,7 +21,8 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return signedIn() && request.auth.token.admin == true;
+      return signedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
     match /users/{uid} {
@@ -30,6 +31,14 @@ service cloud.firestore {
       match /memorials/{memorialId} {
         allow read, write: if isOwner(uid);
       }
+    }
+
+    // Admin list. Users may only check their own entry; nobody can grant
+    // themselves access from a client (manage it in the console or with
+    // the content-admin script).
+    match /admins/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
     }
 
     match /content/{docId} {

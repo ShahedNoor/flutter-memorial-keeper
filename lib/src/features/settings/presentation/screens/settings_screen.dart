@@ -124,12 +124,6 @@ class SettingsScreen extends StatelessWidget {
                     subtitle: 'settings.terms_desc'.tr(),
                     onTap: () => context.push(AppRoutes.terms),
                   ),
-                  _SettingsTile(
-                    icon: HugeIcons.strokeRoundedLicense,
-                    title: 'settings.licenses_title'.tr(),
-                    subtitle: 'settings.licenses_desc'.tr(),
-                    onTap: () => _showLicenses(context),
-                  ),
                 ],
               ),
 
@@ -239,35 +233,54 @@ class SettingsScreen extends StatelessWidget {
   Future<void> _showAbout(BuildContext context) async {
     final info = await PackageInfo.fromPlatform();
     if (!context.mounted) return;
-    showAboutDialog(
+    // Our own dialog: Flutter's showAboutDialog always adds a
+    // "View licenses" button, and the licenses list is not shown in the app.
+    showDialog<void>(
       context: context,
-      applicationName: _appName,
-      applicationVersion: info.version,
-      applicationIcon: ClipRRect(
-        borderRadius: BorderRadius.circular(12.r),
-        child: Image.asset('assets/icons/app_icon.png', width: 48.r, height: 48.r),
-      ),
-      applicationLegalese: 'settings.about_legalese'.tr(),
-    );
-  }
-
-  static bool _fontLicenseRegistered = false;
-
-  Future<void> _showLicenses(BuildContext context) async {
-    if (!_fontLicenseRegistered) {
-      _fontLicenseRegistered = true;
-      LicenseRegistry.addLicense(() async* {
-        final text =
-            await rootBundle.loadString('assets/fonts/HindSiliguri/OFL.txt');
-        yield LicenseEntryWithLineBreaks(const ['Hind Siliguri (font)'], text);
-      });
-    }
-    final info = await PackageInfo.fromPlatform();
-    if (!context.mounted) return;
-    showLicensePage(
-      context: context,
-      applicationName: _appName,
-      applicationVersion: info.version,
+      builder: (ctx) {
+        final tt = ctx.textTheme;
+        return AlertDialog(
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(14.r),
+                child: Image.asset(
+                  'assets/icons/app_icon.png',
+                  width: 64.r,
+                  height: 64.r,
+                ),
+              ),
+              SizedBox(height: 12.h),
+              Text(
+                _appName,
+                style: tt.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 2.h),
+              Text(
+                'settings.about_desc'.tr(namedArgs: {'version': info.version}),
+                style: tt.bodySmall?.copyWith(
+                  color: ctx.colors.onSurfaceVariant,
+                ),
+              ),
+              SizedBox(height: 12.h),
+              Text(
+                'settings.about_legalese'.tr(),
+                textAlign: TextAlign.center,
+                style: tt.bodyMedium?.copyWith(height: 1.45),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text('settings.ok'.tr()),
+            ),
+          ],
+        );
+      },
     );
   }
 

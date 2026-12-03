@@ -1,79 +1,127 @@
 {
-  "updatedAt": "2026-11-30T00:00:00Z",
+  "updatedAt": "2026-12-02T19:28:45Z",
   "locales": {
     "en": {
       "title": "Privacy Policy",
-      "intro": "Memorial Keeper helps you preserve the memory of departed loved ones. This policy explains what the app stores, where it is kept, and the choices you have.",
+      "intro": "Memorial Keeper helps you preserve the memory of departed loved ones: their details, resting places, photos and Duas. It is developed by Shahed Noor (\"we\", \"us\"). This policy explains what information the app handles, where it is kept, who can see it, and the choices you have. It applies to the Memorial Keeper apps for Android, iOS and Windows and to this website.",
       "sections": [
         {
           "title": "Information you add",
-          "body": "Names, dates, relationships, resting-place locations, notes and photos that you enter for memorials. If you sign in, also your name, email address, profile photo and date of birth."
+          "body": "For each memorial you can record a name (and an Arabic name), gender, relationship, dates or years of birth and passing, age, the graveyard's name and area, the grave plot, the grave's GPS position, a profile photo, a grave photo, memory photos, and notes or Duas. All of these are optional except the name. You decide what to add, and you can change or remove it at any time."
         },
         {
-          "title": "Where it is stored",
-          "body": "Without an account, everything stays on your device. When you sign in, your memorials and profile are synced to Google Firebase (Cloud Firestore) and your photos are stored with Cloudflare R2. All data is sent over encrypted connections. Photos are kept at unlisted links: they don't appear anywhere public, but anyone who has the exact link can open the photo."
+          "title": "Account information",
+          "body": "You can use the whole app without an account. If you create one, we store your email address and, if you add them, your name, profile photo and date of birth. If you sign in with Google, Google shares your name, email address and profile photo with the app. Passwords are handled by Firebase Authentication; the app never sees your Google password."
         },
         {
-          "title": "Signing in",
-          "body": "Sign-in uses Firebase Authentication with email and password or your Google account. The app never sees your Google password."
+          "title": "Information collected automatically",
+          "body": "On Android and iOS the app uses Google Firebase Crashlytics and Firebase Analytics:\n• Crash reports: when the app crashes, a report with the device model, operating system and app version, and technical details of the error is sent, so we can fix the problem.\n• Usage statistics: general events such as app opens and session length, with the device type, operating system, app version, an approximate location (country or city, from the IP address) and a random app-instance identifier.\nThese do not include your memorials, photos or notes, and they are not used for advertising."
         },
         {
-          "title": "Location",
-          "body": "Location is used only when you choose to record the GPS position of a grave. It is saved with that memorial. The app does not track your location in the background."
+          "title": "Maps",
+          "body": "When you view or set a grave's position, the map images are downloaded from OpenStreetMap (street map) and Esri World Imagery (satellite view). Like any website, these providers receive your IP address and which map area is being loaded. Opening directions hands the location to the maps app you choose."
         },
         {
-          "title": "What we don't do",
-          "body": "No ads, no selling or sharing of your data, and no tracking across other apps or websites."
+          "title": "Where your information is stored",
+          "body": "Without an account, your memorials and photos stay only on your device. When you sign in, your profile and memorials are also backed up to Google Firebase (Cloud Firestore), and photos are stored with Cloudflare R2, so you can restore them on another device. These servers may be located outside your country. Information is sent over encrypted (HTTPS) connections. Cloud records can only be read by your own account. Uploaded photos are kept at unlisted links: they are not listed or searchable anywhere, but anyone who has the exact link can open the photo."
         },
         {
-          "title": "Your choices",
-          "body": "You can edit or delete any memorial, export a backup at any time, and delete your account from Settings. Deleting your account permanently removes your profile, the memorials backed up to the cloud and all uploaded photos. Memorials saved on your device stay there until you delete them or uninstall the app."
+          "title": "How we use information",
+          "body": "We use your information only to run the app's features: showing your memorials, syncing and backing them up, restoring them on a new device, and keeping the app working well (fixing crashes and understanding which features are used). We do not show ads, we do not sell your information, and we do not use it to track you across other apps or websites."
+        },
+        {
+          "title": "Who we share it with",
+          "body": "We do not share your information with anyone, except:\n• Service providers that run parts of the app for us: Google Firebase (sign-in, cloud backup, crash reports and usage statistics), Cloudflare (photo storage) and the map providers named above. They process data only to provide their service.\n• Content you choose to share: tribute cards, exported files and backups are shared only through the app or place you pick.\n• When required by law, or to protect the safety of people or the service."
+        },
+        {
+          "title": "Permissions",
+          "body": "• Location: used only when you tap to record a grave's position, while the app is open. The app never tracks your location in the background.\n• Photos and camera: used only to pick or take the pictures you add.\n• Files: used only to save exports and backups, or to read a file you choose to import.\nYou can refuse or withdraw any permission in your device settings; the rest of the app keeps working."
+        },
+        {
+          "title": "How long we keep it",
+          "body": "Your memorials and account stay until you delete them. Deleting a memorial removes it from the cloud backup; its uploaded photos are removed when you delete your account. Deleting your account (Settings > Delete account) permanently removes your profile, every memorial backed up to the cloud and all uploaded photos; this cannot be undone. Memorials saved on your device stay there until you delete them or uninstall the app. Crash reports and usage statistics are kept by Google for a limited time under Firebase's retention rules and are then deleted automatically."
+        },
+        {
+          "title": "Your rights and choices",
+          "body": "You can view, edit and delete everything you added in the app, export it (CSV, Excel or a full backup) from Settings, and delete your account at any time. You can also contact us to ask about, correct or delete information connected to you, and we will respond within a reasonable time."
+        },
+        {
+          "title": "Security",
+          "body": "We use encrypted connections and Firebase security rules that let only your own account read your records. No method of storage or transfer is perfectly secure, so please protect your device and account and keep a backup."
         },
         {
           "title": "Children",
-          "body": "Memorial Keeper is not directed at children under 13."
+          "body": "Memorial Keeper is not directed at children under 13, and we do not knowingly collect information from them. If you believe a child has given us information, contact us and we will delete it."
+        },
+        {
+          "title": "Changes to this policy",
+          "body": "We may update this policy when the app changes. The date at the top shows the latest version. Please check this page from time to time."
         },
         {
           "title": "Contact",
-          "body": "If you have questions about this policy or your data, contact the developer through the support email shown on the app's store page."
+          "body": "Questions or requests about your data? Contact the developer through the support email on the app's store page, or through memorialkeeper.shahednoor.me."
         }
       ]
     },
     "bn": {
       "title": "গোপনীয়তা নীতি",
-      "intro": "মেমোরিয়াল কিপার প্রয়াত প্রিয়জনদের স্মৃতি সংরক্ষণে সাহায্য করে। এই নীতিতে বলা হয়েছে অ্যাপ কী তথ্য রাখে, কোথায় রাখে এবং আপনার কী কী বিকল্প আছে।",
+      "intro": "মেমোরিয়াল কিপার প্রয়াত প্রিয়জনদের স্মৃতি সংরক্ষণে সাহায্য করে: তাঁদের তথ্য, কবরস্থান, ছবি ও দোয়া। অ্যাপটি তৈরি করেছেন শাহেদ নূর (\"আমরা\")। এই নীতিতে বলা হয়েছে অ্যাপ কী তথ্য ব্যবহার করে, কোথায় রাখে, কে দেখতে পায় এবং আপনার কী কী বিকল্প আছে। এটি অ্যান্ড্রয়েড, iOS ও উইন্ডোজের মেমোরিয়াল কিপার অ্যাপ এবং এই ওয়েবসাইটের জন্য প্রযোজ্য।",
       "sections": [
         {
           "title": "আপনি যে তথ্য দেন",
-          "body": "স্মৃতির জন্য আপনার দেওয়া নাম, তারিখ, সম্পর্ক, কবরস্থানের অবস্থান, নোট ও ছবি। সাইন ইন করলে আপনার নাম, ইমেইল, প্রোফাইল ছবি ও জন্মতারিখও।"
+          "body": "প্রতিটি স্মৃতির জন্য আপনি নাম (ও আরবি নাম), লিঙ্গ, সম্পর্ক, জন্ম ও মৃত্যুর তারিখ বা সাল, বয়স, কবরস্থানের নাম ও এলাকা, কবরের প্লট, কবরের GPS অবস্থান, প্রোফাইল ছবি, কবরের ছবি, স্মৃতির ছবি এবং নোট বা দোয়া রাখতে পারেন। নাম ছাড়া সবকিছুই ঐচ্ছিক। কী যোগ করবেন তা আপনিই ঠিক করেন, এবং যেকোনো সময় বদলাতে বা মুছতে পারেন।"
+        },
+        {
+          "title": "অ্যাকাউন্টের তথ্য",
+          "body": "অ্যাকাউন্ট ছাড়াই পুরো অ্যাপ ব্যবহার করা যায়। অ্যাকাউন্ট খুললে আমরা আপনার ইমেইল ঠিকানা রাখি, এবং আপনি দিলে আপনার নাম, প্রোফাইল ছবি ও জন্মতারিখ। Google দিয়ে সাইন ইন করলে Google আপনার নাম, ইমেইল ও প্রোফাইল ছবি অ্যাপকে দেয়। পাসওয়ার্ড Firebase Authentication সামলায়; অ্যাপ কখনো আপনার Google পাসওয়ার্ড দেখতে পায় না।"
+        },
+        {
+          "title": "স্বয়ংক্রিয়ভাবে সংগৃহীত তথ্য",
+          "body": "অ্যান্ড্রয়েড ও iOS-এ অ্যাপটি Google Firebase Crashlytics ও Firebase Analytics ব্যবহার করে:\n• ক্র্যাশ রিপোর্ট: অ্যাপ ক্র্যাশ করলে ডিভাইসের মডেল, অপারেটিং সিস্টেম ও অ্যাপের ভার্সন এবং ত্রুটির প্রযুক্তিগত বিবরণসহ একটি রিপোর্ট পাঠানো হয়, যাতে আমরা সমস্যাটি ঠিক করতে পারি।\n• ব্যবহারের পরিসংখ্যান: অ্যাপ খোলা ও কতক্ষণ ব্যবহার হলো এমন সাধারণ তথ্য, সাথে ডিভাইসের ধরন, অপারেটিং সিস্টেম, অ্যাপের ভার্সন, আনুমানিক অবস্থান (IP ঠিকানা থেকে দেশ বা শহর) এবং একটি এলোমেলো অ্যাপ-আইডি।\nএতে আপনার স্মৃতি, ছবি বা নোট থাকে না, এবং বিজ্ঞাপনের কাজে ব্যবহার হয় না।"
+        },
+        {
+          "title": "ম্যাপ",
+          "body": "কবরের অবস্থান দেখলে বা ঠিক করলে ম্যাপের ছবি OpenStreetMap (রাস্তার ম্যাপ) ও Esri World Imagery (স্যাটেলাইট ভিউ) থেকে নামানো হয়। যেকোনো ওয়েবসাইটের মতো, এই প্রতিষ্ঠানগুলো আপনার IP ঠিকানা ও ম্যাপের কোন এলাকা লোড হচ্ছে তা পায়। দিকনির্দেশনা খুললে অবস্থানটি আপনার বেছে নেওয়া ম্যাপ অ্যাপে পাঠানো হয়।"
         },
         {
           "title": "তথ্য কোথায় রাখা হয়",
-          "body": "অ্যাকাউন্ট ছাড়া সব তথ্য আপনার ডিভাইসেই থাকে। সাইন ইন করলে আপনার স্মৃতি ও প্রোফাইল Google Firebase (Cloud Firestore)-এ সিঙ্ক হয় এবং ছবিগুলো Cloudflare R2-তে রাখা হয়। সব তথ্য এনক্রিপ্টেড সংযোগে পাঠানো হয়। ছবিগুলো অপ্রকাশিত লিংকে থাকে: কোথাও প্রকাশ্যে দেখা যায় না, তবে যার কাছে সঠিক লিংক আছে সে ছবিটি খুলতে পারবে।"
+          "body": "অ্যাকাউন্ট ছাড়া আপনার স্মৃতি ও ছবি শুধু আপনার ডিভাইসেই থাকে। সাইন ইন করলে আপনার প্রোফাইল ও স্মৃতি Google Firebase (Cloud Firestore)-এও ব্যাকআপ হয় এবং ছবিগুলো Cloudflare R2-তে রাখা হয়, যাতে অন্য ডিভাইসে ফিরিয়ে আনতে পারেন। এই সার্ভারগুলো আপনার দেশের বাইরে থাকতে পারে। সব তথ্য এনক্রিপ্টেড (HTTPS) সংযোগে পাঠানো হয়। ক্লাউডের তথ্য শুধু আপনার নিজের অ্যাকাউন্টই পড়তে পারে। আপলোড করা ছবি অপ্রকাশিত লিংকে থাকে: কোথাও তালিকাভুক্ত বা খোঁজা যায় না, তবে যার কাছে সঠিক লিংক আছে সে ছবিটি খুলতে পারবে।"
         },
         {
-          "title": "সাইন ইন",
-          "body": "সাইন ইনের জন্য Firebase Authentication ব্যবহার করা হয়, ইমেইল-পাসওয়ার্ড বা আপনার Google অ্যাকাউন্ট দিয়ে। অ্যাপ কখনো আপনার Google পাসওয়ার্ড দেখতে পায় না।"
+          "title": "তথ্য যেভাবে ব্যবহার করি",
+          "body": "আমরা আপনার তথ্য শুধু অ্যাপের সুবিধাগুলো চালাতে ব্যবহার করি: আপনার স্মৃতি দেখানো, সিঙ্ক ও ব্যাকআপ করা, নতুন ডিভাইসে ফিরিয়ে আনা, এবং অ্যাপ ভালোভাবে চালু রাখা (ক্র্যাশ ঠিক করা ও কোন সুবিধা বেশি ব্যবহার হয় বোঝা)। আমরা বিজ্ঞাপন দেখাই না, আপনার তথ্য বিক্রি করি না, এবং অন্য অ্যাপ বা ওয়েবসাইটে আপনাকে ট্র্যাক করি না।"
         },
         {
-          "title": "অবস্থান",
-          "body": "আপনি কবরের GPS অবস্থান রেকর্ড করতে চাইলেই শুধু অবস্থান ব্যবহার করা হয়। এটি সেই স্মৃতির সাথে সংরক্ষিত হয়। অ্যাপ পেছনে আপনার অবস্থান ট্র্যাক করে না।"
+          "title": "কার সাথে তথ্য শেয়ার হয়",
+          "body": "আমরা কারো সাথে আপনার তথ্য শেয়ার করি না, শুধু এগুলো ছাড়া:\n• যেসব সেবাদাতা আমাদের হয়ে অ্যাপের অংশ চালায়: Google Firebase (সাইন ইন, ক্লাউড ব্যাকআপ, ক্র্যাশ রিপোর্ট ও ব্যবহারের পরিসংখ্যান), Cloudflare (ছবি সংরক্ষণ) এবং উপরে উল্লেখিত ম্যাপ সেবাদাতারা। তারা শুধু নিজেদের সেবা দিতে তথ্য ব্যবহার করে।\n• আপনি যা শেয়ার করেন: ট্রিবিউট কার্ড, এক্সপোর্ট করা ফাইল ও ব্যাকআপ শুধু আপনার বেছে নেওয়া অ্যাপ বা জায়গায় শেয়ার হয়।\n• আইন অনুযায়ী প্রয়োজন হলে, অথবা মানুষ বা সেবার নিরাপত্তা রক্ষায়।"
         },
         {
-          "title": "আমরা যা করি না",
-          "body": "কোনো বিজ্ঞাপন নেই, আপনার তথ্য বিক্রি বা শেয়ার করা হয় না, এবং অন্য অ্যাপ বা ওয়েবসাইটে আপনাকে ট্র্যাক করা হয় না।"
+          "title": "অনুমতি",
+          "body": "• অবস্থান: শুধু অ্যাপ খোলা থাকা অবস্থায় আপনি কবরের অবস্থান রেকর্ড করতে চাইলে ব্যবহার হয়। অ্যাপ কখনো পেছনে আপনার অবস্থান ট্র্যাক করে না।\n• ছবি ও ক্যামেরা: শুধু আপনার যোগ করা ছবি বাছাই বা তোলার জন্য।\n• ফাইল: শুধু এক্সপোর্ট ও ব্যাকআপ সংরক্ষণে, অথবা আপনার বেছে নেওয়া ফাইল ইমপোর্ট করতে।\nডিভাইসের সেটিংস থেকে যেকোনো অনুমতি না দিতে বা তুলে নিতে পারেন; অ্যাপের বাকি অংশ চলতে থাকবে।"
         },
         {
-          "title": "আপনার বিকল্প",
-          "body": "আপনি যেকোনো স্মৃতি সম্পাদনা বা মুছতে পারেন, যেকোনো সময় ব্যাকআপ এক্সপোর্ট করতে পারেন এবং সেটিংস থেকে অ্যাকাউন্ট মুছে ফেলতে পারেন। অ্যাকাউন্ট মুছলে আপনার প্রোফাইল, ক্লাউডে ব্যাকআপ করা স্মৃতি ও আপলোড করা সব ছবি স্থায়ীভাবে মুছে যায়। ডিভাইসে সংরক্ষিত স্মৃতিগুলো আপনি না মোছা বা অ্যাপ আনইনস্টল না করা পর্যন্ত সেখানেই থাকে।"
+          "title": "তথ্য কতদিন রাখা হয়",
+          "body": "আপনি না মোছা পর্যন্ত আপনার স্মৃতি ও অ্যাকাউন্ট থাকে। কোনো স্মৃতি মুছলে সেটি ক্লাউড ব্যাকআপ থেকেও মুছে যায়; তার আপলোড করা ছবি মুছে যায় অ্যাকাউন্ট মুছলে। অ্যাকাউন্ট মুছলে (সেটিংস > অ্যাকাউন্ট মুছুন) আপনার প্রোফাইল, ক্লাউডে ব্যাকআপ করা সব স্মৃতি ও আপলোড করা সব ছবি স্থায়ীভাবে মুছে যায়; এটি আর ফেরানো যায় না। ডিভাইসে রাখা স্মৃতি আপনি না মোছা বা অ্যাপ আনইনস্টল না করা পর্যন্ত থাকে। ক্র্যাশ রিপোর্ট ও ব্যবহারের পরিসংখ্যান Firebase-এর নিয়ম অনুযায়ী Google নির্দিষ্ট সময় রাখে, তারপর নিজে থেকেই মুছে যায়।"
+        },
+        {
+          "title": "আপনার অধিকার ও বিকল্প",
+          "body": "অ্যাপে আপনার যোগ করা সবকিছু দেখতে, সম্পাদনা করতে ও মুছতে পারেন, সেটিংস থেকে এক্সপোর্ট করতে পারেন (CSV, Excel বা পূর্ণ ব্যাকআপ), এবং যেকোনো সময় অ্যাকাউন্ট মুছে ফেলতে পারেন। আপনার সাথে সম্পর্কিত তথ্য সম্পর্কে জানতে, সংশোধন করতে বা মুছতে আমাদের সাথে যোগাযোগও করতে পারেন; আমরা যুক্তিসঙ্গত সময়ের মধ্যে উত্তর দেব।"
+        },
+        {
+          "title": "নিরাপত্তা",
+          "body": "আমরা এনক্রিপ্টেড সংযোগ ব্যবহার করি, এবং Firebase-এর নিরাপত্তা নিয়মে শুধু আপনার নিজের অ্যাকাউন্টই আপনার তথ্য পড়তে পারে। কোনো সংরক্ষণ বা আদান-প্রদান পদ্ধতিই শতভাগ নিরাপদ নয়, তাই আপনার ডিভাইস ও অ্যাকাউন্ট সুরক্ষিত রাখুন এবং ব্যাকআপ রাখুন।"
         },
         {
           "title": "শিশু",
-          "body": "মেমোরিয়াল কিপার ১৩ বছরের কম বয়সী শিশুদের জন্য তৈরি নয়।"
+          "body": "মেমোরিয়াল কিপার ১৩ বছরের কম বয়সী শিশুদের জন্য তৈরি নয়, এবং আমরা জেনেশুনে তাদের তথ্য সংগ্রহ করি না। কোনো শিশু আমাদের তথ্য দিয়েছে মনে হলে যোগাযোগ করুন, আমরা তা মুছে দেব।"
+        },
+        {
+          "title": "এই নীতির পরিবর্তন",
+          "body": "অ্যাপ বদলালে আমরা এই নীতি হালনাগাদ করতে পারি। উপরের তারিখে সর্বশেষ সংস্করণ দেখানো হয়। মাঝে মাঝে এই পেজটি দেখে নিন।"
         },
         {
           "title": "যোগাযোগ",
-          "body": "এই নীতি বা আপনার তথ্য নিয়ে কোনো প্রশ্ন থাকলে অ্যাপ স্টোর পেজে দেওয়া সাপোর্ট ইমেইলে ডেভেলপারের সাথে যোগাযোগ করুন।"
+          "body": "আপনার তথ্য নিয়ে প্রশ্ন বা অনুরোধ থাকলে অ্যাপের স্টোর পেজে দেওয়া সাপোর্ট ইমেইলে, অথবা memorialkeeper.shahednoor.me-এর মাধ্যমে ডেভেলপারের সাথে যোগাযোগ করুন।"
         }
       ]
     }
