@@ -249,7 +249,15 @@ class _AuthBottomSheetState extends State<AuthBottomSheet> {
           setState(() => _isGoogleLoading = false);
         }
         if (state is AuthSuccess) {
-          Navigator.of(context).pop(true);
+          // Close this sheet itself, not whatever is on top: signing in can
+          // already have opened another sheet above it (the "Back up these
+          // memorials?" prompt), and a plain pop would close that instead.
+          final route = ModalRoute.of(context);
+          if (route == null || route.isCurrent) {
+            Navigator.of(context).pop(true);
+          } else if (route.isActive) {
+            Navigator.of(context).removeRoute(route);
+          }
         }
       },
       builder: (context, state) {
