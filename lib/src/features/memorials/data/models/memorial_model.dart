@@ -29,6 +29,7 @@ class MemorialModel extends Memorial {
     super.syncStatus,
     required super.createdAt,
     required super.updatedAt,
+    super.isOnDeviceOnly,
   });
 
   factory MemorialModel.fromEntity(Memorial memorial) {
@@ -59,6 +60,7 @@ class MemorialModel extends Memorial {
       syncStatus: memorial.syncStatus,
       createdAt: memorial.createdAt,
       updatedAt: memorial.updatedAt,
+      isOnDeviceOnly: memorial.isOnDeviceOnly,
     );
   }
 
@@ -79,9 +81,8 @@ class MemorialModel extends Memorial {
     }
 
     final favRaw = map['isFavorite'];
-    final bool isFav = favRaw is bool
-        ? favRaw
-        : (favRaw is num ? favRaw == 1 : false);
+    final bool isFav =
+        favRaw is bool ? favRaw : (favRaw is num ? favRaw == 1 : false);
 
     return MemorialModel(
       id: map['id']?.toString() ?? '',
@@ -118,6 +119,8 @@ class MemorialModel extends Memorial {
       updatedAt: map['updatedAt'] != null
           ? DateTime.tryParse(map['updatedAt'].toString()) ?? DateTime.now()
           : DateTime.now(),
+      // Device rows carry ownerId (NULL = guest); cloud maps have no such key.
+      isOnDeviceOnly: map.containsKey('ownerId') && map['ownerId'] == null,
     );
   }
 

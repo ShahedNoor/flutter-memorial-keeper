@@ -29,6 +29,7 @@ class Memorial extends Equatable {
     this.syncStatus = 'synced',
     required this.createdAt,
     required this.updatedAt,
+    this.isOnDeviceOnly = false,
   });
 
   final String id;
@@ -36,7 +37,8 @@ class Memorial extends Equatable {
   final String? arabicName;
   final String gender; // 'male' | 'female'
   final String category; // 'family' | 'others'
-  final String relationship; // e.g. 'father', 'mother', 'friends', 'teachers', etc.
+  final String
+      relationship; // e.g. 'father', 'mother', 'friends', 'teachers', etc.
   final String? customRelation; // e.g. 'Paternal Grandfather (দাদা)'
 
   final DateTime? dateOfBirth;
@@ -58,7 +60,12 @@ class Memorial extends Equatable {
 
   final String? notesOrDua;
   final bool isFavorite;
-  final String syncStatus; // 'synced' | 'pending_create' | 'pending_update' | 'pending_delete'
+
+  /// Saved on this device only: made while signed out and not (yet) backed
+  /// up to any account.
+  final bool isOnDeviceOnly;
+  final String
+      syncStatus; // 'synced' | 'pending_create' | 'pending_update' | 'pending_delete'
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -149,6 +156,7 @@ class Memorial extends Equatable {
     String? syncStatus,
     DateTime? createdAt,
     DateTime? updatedAt,
+    bool? isOnDeviceOnly,
   }) {
     return Memorial(
       id: id ?? this.id,
@@ -177,6 +185,7 @@ class Memorial extends Equatable {
       syncStatus: syncStatus ?? this.syncStatus,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
+      isOnDeviceOnly: isOnDeviceOnly ?? this.isOnDeviceOnly,
     );
   }
 
@@ -208,5 +217,6 @@ class Memorial extends Equatable {
         syncStatus,
         createdAt,
         updatedAt,
+        isOnDeviceOnly,
       ];
 }

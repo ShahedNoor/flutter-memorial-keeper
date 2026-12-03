@@ -1,6 +1,7 @@
 import 'package:memorialkeeper/src/imports/core_imports.dart';
 import 'package:memorialkeeper/src/imports/packages_imports.dart';
 
+import 'package:memorialkeeper/src/features/auth/presentation/providers/session_bloc.dart';
 import 'package:memorialkeeper/src/features/memorials/presentation/providers/memorial_bloc.dart';
 import 'settings_backup_sheet.dart';
 
@@ -30,7 +31,16 @@ class SyncAndStatsCard extends StatelessWidget {
     final theme = context.theme;
     final cs = theme.colorScheme;
     final tt = theme.textTheme;
-    final isSyncing = context.select<MemorialBloc, bool>((b) => b.state.isSyncing);
+    final isSyncing =
+        context.select<MemorialBloc, bool>((b) => b.state.isSyncing);
+    final signedIn =
+        context.select<SessionBloc, bool>((b) => b.state.isAuthenticated);
+    final guestCount =
+        context.select<MemorialBloc, int>((b) => b.state.guestCount);
+    // Signed in, but some memorials here aren't in the account yet: say so
+    // and make the whole row the way to back them up.
+    final notBackedUp = !isSyncing && signedIn ? guestCount : 0;
+    final warning = context.appColors.warning;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -45,7 +55,11 @@ class SyncAndStatsCard extends StatelessWidget {
             color: Colors.transparent,
             child: InkWell(
               borderRadius: BorderRadius.vertical(top: Radius.circular(18.r)),
-              onTap: () => SettingsBackupSheet.show(context),
+              onTap: notBackedUp > 0
+                  ? () => context
+                      .read<MemorialBloc>()
+                      .add(const GuestBackupAnswered(backUp: true))
+                  : () => SettingsBackupSheet.show(context),
               child: Padding(
                 padding: EdgeInsets.all(16.r),
                 child: Row(
@@ -54,16 +68,20 @@ class SyncAndStatsCard extends StatelessWidget {
                       width: 28.r,
                       height: 28.r,
                       decoration: BoxDecoration(
-                        color: cs.primaryContainer,
+                        color: notBackedUp > 0
+                            ? warning.withValues(alpha: 0.14)
+                            : cs.primaryContainer,
                         shape: BoxShape.circle,
                       ),
                       child: Center(
                         child: AppIcon(
                           icon: isSyncing
                               ? HugeIcons.strokeRoundedCloudSync
-                              : HugeIcons.strokeRoundedSecurityCheck,
+                              : notBackedUp > 0
+                                  ? HugeIcons.strokeRoundedCloudUpload
+                                  : HugeIcons.strokeRoundedSecurityCheck,
                           size: 16.sp,
-                          color: cs.primary,
+                          color: notBackedUp > 0 ? warning : cs.primary,
                         ),
                       ),
                     ),
@@ -75,7 +93,9 @@ class SyncAndStatsCard extends StatelessWidget {
                           Text(
                             isSyncing
                                 ? 'Synchronizing Data'
-                                : 'home.sync_card_title'.tr(),
+                                : notBackedUp > 0
+                                    ? 'backup.not_backed_up'.plural(notBackedUp)
+                                    : 'home.sync_card_title'.tr(),
                             style: tt.bodyMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                               color: cs.onSurface,
@@ -84,7 +104,9 @@ class SyncAndStatsCard extends StatelessWidget {
                           Text(
                             isSyncing
                                 ? 'Connecting local and cloud records...'
-                                : 'home.sync_card_subtitle'.tr(),
+                                : notBackedUp > 0
+                                    ? 'backup.not_backed_up_hint'.tr()
+                                    : 'home.sync_card_subtitle'.tr(),
                             style: tt.bodySmall?.copyWith(
                               color: cs.onSurfaceVariant,
                               fontSize: 11.sp,
@@ -99,7 +121,9 @@ class SyncAndStatsCard extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: isSyncing
                             ? cs.primaryContainer.withValues(alpha: 0.7)
-                            : const Color(0xFFD1FAE5),
+                            : notBackedUp > 0
+                                ? warning.withValues(alpha: 0.14)
+                                : const Color(0xFFD1FAE5),
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Row(
@@ -121,6 +145,21 @@ class SyncAndStatsCard extends StatelessWidget {
                                 fontSize: 11.sp,
                                 fontWeight: FontWeight.bold,
                                 color: cs.primary,
+                              ),
+                            ),
+                          ] else if (notBackedUp > 0) ...[
+                            AppIcon(
+                              icon: HugeIcons.strokeRoundedCloudUpload,
+                              size: 11.sp,
+                              color: warning,
+                            ),
+                            SizedBox(width: 4.w),
+                            Text(
+                              'backup.back_up_action'.tr(),
+                              style: TextStyle(
+                                fontSize: 11.sp,
+                                fontWeight: FontWeight.bold,
+                                color: warning,
                               ),
                             ),
                           ] else ...[

@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 
 import '../../../../../imports/core_imports.dart';
 import '../../../domain/entities/memorial.dart';
+import '../on_device_only_chip.dart';
 import 'memorial_profile_action_bar.dart';
 import 'profile_image_viewer.dart';
 import '../../l10n/memorial_l10n.dart';
@@ -68,7 +69,8 @@ class MemorialProfileHeader extends StatelessWidget {
                       showFullscreenImage(
                         context,
                         memorial.gravePhotoPath!,
-                        'memorial.resting_place_of'.tr(namedArgs: {'name': memorial.fullName}),
+                        'memorial.resting_place_of'
+                            .tr(namedArgs: {'name': memorial.fullName}),
                       );
                     }
                   },
@@ -354,7 +356,9 @@ class MemorialProfileHeader extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10.r),
                       ),
                       child: Text(
-                        '${birthStr ?? '?'} — ${passStr ?? '?'} ${memorial.age != null ? 'memorial.age_yrs'.tr(namedArgs: {'age': '${memorial.age}'}) : ''}',
+                        '${birthStr ?? '?'} — ${passStr ?? '?'} ${memorial.age != null ? 'memorial.age_yrs'.tr(namedArgs: {
+                                'age': '${memorial.age}'
+                              }) : ''}',
                         style: TextStyle(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w600,
@@ -362,6 +366,7 @@ class MemorialProfileHeader extends StatelessWidget {
                         ),
                       ),
                     ),
+                  OnDeviceOnlyChip(memorial: memorial, large: true),
                 ],
               ),
               SizedBox(height: 18.h),

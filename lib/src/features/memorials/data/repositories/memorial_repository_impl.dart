@@ -69,7 +69,7 @@ class MemorialRepositoryImpl implements MemorialRepository {
           unawaited(_syncService.pushMemorial(userId, model));
         }
 
-        return model.toEntity();
+        return model.copyWith(isOnDeviceOnly: userId == null);
       },
       operation: 'addMemorial',
       category: LogCategory.app,
@@ -96,7 +96,10 @@ class MemorialRepositoryImpl implements MemorialRepository {
           unawaited(_syncService.pushMemorial(userId, model));
         }
 
-        return model.toEntity();
+        // Re-read so the entity keeps its device-only state (the edit form
+        // builds a fresh Memorial that doesn't carry it).
+        final saved = await _localDataSource.getMemorialById(model.id);
+        return saved ?? model;
       },
       operation: 'updateMemorial',
       category: LogCategory.app,
