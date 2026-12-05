@@ -1,7 +1,7 @@
 name: memorialkeeper
 description: Preserve family tree, resting places, photos & Dua for departed loved ones.
 publish_to: "none"
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
